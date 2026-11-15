@@ -93,4 +93,15 @@ export const sourceFacts = [
     method: 'Transcripción de los volúmenes individuales. No se usan capacidades ni el total publicados por presentar inconsistencias aritméticas.',
     rows: [['2026-10-12', 244.474, 34.249, 646.816]],
   },
+  {
+    id: 'sadm-levels-2026-11-03',
+    title: 'SADM — Niveles de presas, corte del 3 de noviembre de 2026',
+    provider: 'Servicios de Agua y Drenaje de Monterrey, Dirección de Operaciones',
+    url: 'https://ayd.sadm.gob.mx/SADM/index.jsp?id_html=niveles',
+    temporalResolution: 'day',
+    version: 'Fecha de corte publicada: 2026-11-03; página mutable, consultada 2026-11-15',
+    evidence: { access: 'official_web_text', file: '/data/hydrology/evidence/sadm-levels-2026-11-03.json', textFile: '/data/hydrology/evidence/sadm-levels-2026-11-03.extracted.json', verification: 'Fecha y volúmenes individuales contrastados en el texto de la página oficial consultada el 15 noviembre 2026. Extracto factual guardado en JSON; no se declara captura visual ni hash del HTML original. La descarga HTTP directa falló.' },
+    method: 'Transcripción de los tres volúmenes individuales. Mm³ (millones de metros cúbicos) = hm³ por identidad. No se usan capacidades ni el total publicado de 1001.8, distinto de la suma individual 1001.876. Se conserva el corte anterior de octubre como observaciones separadas.',
+    rows: [['2026-11-03', 248.947, 38.701, 714.228]],
+  },
 ];

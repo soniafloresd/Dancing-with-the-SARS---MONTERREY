@@ -4,7 +4,7 @@ Iteration 2 contains authentic, partial historical coverage. It does not claim c
 
 ## Artifacts
 
-- `public/data/hydrology/storage.json`: 123 published observations, 41 per reservoir, six official sources. There are 111 observed and twelve officially estimated records, with estimates clearly marked. Monthly blocks cover October 2021–September 2022, October 2023–September 2024 and October 2024–September 2025, plus exact dated observations in 2022, 2023, 2024 and 2026. The latest included exact date is October 12, 2026; it does not assert today's storage.
+- `public/data/hydrology/storage.json`: 126 published observations, 42 per reservoir, seven official source records. There are 114 observed and twelve officially estimated records, with estimates clearly marked. Monthly blocks cover October 2021–September 2022, October 2023–September 2024 and October 2024–September 2025, plus exact dated observations in 2022, 2023, 2024 and 2026. The latest included exact date is November 3, 2026; it does not assert today's storage. All 123 earlier observations are preserved unchanged.
 - `public/data/hydrology/weather.json`: daily ERA5 reanalysis, June–August 2022 and June–July 2024, all three reservoirs. Four variables per day: precipitation, mean temperature, mean relative humidity and reference evapotranspiration. 1,836 observations; about 605 kB.
 - SIH CSV imports create a separate `storage-sih-<area>.json`. They deliberately do not overwrite or silently merge the reviewed report artifact.
 
@@ -16,6 +16,7 @@ Requires Node 22 or newer; no new dependencies or API keys.
 
 ```powershell
 node processing/hydrology/build-storage.mjs
+node processing/forecast/refresh-storage.mjs
 node processing/hydrology/fetch-weather.mjs
 node --test tests/hydrology.test.mjs
 ```
@@ -33,7 +34,7 @@ The [2025 statistical annex](https://www.nl.gob.mx/sites/default/files/repositor
 ## Chart integration
 
 Load `/aqua-chart.css` and import `createStorageChart` from `/aqua-chart.mjs`. Pass the observations (including root-generated combined totals), sources, reservoir descriptors and `onSelectDate(date)`. The returned API has `setDate(date)`, `setWindow(year | null)`, `setRange('2022' | 'alberto' | 'all')` and `destroy()`. `all` aliases the internal `archive` range. The dashboard initializes the chart to the global calendar year. `setDate` changes the cursor; `setWindow` synchronizes the annual context without resetting a selected preset on an unchanged-year echo. The Alberto view uses exact-day records only.
-4. [SADM levels page](https://ayd.sadm.gob.mx/SADM/index.jsp?id_html=niveles): the page explicitly says **October 12, 2026**. It is a dated observation, not today's level. Its capacity figures are internally inconsistent, so this artifact stores only individual volumes and does not calculate capacity percentages.
+4. [SADM levels page](https://ayd.sadm.gob.mx/SADM/index.jsp?id_html=niveles): the earlier October 12, 2026 record remains intact. A new check on November 15 found an explicit **November 3, 2026** cut: La Boca 38.701, Cerro Prieto 248.947 and El Cuchillo 714.228 Mm³ (= hm³). Their sum is 1001.876 hm³; the page's 1001.8 total and capacity figures are not used. These are dated observations, not today's levels. The page is mutable; selected factual text and provenance are saved in `public/data/hydrology/evidence/sadm-levels-2026-11-03*.json`. The web reader exposed the official text; direct HTTP download failed, so no original HTML hash or visual inspection is claimed.
 
 PDF raw files and rendered checks are in the ignored `processing/hydrology/downloads/` directory; they are not required to run the app. The transcription and provenance are preserved in `official-facts.mjs` and the generated artifact.
 

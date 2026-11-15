@@ -19,7 +19,9 @@ Sources: [Open-Meteo forecast API](https://open-meteo.com/en/docs), [historical 
 
 ## What the archive supports
 
-123 storage records comprise 111 observed and twelve officially estimated records. Each reservoir has only five exact daily observations and 32 observed monthly records in three discontinuous blocks. Estimates and gaps are excluded from fitting and diagnostics.
+126 storage records comprise 114 observed and twelve officially estimated records. Each reservoir has six exact daily observations and 32 observed monthly records in three discontinuous blocks. Estimates and gaps are excluded from fitting and diagnostics. The latest SADM records are November 3, 2026; all earlier observations remain unchanged. `node processing/forecast/refresh-storage.mjs` updates only the storage SHA-256, audit and retrospective diagnostics, preserving original weather/climate responses and retrieval dates.
+
+The current UI starts each scenario at that reservoir's latest observed record, independently of the map calendar. Horizons are counted from the record date; if the target date has passed, the interface explicitly requests newer records instead of moving an old measurement to today. Historical exploration uses its own cutoff, with no future observations. Scenario values remain exploratory and cannot establish metropolitan supply adequacy without demand, operations and additional sources.
 
 Persistence is scored retrospectively against contiguous monthly records at one, two and three nominal months. Each reservoir has 29, 26 and 23 pairs, respectively. These pairs overlap. Their measurement days and historical publication times are unknown, so they are hindsight diagnostics, not proof of a historical forecast service or independent exact-day validation.
 

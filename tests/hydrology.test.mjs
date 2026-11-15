@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { normalizeStorageCsv, weatherObservations } from '../processing/hydrology/normalize.mjs';
 import { buildStorage } from '../processing/hydrology/build-storage.mjs';
 import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 
 const options = { areaId: 'cerro-prieto', sourceId: 'official-test', dateColumn: 'Fecha', valueColumn: 'Almacenamiento', unit: 'Mm3' };
 
@@ -73,4 +74,26 @@ test('shipped weather has sourced model values at daily dates, never station-obs
     assert.ok(row.flags.includes('grid_cell_not_station') || row.value === null);
   }
   assert.equal(data.observations.filter(x => x.date === '2024-06-20').length, 12);
+});
+
+test('the latest SADM report preserves date, individual volumes and evidence without adopting its inconsistent total', async () => {
+  const storageRaw = await readFile(new URL('../public/data/hydrology/storage.json', import.meta.url), 'utf8');
+  const storage = JSON.parse(storageRaw);
+  const forecast = JSON.parse(await readFile(new URL('../public/data/forecast/index.json', import.meta.url), 'utf8'));
+  const evidence = JSON.parse(await readFile(new URL('../public/data/hydrology/evidence/sadm-levels-2026-11-03.json', import.meta.url), 'utf8'));
+  const extracted = JSON.parse(await readFile(new URL('../public/data/hydrology/evidence/sadm-levels-2026-11-03.extracted.json', import.meta.url), 'utf8'));
+  const current = storage.observations.filter(row => row.sourceId === 'sadm-levels-2026-11-03');
+  assert.equal(current.length, 3);
+  assert.deepEqual(Object.fromEntries(current.map(row => [row.areaId, row.value])), { 'cerro-prieto': 248.947, 'el-cuchillo': 714.228, 'la-boca': 38.701 });
+  assert.ok(current.every(row => row.date === '2026-11-03' && row.quality === 'observed' && row.unit === 'hm3' && row.granularity === 'day'));
+  assert.equal(evidence.originalUnit, 'Mm³');
+  assert.equal(evidence.normalizedUnit, 'hm3');
+  assert.match(extracted.extractedText, /03 de noviembre de 2026/);
+  assert.ok(Math.abs(current.reduce((sum, row) => sum + row.value, 0) - 1001.876) < 1e-9);
+  assert.equal(evidence.reportedTotalNotUsed, 1001.8);
+  assert.equal(storage.observations.filter(row => row.sourceId === 'sadm-levels-2026-10-12').length, 3);
+  assert.equal(storage.observations.filter(row => row.sourceId !== 'sadm-levels-2026-11-03').length, 123);
+  assert.deepEqual(storage.observations, buildStorage().observations);
+  assert.equal(forecast.storageSha256, createHash('sha256').update(storageRaw).digest('hex'));
+  assert.equal(forecast.storageAudit.total, storage.observations.length);
 });

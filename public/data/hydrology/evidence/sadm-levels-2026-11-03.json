@@ -1,0 +1,21 @@
+{
+  "sourceId": "sadm-levels-2026-11-03",
+  "sourceUrl": "https://ayd.sadm.gob.mx/SADM/index.jsp?id_html=niveles",
+  "retrievedOn": "2026-11-15",
+  "publishedObservationDate": "2026-11-03",
+  "provider": "Servicios de Agua y Drenaje de Monterrey, Dirección de Operaciones",
+  "access": "official_web_extracted_text",
+  "evidenceFile": "/data/hydrology/evidence/sadm-levels-2026-11-03.extracted.json",
+  "originalUnit": "Mm³",
+  "normalizedUnit": "hm3",
+  "conversion": "Identity: one million cubic metres = one cubic hectometre. Values are not scaled.",
+  "values": { "la-boca": 38.701, "cerro-prieto": 248.947, "el-cuchillo": 714.228 },
+  "reportedTotalNotUsed": 1001.8,
+  "sumOfIndividualValues": 1001.876,
+  "verification": "Official source page opened with the web reader on 2026-11-15; explicit source date and individual reservoir values checked. Selected factual lines are saved separately as extracted text. No original HTML hash or visual browser inspection is claimed; direct PowerShell HTTP retrieval failed.",
+  "limitations": [
+    "The official page is mutable. The extraction preserves the selected facts seen at retrieval, not a full archival HTML capture.",
+    "Published capacities and total are not used. The sum is calculated only from the three individual values for the same date.",
+    "This dated surface storage report does not describe real-time storage, potable availability or total metropolitan supply."
+  ]
+}
