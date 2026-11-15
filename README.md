@@ -66,9 +66,9 @@ Importa este repositorio, selecciona Node.js 24 y deja que `vercel.json` defina 
 
 La compilación local y las pruebas de lógica, API, contratos, fechas, datos y procesamiento se ejecutan antes de cada publicación estable. Las pruebas DOM son complementarias: no sustituyen comprobar el diseño en un navegador real. La activación de la ventana de Chrome mediante Computer Use está fallando actualmente; la revisión visual de escritorio/móvil continúa pendiente, sin declararla aprobada.
 
-Último control automatizado del MVP: **49 pruebas Node y 19 pruebas Python aprobadas**, además de `npm run build`. Se ejecuta Leaflet real sobre un DOM de prueba para verificar exclusión de máscaras rechazadas, selección temporal, separación NISAR/Sentinel-1 y reutilización de capas; esto no verifica apariencia en pantalla. El MP4 se decodificó y se comprobaron duración, dimensiones y hashes de los datos utilizados.
+Último control automatizado del MVP: **51 pruebas Node y 20 pruebas Python aprobadas**, además de `npm run build`. Se ejecuta Leaflet real sobre un DOM de prueba para verificar exclusión de máscaras rechazadas, selección temporal, separación NISAR/Sentinel-1 y reutilización de capas; esto no verifica apariencia en pantalla. El MP4 se decodificó y se comprobaron duración, dimensiones y hashes de los datos utilizados.
 
-El primer push seguro está en [`a9ebe03`](https://github.com/soniafloresd/Dancing-with-the-SARS---MONTERREY/commit/a9ebe03db43098944ee85193ddc9cea003cde834), que integra ambos historiales. Los avances posteriores se publican sin force push. La visibilidad pública del repositorio aún debe confirmarse; no se han modificado sus permisos.
+El primer push seguro está en [`a9ebe03`](https://github.com/soniafloresd/Dancing-with-the-SARS---MONTERREY/commit/a9ebe03db43098944ee85193ddc9cea003cde834), que integra ambos historiales. Los avances posteriores se publican sin force push. El MVP se publicó en [`dcc5d29`](https://github.com/soniafloresd/Dancing-with-the-SARS---MONTERREY/commit/dcc5d2972e0d938d851e7254de70160cc1e39cca). El acceso Git autenticado funciona, pero la API anónima de GitHub devuelve 404 para el repositorio (15 noviembre 2026): el acceso público no está verificado. Revisar la visibilidad desde la cuenta propietaria antes de compartirlo con jueces; no se han modificado sus permisos.
 
 ---
 

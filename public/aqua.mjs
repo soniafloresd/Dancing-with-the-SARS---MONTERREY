@@ -56,11 +56,16 @@ function chooseReservoir(id, focus = true) {
   state.selected = id; state.map?.select(id); if (focus) state.map?.focus(id); render();
 }
 function renderCards() {
+  const focusedArea = $('reservoir-cards').contains(document.activeElement) ? document.activeElement.dataset.area : null;
   $('reservoir-cards').innerHTML = state.reservoirs.map(reservoir => {
     const observation = latestAt(state.storage.observations, reservoir.id, 'storage', state.date);
-    return `<button class="reservoir-card" data-area="${e(reservoir.id)}" aria-pressed="${reservoir.id === state.selected}" aria-label="Explorar ${e(reservoir.name)}"><h3>${e(reservoir.name)}</h3><span class="card-volume">${number(observation?.value)} <small>hm³</small></span><span class="place">${e(reservoir.region)}</span><span class="card-date">${observation ? `Registro: ${e(labelDate(observation.date))}${observation.quality === 'estimated' ? ' · estimación' : ''}` : 'Sin registro anterior a esta fecha'}</span></button>`;
+    const dateLabel = observation ? `${labelDate(observation.date)}${observation.granularity === 'month' ? ' · día no especificado' : ''}${observation.quality === 'estimated' ? ' · estimación' : ''}` : null;
+    return `<button class="reservoir-card" data-area="${e(reservoir.id)}" aria-pressed="${reservoir.id === state.selected}" aria-label="Explorar ${e(reservoir.name)}"><h3>${e(reservoir.name)}</h3><span class="card-volume">${number(observation?.value)} <small>hm³</small></span><span class="place">${e(reservoir.region)}</span><span class="card-date">${observation ? `Registro: ${e(dateLabel)}` : 'Sin registro anterior a esta fecha'}</span></button>`;
   }).join('');
-  for (const button of $('reservoir-cards').querySelectorAll('button')) button.addEventListener('click', () => chooseReservoir(button.dataset.area));
+  for (const button of $('reservoir-cards').querySelectorAll('button')) {
+    button.addEventListener('click', () => chooseReservoir(button.dataset.area));
+    if (button.dataset.area === focusedArea) button.focus({ preventScroll: true });
+  }
 }
 function renderSelected() {
   const reservoir = state.reservoirs.find(r => r.id === state.selected); if (!reservoir) return;
@@ -131,7 +136,11 @@ function bind() {
   $('fit-region').addEventListener('click', () => state.map?.fitRegion());
   $('focus-selected').addEventListener('click', () => state.map?.focus());
   $('master-timeline').addEventListener('input', event => { stop(); state.date = state.dates[Number(event.target.value)]; render(); });
-  $('timeline-mode').addEventListener('change', event => { stop(); state.mode = event.target.value; $('layer-nisar').checked = state.mode === 'nisar'; configureTimeline(); render(); });
+  $('timeline-mode').addEventListener('change', event => {
+    stop(); state.mode = event.target.value; $('layer-nisar').checked = state.mode === 'nisar';
+    if (state.mode === 'urban') { $('layer-urban').checked = true; state.map?.focus('monterrey'); }
+    configureTimeline(); render();
+  });
   $('play-button').addEventListener('click', play);
   $('play-speed').addEventListener('change', () => { if (state.timer) { stop(); play(); } });
   $('compare-button').addEventListener('click', () => { stop(); state.compare = !state.compare; render(); });

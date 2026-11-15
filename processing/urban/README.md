@@ -5,11 +5,14 @@ Run from the repository root with the shared Python environment (rasterio, numpy
 ```powershell
 .venv/Scripts/python processing/urban/build.py --stage satellite --since 2026-08-01 --until 2026-11-15
 .venv/Scripts/python processing/urban/build.py --stage ghsl --epochs 1975,2020
-.venv/Scripts/python processing/urban/build.py --stage denue
 .venv/Scripts/python tests/urban_test.py
 ```
 
 Additional historical GHSL epochs can be prepared with `--epochs 1980,1985,1990,1995,2000,2005,2010,2015`. The processor rejects projected epochs 2025/2030. An index is published after each completed image/epoch, allowing the UI to consume real outputs incrementally.
+
+**DENUE processing is disabled in this MVP.** `--stage denue` raises an explicit error before any DENUE download or output. Use the specific `satellite`, `ghsl` or `index` stages; the default/`all` flow eventually reaches the disabled DENUE stage after its preceding stages. The old DENUE implementation is retained as `_build_denue_unverified_legacy` for review, and the public builder never invokes it.
+
+Re-enabling DENUE requires a reviewed edition manifest binding the official edition and publication date to release evidence and the exact archive SHA-256. Verify the actual file hash, including cached files, before processing or publishing. The bulk-download URL is mutable: its future contents must not inherit May 2026 labels merely because the URL is unchanged. Retrieval time, HTTP `Last-Modified` and a stored checksum alone do not establish the inventory edition. No DENUE artifacts are published by the current MVP.
 
 ## Interpretation and geometry
 
@@ -18,7 +21,7 @@ Additional historical GHSL epochs can be prepared with `--epochs 1980,1985,1990,
 - GHSL values already contain square metres of built-up surface per 100 m grid cell. Sum the values and divide by 1e6; do not multiply by pixel area. Raster cells are selected by centre against a densified projected boundary. The same fixed rectangle is used for every epoch.
 - The fixed rectangle `[-100.60, 25.50, -100.00, 26.00]` is labelled **Rectángulo de estudio Monterrey**. It is not an official metropolitan boundary. Compare epochs within this rectangle only.
 - GHSL is estimated historical built surface, not a measurement of industry or water use. The nominal epoch date does not describe an individual acquisition.
-- DENUE selects actual establishments in SCIAN sectors 31–33. It does not measure water withdrawal. Its 05/2026 inventory publication date is 2026-05-20; no history is inferred from establishment registration dates.
+- The preserved, disabled DENUE implementation selects establishments in SCIAN sectors 31–33; those records would not measure water withdrawal. INEGI's 05/2026 bulletin was published on 2026-05-20, but that fact does not identify an arbitrary later download from the mutable URL. No history may be inferred from establishment registration dates.
 - Dynamic World requires an authenticated export and is not included in these artifacts unless a separately verified export is prepared.
 
 ## Sources and reuse

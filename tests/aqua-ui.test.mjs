@@ -283,6 +283,44 @@ test('NISAR mode shows sourced daily RGB, retains each reservoir actual date, an
   assert.match(f.query('#surface-value').textContent, /km²/);
 });
 
+test('selecting a focused reservoir card preserves keyboard focus after the cards rerender', async t => {
+  const f = await controllerFixture(t);
+  for (const id of ['cerro-prieto', 'el-cuchillo']) {
+    const button = f.query(`[data-area="${id}"]`);
+    button.focus();
+    assert.equal(f.window.document.activeElement, button);
+    // A native button activated by the keyboard dispatches click. jsdom does not
+    // implement the browser's default Enter/Space activation, so dispatch it here.
+    f.click(button);
+    const selected = f.query(`[data-area="${id}"]`);
+    assert.equal(selected.getAttribute('aria-pressed'), 'true');
+    assert.equal(f.query('#selected-name').textContent, RESERVOIRS.find(area => area.id === id).name);
+    assert.equal(f.window.document.activeElement, selected, 'focus must follow the selected card instead of falling back to body');
+  }
+});
+
+test('monthly storage cards disclose the unknown measurement day and remove that note for exact daily records', async t => {
+  const f = await controllerFixture(t);
+  f.click(f.query('.aq-chart-ranges [data-chart-range="archive"]'));
+  const monthlyButton = f.all('#storage-chart tbody button').find(button => button.textContent === labelDate('2024-06'));
+  assert.ok(monthlyButton, 'the real archive contains the June 2024 monthly records');
+  f.click(monthlyButton);
+  assert.equal(f.query('#timeline-date').textContent, labelDate('2024-06'));
+  for (const card of f.all('#reservoir-cards button')) {
+    assert.match(card.querySelector('.card-date').textContent, /día no especificado/);
+    assert.ok(card.querySelector('.card-date').textContent.includes(labelDate('2024-06')));
+  }
+  const cuchillo = f.query('[data-area="el-cuchillo"]');
+  assert.ok(cuchillo.querySelector('.card-volume').textContent.includes(number(370.7)), 'the monthly value is preserved with its temporal limitation');
+
+  f.click(f.query('#story-alberto'));
+  for (const card of f.all('#reservoir-cards button')) {
+    assert.doesNotMatch(card.querySelector('.card-date').textContent, /día no especificado/);
+    assert.ok(card.querySelector('.card-date').textContent.includes(labelDate('2024-06-25')));
+  }
+  assert.ok(f.query('[data-area="el-cuchillo"] .card-volume').textContent.includes(number(947.68)), 'the exact CONAGUA observation retains its own value and date');
+});
+
 test('controller playback is deterministic, manual changes pause it, and before/after never offers future acquisitions', async t => {
   const f = await controllerFixture(t);
   const timeline = f.query('#master-timeline'), play = f.query('#play-button');

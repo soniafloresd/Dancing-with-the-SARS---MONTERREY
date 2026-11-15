@@ -26,7 +26,7 @@ await copyPublic(path.join(root, 'public'));
 await cp(path.join(root, 'node_modules/leaflet/dist'), path.join(output, 'vendor/leaflet'), { recursive: true });
 await cp(path.join(root, 'node_modules/leaflet/LICENSE'), path.join(output, 'vendor/leaflet/LICENSE'));
 await mkdir(path.join(output, 'docs'), { recursive: true });
-for (const name of ['nisar-verification.md', 'processing.md', 'DATA_CONTRACT.md']) {
+for (const name of ['nisar-verification.md', 'processing.md', 'DATA_CONTRACT.md', 'DEMO.md', 'PITCH.md']) {
   await cp(path.join(root, 'docs', name), path.join(output, 'docs', name));
 }
 for (const file of ['aqua.html', 'aqua.mjs', 'aqua-map.mjs', 'aqua-chart.mjs', 'data/hydrology/storage.json', 'data/sar/index.json', 'data/urban/index.json']) {

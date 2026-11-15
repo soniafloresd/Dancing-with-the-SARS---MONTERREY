@@ -1,6 +1,6 @@
 # Acceso y siguiente fase de procesamiento
 
-El explorador WaterPulse NL consulta metadatos públicos CMR sin API keys. Las imágenes de vista rápida también se pudieron obtener sin credenciales. No se ha ejecutado procesamiento de píxeles ni estimación de agua en esta entrega.
+El explorador WaterPulse NL consulta metadatos públicos CMR sin API keys. Las imágenes de vista rápida NISAR también se pudieron obtener sin credenciales. No se ha ejecutado procesamiento numérico de píxeles científicos NISAR ni estimación de agua a partir de NISAR. El MVP AQUA PULSE sí incluye procesamiento experimental Sentinel-1 para 2022, documentado en [processing/sar/README.md](../processing/sar/README.md). Este documento describe exclusivamente el trabajo NISAR pendiente.
 
 ## Credenciales para los archivos científicos
 
@@ -26,6 +26,6 @@ Pasos de aceptación propuestos para la siguiente fase:
 5. Calibrar una clasificación agua/no agua con datos de referencia independientes. Evaluar errores por vegetación inundada, viento, sombras radar, orillas y resolución. Los umbrales son hipótesis de trabajo hasta su validación local.
 6. Comparar fechas del mismo track, frame y configuración. Medir precisión con muestras independientes y acompañar las áreas estimadas con incertidumbre y fracción sin datos.
 
-Como definición de cálculo futura, para una intensidad gamma-0 positiva puede utilizarse `10 * log10(gamma0)` al expresarla en dB. La superficie se obtendría sumando el área de los píxeles clasificados como agua dentro del polígono y con datos válidos. Estos cálculos no están implementados en el explorador actual. Una superficie observada no determina por sí sola el volumen almacenado: harían falta relaciones elevación–área–volumen y/o mediciones hidrológicas adecuadas.
+Como definición de cálculo futura para NISAR, una intensidad gamma-0 positiva puede expresarse en dB mediante `10 * log10(gamma0)`. La superficie se obtendría sumando el área de los píxeles clasificados como agua dentro del polígono y con datos válidos. Estos cálculos no están implementados para NISAR en el explorador actual. Una superficie observada no determina por sí sola el volumen almacenado: harían falta relaciones elevación–área–volumen y/o mediciones hidrológicas adecuadas.
 
 La entrega de esta fase se consideraría comprobada cuando exista al menos un recorte georreferenciado inspeccionado, su máscara de validez, una clasificación evaluada y un registro reproducible del procesamiento. Hasta entonces, la interfaz debe seguir mostrando disponibilidad de productos y no inventar indicadores hidrológicos.

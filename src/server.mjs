@@ -72,7 +72,7 @@ export function createServer(options = {}) {
       if (relative.startsWith('/vendor/leaflet/')) {
         base = path.join(ROOT, 'node_modules', 'leaflet', 'dist');
         relative = relative.slice('/vendor/leaflet'.length);
-      } else if (['/docs/nisar-verification.md', '/docs/processing.md'].includes(relative)) {
+      } else if (['/docs/nisar-verification.md', '/docs/processing.md', '/docs/DATA_CONTRACT.md', '/docs/DEMO.md', '/docs/PITCH.md'].includes(relative)) {
         base = path.join(ROOT, 'docs');
         relative = relative.slice('/docs'.length);
       }

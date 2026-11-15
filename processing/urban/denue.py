@@ -22,6 +22,22 @@ def inside_bbox(lon, lat, bbox):
 
 
 def build_denue():
+    """Fail closed until an edition-to-archive binding has been verified."""
+    raise RuntimeError(
+        "DENUE processing is disabled for this MVP: the mutable download URL "
+        "does not establish an inventory edition. A verified edition manifest "
+        "with publication date, official release evidence and the exact archive "
+        "SHA-256 is required before enabling processing. No DENUE data was "
+        "downloaded or published."
+    )
+
+
+def _build_denue_unverified_legacy():
+    """Preserved implementation only; do not call without a verified manifest gate.
+
+    Its fixed May 2026 labels cannot identify a future mutable ZIP response.
+    The public build_denue entry point intentionally never invokes this code.
+    """
     archive, provenance = download(DENUE_URL, "denue_19_csv.zip")
     area = AREAS["monterrey"]
     points = []

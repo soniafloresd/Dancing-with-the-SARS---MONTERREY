@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "processing" / "urban"))
@@ -10,7 +11,7 @@ sys.path.insert(0, str(ROOT / "processing" / "urban"))
 import numpy as np
 from PIL import Image
 from ghsl import summarize_built, build_ghsl
-from denue import is_manufacturing, inside_bbox
+from denue import is_manufacturing, inside_bbox, build_denue
 from common import leaflet_bounds
 from satellite import dimensions
 
@@ -38,6 +39,14 @@ class UrbanScienceTests(unittest.TestCase):
             self.assertTrue(is_manufacturing(code))
         for code in ["221110", "431110", "211110", ""]:
             self.assertFalse(is_manufacturing(code))
+
+    def test_denue_is_blocked_before_network_or_publication_without_verified_edition(self):
+        with patch("denue.download") as download, patch("denue.write_json") as write_json, patch("denue.merge_index") as merge_index:
+            with self.assertRaisesRegex(RuntimeError, "verified edition manifest"):
+                build_denue()
+            download.assert_not_called()
+            write_json.assert_not_called()
+            merge_index.assert_not_called()
 
     def test_bbox_order_is_not_leaflet_order(self):
         box = [-100.6, 25.5, -100.0, 26.0]
