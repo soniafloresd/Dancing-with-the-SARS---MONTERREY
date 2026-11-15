@@ -1,0 +1,14 @@
+{
+  "name": "waterpulse-nl",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Explorador reproducible de disponibilidad NISAR para presas de Nuevo León",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test",
+    "refresh": "node scripts/refresh.mjs"
+  },
+  "dependencies": { "leaflet": "1.9.4" }
+}
