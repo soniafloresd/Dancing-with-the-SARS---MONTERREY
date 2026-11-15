@@ -13,7 +13,7 @@
   --product-radius: 16px;
 }
 html { scroll-padding-top: 110px; }
-body { font-family: Inter, "Segoe UI", system-ui, sans-serif; line-height: 1.6; }
+body { font-family: var(--font); line-height: 1.6; }
 [hidden] { display: none !important; }
 button, select, summary, a { touch-action: manipulation; }
 button, select, summary { cursor: pointer; }
