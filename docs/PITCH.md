@@ -1,6 +1,6 @@
 # AQUA PULSE · Guion de presentación
 
-Estos guiones describen el prototipo y los datos incluidos. Ajustar los tiempos con un ensayo; no presentar las máscaras experimentales como mediciones validadas ni el video de evidencia como una grabación de la aplicación.
+Estos guiones describen la versión 2 y sus datos incluidos. Ajustar los tiempos con un ensayo; no presentar las máscaras experimentales como mediciones validadas ni los escenarios como pronósticos operativos. El video conservado es un respaldo V1 y no contiene la ampliación V2 ni una grabación de la aplicación.
 
 ## Versión de tres minutos
 
@@ -12,50 +12,54 @@ AQUA PULSE conecta esas fuentes para explorar la historia del agua en Cerro Prie
 
 **0:25–1:10 · La demostración**
 
-En el mapa podemos elegir una presa y recorrer tres adquisiciones reales de Sentinel-1: enero, julio y noviembre de 2022. El radar aporta información incluso con nubes y permite buscar superficies compatibles con agua.
+En el mapa podemos elegir una presa y recorrer fechas reales seleccionadas entre 2015 y noviembre de 2026, con especial atención a la crisis de 2022. El radar aporta información incluso con nubes y permite buscar superficies compatibles con agua.
 
-En cian mostramos el cuerpo principal conectado de agua candidata. Son resultados experimentales, todavía sin validación independiente. El prototipo contiene nueve observaciones: siete publican un área candidata y dos no superan el control de calidad. En esos dos casos no dibujamos agua ni publicamos una cifra. Un resultado rechazado no significa que la presa estuviera vacía.
+En cian mostramos el cuerpo principal conectado de agua candidata. Hay 30 observaciones Sentinel-1: 24 áreas experimentales y seis rechazos de calidad. En los rechazos conservamos la evidencia, pero no mostramos una máscara aceptada ni una cifra de área. Un rechazo no significa que la presa estuviera vacía.
 
-Las imágenes ópticas de fondo también son reales, pero pertenecen a 2026. Su fecha permanece visible y no cambia para aparentar una imagen histórica.
+La fecha solicitada y la fecha de la imagen permanecen separadas. Los fondos ópticos pertenecen a 2026; no aparentan ser fotografías de los años anteriores. NISAR aporta tres vistas oficiales recientes en falso color, sin áreas derivadas.
 
 **1:10–1:50 · Qué aporta cada fuente**
 
-La superficie observada por radar no equivale al volumen almacenado. Por eso mostramos los registros oficiales por separado, en hectómetros cúbicos. Los cortes publicados por CONAGUA para junio de 2024 permiten contrastar la situación antes y después de Alberto sin inventar los días intermedios.
+La superficie por radar no equivale al volumen almacenado. Mostramos 123 registros oficiales en hectómetros cúbicos, con doce estimaciones identificadas y los huecos del archivo visibles. Los cortes CONAGUA de junio de 2024 permiten explorar el cambio después de Alberto sin inventar los días intermedios.
 
-GHSL añade otra escala de tiempo: estima aproximadamente 96 kilómetros cuadrados de superficie construida en 1975 y 264 en 2020, dentro del mismo rectángulo de estudio. Esa comparación aporta contexto territorial. No representa un límite oficial metropolitano ni demuestra por sí sola una causa de la crisis.
+GHSL añade seis épocas de superficie construida: aproximadamente 96 kilómetros cuadrados en 1975 y 264 en 2020, dentro del mismo rectángulo. Faltan cuatro épocas. La comparación multivariable conserva unidades y fechas; no convierte una correlación en causa de la crisis.
 
-**1:50–2:30 · Lo que hace verificable al proyecto**
+**1:50–2:30 · Explorar escenarios con límites visibles**
 
-Cada capa conserva su fuente, fecha, unidad y calidad. Los vacíos siguen visibles. Los procesos y los archivos derivados acompañan al código, y la evidencia principal puede consultarse sin conexión.
+El módulo Pronóstico permite comparar persistencia y cambios históricos P25/P75 a 30, 60 y 90 días. Son supuestos transparentes, no una regresión ni una predicción hidrológica validada. Se muestra la fecha del volumen que sirve de base y el error retrospectivo mensual, que no valida esos horizontes diarios exactos.
 
-También verificamos productos NISAR en catálogo e incorporamos vistas previas oficiales de las tres presas, publicadas por NASA GIBS y ASF. Son imágenes reales de 2026 en falso color, sin áreas derivadas. El análisis de píxeles científicos NISAR queda pendiente del acceso autenticado y de su validación.
+La meteorología se presenta por separado, con su ventana y fecha de consulta. No transformamos lluvia en volumen sin una relación calibrada, ni presentamos los percentiles como probabilidades de sequía.
 
-**2:30–3:00 · El siguiente paso**
+**2:30–3:00 · Pasar de la evidencia a una revisión útil**
 
-Queremos que estudiantes, comunidades y analistas puedan revisar la evidencia detrás de una historia del agua. Antes de ofrecer predicciones, necesitamos validar las máscaras con referencias independientes, ampliar las fechas comparables y medir el error de cualquier modelo.
+En Actuar, Ciudadanía y Agricultura reciben consejos con fuentes de CONAGUA, SADM y FAO: qué revisar en casa o qué información reunir sobre suelo y cultivo. Son orientaciones educativas; no anuncian cortes ni prescriben cantidades de riego.
 
-AQUA PULSE empieza con una promesa concreta: mostrar qué observamos, de dónde viene y qué todavía no podemos afirmar.
+Cada dato conserva fuente, fecha, unidad y calidad. El trabajo pendiente es explícito: validar las mediciones, mejorar el modelo y resolver los accesos faltantes. AQUA PULSE permite explorar una historia del agua que se puede comprobar.
 
 ## Versión de noventa segundos
 
 La crisis del agua de Monterrey dejó huellas en sus presas y en la vida de sus habitantes. AQUA PULSE reúne radar satelital, almacenamiento oficial y contexto urbano para explorar esa historia.
 
-En Cerro Prieto, La Boca y El Cuchillo podemos recorrer tres adquisiciones reales de Sentinel-1 de 2022. El cian representa agua candidata: una clasificación experimental del cuerpo principal conectado, todavía sin validación independiente. De nueve observaciones, siete publican un área y dos no superan el control de calidad. Esos rechazos permanecen visibles y no significan agua cero.
+En Cerro Prieto, La Boca y El Cuchillo hay 30 observaciones Sentinel-1 en fechas seleccionadas de 2015 a 2026: 24 áreas experimentales y seis rechazos. El cian representa el cuerpo principal conectado de agua candidata. Los rechazos no significan agua cero y consultar otro año no crea una nueva imagen.
 
-El volumen se consulta por separado, en reportes oficiales. No convertimos superficie en almacenamiento. GHSL aporta estimaciones históricas de superficie construida dentro de un rectángulo fijo; las imágenes ópticas de contexto conservan su fecha real de 2026.
+Los 123 registros oficiales de volumen se consultan por separado. GHSL aporta seis épocas de superficie construida en un rectángulo fijo, con cuatro pendientes. NISAR muestra tres vistas oficiales recientes, sin áreas derivadas.
 
-Cada dato tiene fuente, fecha, unidad y calidad. NISAR aporta catálogo y vistas previas oficiales de 2026, sin áreas derivadas; sus píxeles científicos todavía no forman parte del análisis.
+Podemos explorar persistencia y cambios históricos P25/P75 a 30, 60 y 90 días. No son predicciones operativas: la lluvia no alimenta el cálculo y los percentiles no son probabilidades. Los consejos de Ciudadanía y Agricultura enlazan fuentes públicas y conservan las fechas de la evidencia.
 
-El siguiente paso es validar, ampliar las observaciones y evaluar modelos antes de prometer pronósticos. Nuestra aportación es una historia del agua que se puede explorar y comprobar, con sus límites a la vista.
+Nuestra aportación es unir evidencia, escenarios comprensibles y acciones que cada persona puede evaluar, mostrando los límites de lo que sabemos.
 
 ## Frases útiles durante preguntas
 
-- **¿Ya predice sequías?** No. La predicción está pospuesta hasta disponer de una serie adecuada y validación temporal del error.
+- **¿Ya predice sequías?** No. Funciona un módulo de escenarios de almacenamiento: persistencia y percentiles de cambios históricos. No produce probabilidades de sequía ni un pronóstico operativo validado.
+- **¿Es regresión o usa lluvia para calcular el volumen?** No. Persistencia repite la última base observada; P25/P75 aplican cambios mensuales históricos. La meteorología tiene su propia ventana y se muestra como contexto independiente.
+- **¿Los percentiles son una banda de confianza?** No. Describen la muestra histórica y pueden quedar del mismo lado de la persistencia. Hay diagnósticos mensuales retrospectivos, pero cero pares de validación a 30/60/90 días exactos.
 - **¿El área es el agua disponible para consumo?** No. El radar produce una superficie candidata en km²; los volúmenes en hm³ proceden de reportes oficiales.
-- **¿Los dos rechazos significan presas vacías?** No. Indican que esa clasificación no superó el control de calidad.
+- **¿Los seis rechazos significan presas vacías?** No. Indican que esas clasificaciones no superaron el control de calidad.
 - **¿Usaron NISAR para 2022?** No. El archivo histórico de esta demo utiliza Sentinel-1. NISAR aparece en el catálogo y en vistas previas oficiales de 2026, con sus propias fechas.
 - **¿El azul de NISAR es agua detectada?** No necesariamente. Es una visualización oficial en falso color, sin máscara ni área de agua derivada por el proyecto. La madurez validada de la colección de origen no valida una medición de agua.
 - **¿El crecimiento urbano explica la crisis?** Esta comparación no demuestra causalidad. GHSL muestra una estimación de superficie construida en una zona fija, sin atribuir consumos industriales ni domésticos.
+- **¿Por qué faltan capas?** Dynamic World respondió 401 sin autenticación; DENUE requiere verificar la edición y el hash antes de habilitarse; cuatro épocas GHSL fallaron en el servidor JRC. No se rellenaron esos huecos con datos sintéticos.
+- **¿Los consejos indican cuánto regar o cuándo habrá cortes?** No. Son reglas educativas con fuentes para revisar pérdidas domésticas, lluvia efectiva y necesidades de información del suelo/cultivo. No sustituyen decisiones locales ni instrucciones de una autoridad.
 - **¿Es una grabación del sitio?** El MP4 es un recorrido de evidencia generado con los archivos reales del proyecto. Está rotulado como respaldo sin conexión; no simula una sesión de la aplicación.
 
-Las cifras del guion corresponden a los índices de datos incluidos y al manifiesto del video. Las vistas previas NISAR están disponibles por separado y no aparecen en el MP4 actual. Revisar nuevamente si cambia el control de calidad antes de la presentación.
+Las cifras de este guion corresponden a los índices V2, no al manifiesto del video V1. El respaldo conserva nueve observaciones SAR de 2022, GHSL 1975/2020 y seis cortes de volumen de junio de 2024. No contiene la ampliación V2, escenarios, consejos ni imágenes NISAR. Su recorrido original está descrito en [DEMO.md](DEMO.md). La revisión visual de la aplicación V2 continúa pendiente; el guion no constituye evidencia de que haya pasado.

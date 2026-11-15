@@ -1,5 +1,26 @@
 # AQUA PULSE delivery board
 
+## Iteration 2 — authorized 15 November 2026
+
+Delivered locally and published as be79d0e (source evidence) and d44a3fb (calendar, charts, scenarios and advice). Automated verification: 80 Node tests, 26 Python tests and production build passed. The original demo and history remain available. Native Chrome accessibility confirms 2025 synchronization; screenshots still time out, so desktop/mobile appearance is not certified. Remaining source limits and the explicitly preserved V1 backup are documented in docs/iteration2-validation.md.
+
+Checkpoint: baseline 2de23a6 preserved on backup/aqua-v1-before-iteration2-20261115; 51 Node baseline tests passed. Root owns integration and Git. Four native slots total (root + three workers).
+
+| Module / role | Owner | Status | Ownership / evidence |
+|---|---|---|---|
+| Global temporal state and map | root | integrated, tested | aqua.mjs, aqua-temporal.mjs, aqua-map.mjs, aqua.html, iteration2 CSS |
+| SAR scientist | historical_sar_plan | done: 30 observations, 24 experimental / 6 rejected | processing/sar/, public/data/sar/, tests/sar* |
+| Urban / geospatial / chart UX | frontend | done: 6 authentic epochs, comparison and chart tests pass | processing/urban/, public/data/urban/, aqua-chart.mjs/CSS, hydrology-chart tests |
+| Forecast scientist | planning_audit | done: persistence and historical scenarios; 123-record snapshot | processing/forecast/, public/data/forecast/, aqua-forecast.mjs/CSS, forecast tests |
+| Water advisory | planning_audit, second wave | done: profiles and contextual rules, primary sources | aqua-advisory.mjs/CSS, public/data/advisory/, advisory tests/docs |
+| Multivariable chart | root | done: original units, normalized, paired exploration | aqua-multivariable*.mjs/CSS, multivariable tests |
+| Hydrological evidence | root | 123 observations, previous 87 unchanged | 2025 official annex, reported fill percentages, official-facts/build-storage |
+| Scientific QA and browser | root + planning_audit | automated / scientific passed; visual blocked | 80 Node + 26 Python pass, build passes. Chrome AX confirms 2025 synchronization; native screenshot times out. No visual pass claimed. |
+
+Confirmed causes: the prior radar archive only contained three 2022 dates; retaining its latest image was expected data behavior, not cache failure. The global selector only exposed actual records instead of every calendar year. Storage inspector retained a prior value when no exact matching record existed. New contract separates requested calendar date from source observation and reports held/missing/rejected data explicitly.
+
+Do not reinterpret GHSL as industry, NISAR RGB as a water mask, or a change in stored volume as proportional spatial change. Keep unavailable Dynamic World/industrial data explicit. Model forecasts and advice are exploratory; weather context is independent unless calibrated.
+
 Execution start: 2026-11-15 10:57 UTC / 04:57 America/Mexico_City.
 CRITICAL DEADLINE: presentation 2026-11-15 12:00 America/Mexico_City (18:00 UTC). Map+first official chart before 07:30 local; SAR timeline and feasible GHSL before 09:00; integration/design before 10:00; freeze features 10:30 (16:30 UTC); tests, backup video, README and pitch 10:30–11:30. Predictor, annual expansion, DENUE and Dynamic World deferred from critical path.
 

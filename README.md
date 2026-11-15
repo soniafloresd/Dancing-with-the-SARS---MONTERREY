@@ -4,19 +4,23 @@
 
 Proyecto NASA Space Apps 2026. Repositorio original: **Dancing-with-the-SARS---MONTERREY**. Esta integración conserva tanto el commit inicial del repositorio como el historial de la demo local WaterPulse NL. La evolución hacia AQUA PULSE se realiza por hitos comprobables; no se presentan funciones pendientes como terminadas.
 
-## MVP AQUA PULSE — 15 noviembre 2026
+## AQUA PULSE · versión 2 — 15 noviembre 2026
 
 La ruta principal sirve el nuevo observatorio; el catálogo original sigue disponible en `/index.html`, sin eliminar su código ni su historial.
 
 - Mapa Leaflet de las tres presas con marcadores, selección, vista regional y capas independientes.
-- Nueve recortes reales Sentinel-1 RTC: 9 enero, 20 julio y 17 noviembre de 2022, sobre tres presas. Radar y máscaras experimentales; los resultados que fallan el control de calidad no muestran un área ni una máscara de agua.
-- Línea temporal con adquisiciones reales, reproducción, velocidad y comparador antes/después. Cada indicador conserva la fecha real de su último registro disponible; no se interpola entre imágenes.
-- 87 registros oficiales de almacenamiento en hm³, 29 por presa. Fuentes CONAGUA/SMN, SADM y anexos del Gobierno de Nuevo León; estimaciones oficiales y huecos señalados. Suma de tres presas exclusivamente en periodos comunes.
-- Cuatro recortes Sentinel-2 de contexto, con fecha propia, y superficie construida GHSL de 1975/2020 en un rectángulo fijo de estudio. El fondo óptico no representa la fecha histórica del radar.
+- 30 observaciones reales Sentinel-1 RTC de las tres presas, en diez fechas seleccionadas entre noviembre de 2015 y noviembre de 2026: 24 áreas candidatas experimentales y seis clasificaciones rechazadas. Los rechazos conservan el radar y la evidencia, con área `null` y sin máscara de agua aceptada en el mapa. Las nueve observaciones originales de 2022 permanecen intactas.
+- Línea temporal global con selección de año desde 1975, mes y fecha concreta, reproducción y comparador antes/después. Consultar una fecha no crea una observación: cada capa conserva su fecha real y señala la evidencia anterior o ausente. No se interpolan máscaras ni se reconstruyen polígonos a partir del volumen.
+- 123 registros oficiales de almacenamiento en hm³, 41 por presa: 111 observados y 12 estimaciones oficiales señaladas. Seis fuentes CONAGUA/SMN, SADM y Gobierno de Nuevo León, con periodos discontinuos entre octubre de 2021 y el 12 de octubre de 2026. La suma de las tres presas exige fecha y precisión temporal compatibles.
+- Cuatro recortes Sentinel-2 de contexto, con fecha propia de 2026, y seis épocas GHSL: 1975, 1980, 1985, 1990, 1995 y 2020. GHSL estima superficie construida en un rectángulo fijo; faltan cuatro épocas, que permanecen visibles como huecos. El fondo óptico no representa la fecha histórica del radar.
 - Tres vistas previas oficiales NISAR GCOV en color, descargadas de NASA GIBS: Cerro Prieto y El Cuchillo, 30 octubre 2026; La Boca, 6 noviembre 2026. La fecha efectiva se verificó contra cabeceras GIBS y metadatos CMR. Son visualizaciones de radar real, **sin área derivada**; su modo temporal está separado de Sentinel-1.
 - Catálogo NISAR auténtico con madurez separada. Los productos de origen de estas tres vistas pertenecen a la colección validada; eso no valida una clasificación propia. El procesamiento numérico de HDF5 sigue pendiente de acceso Earthdata; **NISAR no observó la sequía de 2022**.
 
-El predictor, Dynamic World, DENUE y la exploración multivariable se posponen para proteger la demo. Los 1,836 registros meteorológicos ERA5 preparados en `public/data/hydrology/weather.json` son reanálisis modelado, no mediciones de estación, y todavía no se presentan como un predictor.
+- Exploración multivariable con unidades originales, índices por variable y pares temporales compatibles para correlación. Los 1,836 registros ERA5 de periodos de 2022/2024 son reanálisis modelado, no estaciones ni promedios de cuenca; una relación visual no demuestra causalidad.
+- Módulo **Pronóstico** con persistencia y escenarios exploratorios de 30/60/90 días basados en percentiles P25/P75 de cambios mensuales históricos. No es una regresión ni un pronóstico hidrológico operativo: la lluvia y el área SAR no se convierten en volumen. El contexto meteorológico NOAA GFS a 16 días y la referencia ERA5 2015–2024 conservan sus fechas propias.
+- **Actuar** ofrece consejos con fuentes para los perfiles Ciudadanía y Agricultura. Son reglas educativas relacionadas con el escenario y el contexto disponible; no anuncian cortes de agua, asignaciones de riego ni instrucciones personalizadas de una autoridad.
+
+Dynamic World, DENUE y cuatro épocas GHSL siguen pendientes por causas documentadas. El [estado de la versión 2](docs/iteration2-validation.md) separa datos incluidos, comprobaciones y bloqueos.
 
 ### Ejecutar y comprobar
 
@@ -34,7 +38,7 @@ Abre **http://127.0.0.1:4173/**. Si el servidor ya está iniciado, basta abrir l
 
 Para una demo sin Internet, elige **Solo capas locales** como fondo del mapa. Las imágenes Sentinel-2, radar, máscaras, GHSL, la gráfica y el catálogo guardado están en el proyecto. Las teselas NASA GIBS/OpenStreetMap y la actualización CMR requieren conexión; no se precargan teselas OSM.
 
-El [respaldo de presentación](http://127.0.0.1:4173/backup.html) incluye un MP4 local de 114 segundos y ocho láminas con datos reales. Es un recorrido de evidencia, no una grabación simulada de la interfaz. Consulta [DEMO.md](docs/DEMO.md) y [PITCH.md](docs/PITCH.md) para el ensayo.
+El [respaldo de presentación](http://127.0.0.1:4173/backup.html) conserva el **video V1** de 114 segundos y ocho láminas con datos reales. Es un recorrido de evidencia, no una grabación de la interfaz. No contiene la ampliación SAR, las épocas GHSL adicionales, los escenarios ni los consejos de V2; tampoco incluye las imágenes NISAR. Consulta [DEMO.md](docs/DEMO.md) y [PITCH.md](docs/PITCH.md) para distinguir el recorrido actual del respaldo.
 
 ### Arquitectura y reproducción
 
@@ -44,19 +48,29 @@ El [respaldo de presentación](http://127.0.0.1:4173/backup.html) incluye un MP4
 | Mapa | Leaflet 1.9.4, GeoJSON y PNG/WebP pequeños en EPSG:4326 |
 | Servidor local | `src/server.mjs`, Node HTTP; escucha solo en 127.0.0.1 |
 | Catálogo NISAR | NASA CMR/ASF, snapshots originales en `data/` |
-| Procesamiento | Python en `processing/sar/` y `processing/urban/`; Node en `processing/hydrology/` |
+| Procesamiento | Python en `processing/sar/` y `processing/urban/`; Node en `processing/hydrology/` y `processing/forecast/` |
+| Escenarios y consejos | `public/aqua-forecast.mjs`, `public/aqua-advisory.mjs`; reglas locales, sin API de IA |
 | Contrato | [DATA_CONTRACT.md](docs/DATA_CONTRACT.md), índices con fuentes, fechas, unidades, calidad y URL |
 | Vercel | `npm run build` → `dist/`; funciones Node en `api/`; configuración en `vercel.json` |
 
-La aplicación consume resultados pequeños ya procesados. No descarga HDF5 NISAR completos en el navegador. Consulta los README de [SAR](processing/sar/README.md), [hidrología](processing/hydrology/README.md) y [urbanización](processing/urban/README.md) para fuentes y comandos de reproducción.
+La aplicación consume resultados ya procesados. No descarga HDF5 NISAR completos en el navegador. Consulta los README de [SAR](processing/sar/README.md), [hidrología](processing/hydrology/README.md), [urbanización](processing/urban/README.md) y [escenarios](processing/forecast/README.md), además de las [reglas de consejos](docs/advisory.md), para fuentes y reproducción.
 
 ### Reglas científicas de esta entrega
 
 **Área no es volumen.** Las máscaras SAR estiman agua candidata en km²; el almacenamiento oficial está en hm³. No calculamos porcentajes usando capacidades inconsistentes. Las máscaras no son una cartografía validada: su metodología y diagnósticos se conservan por observación. La resolución nativa Sentinel-1 (~20 × 22 m) se distingue del espaciado de su rejilla de 10 m.
 
-La serie hidrológica es parcial. Los CSV históricos SIH quedaron bloqueados por el proveedor; se recuperaron tablas oficiales alternativas. Dos anexos se consultaron mediante texto indexado de sus documentos oficiales y se identifica esa limitación. Los cortes diarios CONAGUA/SMN de junio 2024 y CONAGUA/SADM de enero 2022/2023 se contrastaron con PDF descargado y renderizado. Los meses sin día conocido conservan formato `YYYY-MM`; no se inventa una fecha diaria.
+La serie hidrológica es parcial. Los CSV históricos SIH quedaron bloqueados por el proveedor; se recuperaron tablas oficiales alternativas. Tres anexos se consultaron mediante texto indexado de sus documentos oficiales y se identifica esa limitación, sin afirmar revisión visual de esos PDF. Los cortes diarios CONAGUA/SMN de junio 2024 y CONAGUA/SADM de enero 2022/2023 se contrastaron con PDF descargado y renderizado. Los meses sin día conocido conservan formato `YYYY-MM`; no se inventa una fecha diaria.
 
-GHSL representa superficie construida estimada en `[-100.60,25.50,-100.00,26.00]`, no el límite oficial del área metropolitana ni actividad industrial. Los años 1975/2020 son épocas nominales del modelo. Las relaciones visuales entre variables no demuestran causalidad.
+GHSL representa superficie construida estimada en `[-100.60,25.50,-100.00,26.00]`, no el límite oficial del área metropolitana ni actividad industrial. Sus seis años son épocas nominales del modelo. Las relaciones visuales entre variables no demuestran causalidad.
+
+Los escenarios mantienen la última base oficial observada anterior al corte elegido, o le aplican un cambio mensual histórico P25/P75 escalado por `días/30`, con límite inferior cero. Excluyen estimaciones oficiales y saltos entre meses ausentes. Los percentiles no son probabilidades ni intervalos de confianza. Hay diagnósticos retrospectivos a uno, dos y tres meses nominales, pero **cero pares de validación a 30/60/90 días exactos**. No se modelan operación, aportaciones, extracciones ni capacidad máxima.
+
+### Bloqueos documentados
+
+- **Dynamic World:** la API oficial devolvió HTTP 401 sin autenticación. No se publicó una exportación científica, máscara o serie numérica; requiere un proyecto Earth Engine autorizado y una exportación verificada.
+- **DENUE:** el procesamiento está desactivado antes de descargar. Falta un manifiesto que vincule edición y fecha de publicación verificadas con el SHA-256 del archivo real; la URL mutable no prueba la edición.
+- **GHSL 2000/2005/2010/2015:** faltan por timeouts y errores HTTP del servidor oficial JRC. No hay interpolaciones sustitutas.
+- **NISAR científico:** las vistas RGB ya están incluidas, pero leer y analizar covarianzas científicas requiere acceso Earthdata normal y controles específicos del sensor.
 
 ### Preparación de Vercel
 
@@ -64,9 +78,9 @@ Importa este repositorio, selecciona Node.js 24 y deja que `vercel.json` defina 
 
 ### Estado de verificación
 
-La compilación local y las pruebas de lógica, API, contratos, fechas, datos y procesamiento se ejecutan antes de cada publicación estable. Las pruebas DOM son complementarias: no sustituyen comprobar el diseño en un navegador real. La activación de la ventana de Chrome mediante Computer Use está fallando actualmente; la revisión visual de escritorio/móvil continúa pendiente, sin declararla aprobada.
+La compilación local y las pruebas de lógica, API, contratos, fechas, datos y procesamiento forman parte del cierre de integración. Las pruebas DOM son complementarias: no sustituyen comprobar el diseño en un navegador real. En V2, una lectura del árbol de accesibilidad de Chrome confirmó el selector 2025, el mapa con adquisición del 16 de julio de 2025 y la gráfica con fecha global 2025. Es una comprobación parcial de lectura; los errores de captura/geometry y timeout impiden declarar aprobada la revisión visual de escritorio y móvil.
 
-Último control automatizado del MVP: **51 pruebas Node y 20 pruebas Python aprobadas**, además de `npm run build`. Se ejecuta Leaflet real sobre un DOM de prueba para verificar exclusión de máscaras rechazadas, selección temporal, separación NISAR/Sentinel-1 y reutilización de capas; esto no verifica apariencia en pantalla. El MP4 se decodificó y se comprobaron duración, dimensiones y hashes de los datos utilizados.
+El cierre automatizado de V2 registra **80/80 pruebas Node y 26/26 pruebas Python aprobadas**, además de `npm run build`. Incluye integración temporal, comparación GHSL y enlace entre escenarios y consejos. Las 16 pruebas SAR forman parte de ese control Python; también se comprobó la preservación íntegra de los 45 archivos de las nueve observaciones de 2022. El [registro V2](docs/iteration2-validation.md) separa estas comprobaciones de la revisión visual pendiente. La decodificación, duración, dimensiones y hashes del MP4 corresponden al respaldo V1.
 
 El primer push seguro está en [`a9ebe03`](https://github.com/soniafloresd/Dancing-with-the-SARS---MONTERREY/commit/a9ebe03db43098944ee85193ddc9cea003cde834), que integra ambos historiales. Los avances posteriores se publican sin force push. El MVP se publicó en [`dcc5d29`](https://github.com/soniafloresd/Dancing-with-the-SARS---MONTERREY/commit/dcc5d2972e0d938d851e7254de70160cc1e39cca). El acceso Git autenticado funciona, pero la API anónima de GitHub devuelve 404 para el repositorio (15 noviembre 2026): el acceso público no está verificado. Revisar la visibilidad desde la cuenta propietaria antes de compartirlo con jueces; no se han modificado sus permisos.
 
