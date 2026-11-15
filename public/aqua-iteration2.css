@@ -1,0 +1,15 @@
+.hero{padding-top:32px;padding-bottom:24px}.hero h1{font-size:clamp(32px,3vw,48px)}
+.topbar{position:sticky;top:0;z-index:1000}.timeline-panel{border-top:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0}.map-workspace{border-radius:0 0 12px 12px}.coverage-details{font-size:12px;color:var(--muted);margin-top:12px}.coverage-details summary{cursor:pointer;color:var(--cyan)}.calendar-request{margin-top:10px}.timeline-panel .timeline-foot{margin-top:7px}
+.topbar nav{gap:24px}.calendar-request{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--muted)}
+.calendar-request input{color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:7px 10px;font:inherit}
+.calendar-request span{font-size:11px}.timeline-actions{flex-wrap:wrap}.timeline-actions select{max-width:240px}
+.coverage-ledger{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+.coverage-item{border-left:2px solid #416074;padding-left:12px;min-width:0}.coverage-item.in_period{border-color:var(--green)}.coverage-item.held,.coverage-item.rejected{border-color:#e5bc76}
+.coverage-item>span{font-size:11px;color:var(--muted);display:block}.coverage-item strong{font-size:13px;display:block;margin:4px 0}.coverage-item p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}
+.map-observation-status{position:absolute;z-index:415;top:52px;left:18px;max-width:min(360px,70%);background:#08131ee8;border:1px solid #41596b77;border-radius:6px;padding:9px 12px;pointer-events:none;display:grid;gap:3px;font-size:11px;box-shadow:0 3px 15px #0002}.map-observation-status b{font-size:12px}.map-observation-status .held-note{color:#f1ce91}.compare-caption{top:158px}
+.forecast-section,.advisory-section{padding-top:60px}.multivariable-shell{margin-top:26px}.layer-details{overflow-wrap:anywhere}
+.map-stage .leaflet-image-layer{transition:opacity .35s ease}.quality-tag{white-space:normal}#water-mode-note{font-size:11px;line-height:1.5}
+@media(max-width:950px){.coverage-ledger{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-note{display:none}.topbar nav{gap:14px}.topbar .evidence-link{display:none}}
+@media(max-width:700px){.hero h1{font-size:36px}.topbar nav{margin-left:0;flex:1;justify-content:flex-end}.topbar nav a{font-size:11px}.timeline-actions select{max-width:100%}.map-observation-status{top:48px;left:12px;font-size:11px;max-width:calc(100% - 70px);padding:7px 9px}.map-observation-status b{font-size:11px}.coverage-ledger{gap:16px 10px}.forecast-section,.advisory-section{padding-top:40px}.map-caption{bottom:74px}.compare-caption{top:170px}.map-sidebar #water-mode-note{grid-column:1/-1}.map-sidebar .layer-details{grid-row:auto}.map-sidebar .area-metric{grid-row:auto}}
+@media(max-width:380px){.topbar nav{justify-content:space-between;flex-basis:100%}.coverage-ledger{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.map-stage .leaflet-image-layer{transition:none}}

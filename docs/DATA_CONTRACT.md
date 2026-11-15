@@ -22,9 +22,14 @@ NISAR browse uses a separate `/data/sar/nisar-browse.json` envelope with no nume
 
 ## Metrics
 - SAR: variable `surface_water_area`, unit `km2`. Store real mask + radar overview, validity coverage, algorithm/parameters in sidecar metadata. Independent S1 and NISAR series. No area when quality fails; source JRC max extent is an AOI, never current water.
-- Storage: variable `storage`, unit `hm3`. Missing dates/values remain missing. Root derives combined storage only on exact common dates for all 3 reservoirs. `fill_percentage` unit `%` only from independently documented capacity consistent with source/date.
+- Storage: variable `storage`, unit `hm3`. Missing dates/values remain missing. Root derives combined storage only on exact common dates for all 3 reservoirs. A reported fill percentage may be copied from its cited source and original date; deriving one requires an independently documented capacity consistent with source/date. This application does not derive percentages or add them across reservoirs.
 - Weather: `precipitation` mm/day, `temperature` degC, `relative_humidity` %, `et0` mm/day. Label reanalysis/model vs station measurement. Preserve provider date granularity.
 - Urban: `built_up_area` km2 in fixed named boundary; observed/estimated epochs only. Industry points use `manufacturing_establishments` count and real snapshot date, not fabricated historical values.
 
 ## Demo gate
 First target: one real Sentinel-1 date ×3 reservoirs, one authentic official storage chart, working timeline. Annual history and advanced features follow. Sources are visible in UI and exports. On authentication failures continue independent work and document exact setup, never harvest credentials.
+# Iteration 2 additions
+
+`requestedDate` is a calendar query, not an observation. It may have year/month/day precision. `effectiveDate` limits the current period to today. Each layer still carries its actual acquisition/observation date and quality, and the UI distinguishes in-period, held, rejected and unavailable evidence.
+
+Official storage observations may include `fillPercentage`, `fillPercentageUnit: "%"`, and `fillPercentageMethod: "reported_by_source_not_recalculated"`. This optional quantity comes from the same cited report/period as volume. It is not calculated with a permanent reservoir capacity and must not be summed across reservoirs. Percentages over 100 are retained as published. No percentage is fabricated for records without one.

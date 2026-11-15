@@ -9,12 +9,14 @@ import { RESERVOIRS } from '../src/config.mjs';
 // DOM integration only: jsdom does not verify layout, map rendering, or browser accessibility.
 // Published fixtures and application code are real; network, animation, and time are boundaries.
 const readJson = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
-const [storage, sar, urban, nisar, html] = await Promise.all([
+const [storage, sar, urban, nisar, html, weather, forecast] = await Promise.all([
   readJson('../public/data/hydrology/storage.json'),
   readJson('../public/data/sar/index.json'),
   readJson('../public/data/urban/index.json'),
   readJson('../public/data/sar/nisar-browse.json'),
   readFile(new URL('../public/aqua.html', import.meta.url), 'utf8'),
+  readJson('../public/data/hydrology/weather.json'),
+  readJson('../public/data/forecast/index.json'),
 ]);
 const observations = [...storage.observations, ...combinedStorage(storage.observations)];
 
@@ -110,7 +112,7 @@ test('Alberto dates, combined volume, cursor, keyboard and accessible table sele
     const first = f.query('g.aq-chart-point');
     f.key(first, 'Enter');
     f.key(first, ' ');
-    assert.deepEqual(f.selections, ['2024-06-16', '2024-06-16']);
+    assert.deepEqual(f.selections, ['2024-06-25', '2024-06-16', '2024-06-16']);
     first.focus();
     f.key(first, 'ArrowRight');
     assert.equal(f.window.document.activeElement, f.all('g.aq-chart-point')[1]);
@@ -164,6 +166,7 @@ async function controllerFixture(t) {
     ['/api/reservoirs', RESERVOIRS], ['/data/hydrology/storage.json', storage],
     ['/data/sar/index.json', sar], ['/data/urban/index.json', urban],
     ['/data/sar/nisar-browse.json', nisar],
+    ['/data/hydrology/weather.json', weather], ['/data/forecast/index.json', forecast],
   ]);
   f.replace('fetch', async path => {
     requests.push(path);
@@ -185,15 +188,17 @@ test('controller keeps official chart, story navigation, provenance, and failed-
   assert.equal(f.query('#map-error').hidden, false);
   assert.match(f.query('#map-error').textContent, /Leaflet/);
   assert.equal(f.all('#reservoir-cards button').length, 3);
-  assert.equal(f.all('#storage-chart tbody tr').length, 48);
-  assert.equal(f.requests.length, 5);
+  const currentYear = String(new Date().getUTCFullYear());
+  assert.equal(f.all('#storage-chart tbody tr').length, observations.filter(row=>row.date.startsWith(currentYear)).length);
+  assert.equal(f.requests.length, 7);
+  assert.ok(f.query('[data-forecast-control="horizon"]'), 'the real forecast module must initialize, not only its fallback');
   assert.match(f.query('#app-status').textContent, /3 vistas NISAR/);
   assert.match(f.query('#app-status').textContent, /NISAR RGB no produce métricas de agua/);
   const links = f.all('#source-list a');
   for (const source of [...storage.sources, ...sar.sources, ...urban.sources, ...nisar.sources]) {
     if (source.url) assert.ok(links.some(link => link.href === source.url), `missing source ${source.id}`);
   }
-  assert.equal(f.query('#data-limitations').textContent, storage.warnings.join(' '));
+  assert.equal(f.query('#data-limitations').textContent, [...storage.warnings, ...urban.warnings].join(' '));
 
   f.click(f.query('#story-alberto'));
   assert.equal(f.query('#timeline-mode').value, 'all');
@@ -224,6 +229,30 @@ test('controller keeps official chart, story navigation, provenance, and failed-
   assert.equal(f.query('#surface-quality').textContent, qualityLabel('failed_quality'));
   assert.match(f.query('#layer-source').textContent, /la máscara y su área no se muestran como agua/);
   assert.match(f.query('#layer-source').textContent, /Resolución nativa: 20 × 22 m.*Espaciado de píxel: 10 m/);
+});
+
+test('global calendar selects every year and reports real held dates without retaining a stale inspector', async t => {
+  const f = await controllerFixture(t);
+  const year=f.query('#timeline-year');
+  assert.equal(year.options[0].value,'1975');assert.equal(year.options[year.options.length-1].value,String(new Date().getUTCFullYear()));
+  assert.ok([...year.options].some(option=>option.value==='1976'));
+  f.click(f.query('#story-alberto'));
+  year.value='1976';f.event(year,'change');
+  assert.equal(f.query('#timeline-date').textContent,'1976');
+  assert.match(f.query('#coverage-ledger').textContent,/1975/);
+  assert.match(f.query('#map-observation-status').textContent,/sin adquisición anterior/);
+  assert.equal(f.query('#storage-chart .aq-chart-inspect-value'),null);
+  assert.match(f.query('#storage-chart').textContent,/Sin registros/);
+  assert.match(f.query('#forecast-module').textContent,/Sin registro observado/);
+  year.value='2025';f.event(year,'change');
+  assert.equal(f.query('#timeline-date').textContent,'2025');
+  assert.match(f.query('#surface-date').textContent,/2025/);
+  const mode=f.query('#timeline-mode');mode.value='months';f.event(mode,'change');
+  assert.equal(Number(f.query('#master-timeline').max),11);
+  f.query('#master-timeline').value='6';f.event(f.query('#master-timeline'),'input');
+  assert.equal(f.query('#timeline-date').textContent,labelDate('2025-07'));
+  assert.ok(f.query('#storage-chart .aq-chart-date-status').textContent.includes(labelDate('2025-07')));
+  assert.match(f.query('#surface-date').textContent,/2025/);
 });
 
 test('NISAR mode shows sourced daily RGB, retains each reservoir actual date, and never derives water quantities', async t => {
@@ -281,6 +310,57 @@ test('NISAR mode shows sourced daily RGB, retains each reservoir actual date, an
   assert.equal(f.query('#layer-water').disabled, false);
   assert.equal(f.query('#layer-radar').disabled, false);
   assert.match(f.query('#surface-value').textContent, /km²/);
+});
+
+test('urban comparison uses genuine epochs and selecting a reservoir returns to its water context', async t => {
+  const f = await controllerFixture(t);
+  f.click(f.query('#story-urban'));
+  assert.equal(f.query('#selected-name').textContent, 'Monterrey');
+  assert.match(f.query('#surface-title').textContent, /construida/);
+  assert.equal(f.query('#timeline-date').textContent, '2020');
+  f.click(f.query('#compare-button'));
+  assert.equal(f.query('#compare-controls').hidden, false);
+  assert.deepEqual([...f.query('#before-date').options].map(option=>option.value), ['1975','1980','1985','1990','1995']);
+  assert.match(f.query('#compare-explanation').textContent, /GHSL/);
+  f.click(f.query('[data-area="cerro-prieto"]'));
+  assert.equal(f.query('#timeline-mode').value, 'years');
+  assert.equal(f.query('#timeline-date').textContent, '2020');
+  assert.equal(f.query('#selected-name').textContent, 'Cerro Prieto');
+  assert.equal(f.query('#compare-controls').hidden, true);
+  assert.match(f.query('#surface-date').textContent, /2020/);
+});
+
+test('a freely requested day synchronizes the dashboard without adding a satellite observation', async t => {
+  const f = await controllerFixture(t);
+  const input = f.query('#requested-date');
+  input.value = '2025-10-07'; f.event(input, 'change');
+  assert.equal(f.query('#timeline-date').textContent, labelDate('2025-10-07'));
+  assert.equal(f.query('#master-timeline').getAttribute('aria-valuetext'), labelDate('2025-10-07'));
+  assert.ok(Number(f.query('#master-timeline').value) > 0);
+  assert.match(f.query('#timeline-note').textContent, /una consulta no crea una observación/);
+  assert.match(f.query('#surface-date').textContent, /16 jul 2025/);
+  assert.match(f.query('#map-observation-status').textContent, /última imagen real/);
+  assert.ok(f.query('#storage-chart .aq-chart-date-status').textContent.includes(labelDate('2025-10-07')));
+  assert.match(f.query('#multivariable-chart .multi-context').textContent, /2025/);
+});
+
+test('forecast controls update contextual advice while preserving the selected user profile', async t => {
+  const f = await controllerFixture(t);
+  f.click(f.query('[data-advisory-profile="farmer"]'));
+  const horizon = f.query('[data-forecast-control="horizon"]');
+  horizon.value = '90'; f.event(horizon, 'change');
+  const scenario = f.query('[data-forecast-control="scenario"]');
+  scenario.value = 'historical_low'; f.event(scenario, 'change');
+  assert.equal(f.query('[data-advisory-profile="farmer"]').getAttribute('aria-pressed'), 'true');
+  assert.match(f.query('#advisory-module').textContent, /90 días/);
+  assert.match(f.query('#advisory-module').textContent, /P25/);
+  assert.ok(f.query('[data-advisory-card="irrigation-plan-review"]'));
+  assert.match(f.query('[data-forecast-value]').textContent, /hm³/);
+  f.click(f.query('[data-area="el-cuchillo"]'));
+  assert.equal(f.query('[data-forecast-control="reservoir"]').value, 'el-cuchillo');
+  assert.match(f.query('.aq-advisory-context').textContent, /El Cuchillo/);
+  f.click(f.query('[data-advisory-profile="citizen"]'));
+  assert.ok(f.query('[data-advisory-card="household-loss-review"]'));
 });
 
 test('selecting a focused reservoir card preserves keyboard focus after the cards rerender', async t => {

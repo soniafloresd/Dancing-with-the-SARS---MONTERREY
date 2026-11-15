@@ -11,6 +11,11 @@
 .aq-chart-eyebrow { color: var(--chart-muted); font-size: .65rem; font-weight: 700; letter-spacing: .14em; margin: 0 0 .5rem; }
 .aq-chart-heading h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 600; letter-spacing: -.035em; margin: 0; line-height: 1.25; }
 .aq-chart-unit { flex: none; color: var(--chart-muted); font-size: .7rem; padding-bottom: .1rem; white-space: nowrap; }
+.aq-chart-unit-description { color: var(--chart-muted); font-size: .75rem; margin: -.5rem 0 1rem; line-height: 1.6; }
+.aq-chart-window { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .75rem; margin-top: .9rem; }
+.aq-chart-window label { color: #d4e1f3; font-size: .75rem; }
+.aq-chart-window select { min-height: 40px; min-width: 120px; font-size: .75rem; }
+.aq-chart-window span { color: var(--chart-muted); font-size: .7rem; }
 .aq-storage-chart button { font: inherit; cursor: pointer; }
 .aq-storage-chart button:focus-visible, .aq-storage-chart a:focus-visible, .aq-storage-chart summary:focus-visible { outline: 2px solid #8bdfff; outline-offset: 3px; }
 .aq-chart-ranges { display: flex; width: fit-content; max-width: 100%; gap: .25rem; padding: .25rem; background: #0b1525; border: 1px solid #26364c; border-radius: .65rem; }
@@ -27,6 +32,8 @@
 .aq-chart-plot { width: 100%; min-width: 0; min-height: 240px; }
 .aq-chart-plot svg { display: block; width: 100%; overflow: visible; }
 .aq-chart-grid { stroke: #2a3a50; stroke-width: 1; stroke-dasharray: 2 5; }
+.aq-chart-gap { fill: #a5b5cb; fill-opacity: .07; pointer-events: none; }
+.aq-chart-empty-label { fill: #c4d3e5; font-size: 12px; font-family: inherit; }
 .aq-chart-axis { fill: #a1b0c3; font-size: 11px; font-family: inherit; font-variant-numeric: tabular-nums; }
 .aq-chart-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; opacity: .92; }
 .aq-chart-line.is-combined { stroke-width: 2.5; }

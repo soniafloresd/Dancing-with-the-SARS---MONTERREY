@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "verifiedOn": "2026-11-15",
+  "status": "ready",
+  "method": "Rule-based educational recommendations. Sources support the general practices; AQUA PULSE chooses relevance using scenario and dated inputs. No authority issued these personalized rules.",
+  "sources": [
+    {
+      "id": "conagua-saving",
+      "title": "CONAGUA · recomendaciones para ahorrar agua",
+      "url": "https://www.conagua.gob.mx/CONAGUA07/contenido/documentos/Recomendaciones%20para%20ahorrar%20el%20agua.pdf",
+      "provider": "Comisión Nacional del Agua, Gerencia de Cultura del Agua",
+      "publicationDate": "2014-06",
+      "verifiedOn": "2026-11-15",
+      "evidence": "Official four-page PDF text read. Page 1: inspect and repair leaking fixtures/pipes; water the garden when needed; avoid watering pavement; shorten showers and close taps during washing.",
+      "scope": "General household practices, not current local restrictions or a quantified savings promise."
+    },
+    {
+      "id": "sadm-leaks",
+      "title": "SADM · revisión de fugas en instalaciones interiores",
+      "url": "https://express.sadm.gob.mx/SADM/index.jsp?id_html=programas",
+      "provider": "Servicios de Agua y Drenaje de Monterrey",
+      "verifiedOn": "2026-11-15",
+      "evidence": "Official Programas page, Ajuste de consumo por fuga, procedure item 1: investigate unusual consumption and inspect the meter with all taps closed.",
+      "scope": "Leak-check guidance only. No eligibility, refund, tariff, service outage, or current water restriction is inferred."
+    },
+    {
+      "id": "fao-soil-balance",
+      "title": "FAO 56 · balance de agua del suelo y programación del riego",
+      "url": "https://www.fao.org/4/x0490e/x0490e0e.htm",
+      "provider": "Food and Agriculture Organization of the United Nations",
+      "verifiedOn": "2026-11-15",
+      "evidence": "FAO Irrigation and Drainage Paper 56, chapter 8: root-zone water availability, soil water balance, and irrigation timing depend on soil, roots, crop water use and water inputs.",
+      "scope": "Supports gathering field measurements and technical planning; does not supply a crop-specific irrigation dose for this application."
+    },
+    {
+      "id": "fao-effective-rain",
+      "title": "FAO · lluvia efectiva y necesidades de riego",
+      "url": "https://www.fao.org/4/x5560e/x5560e04.htm",
+      "provider": "Food and Agriculture Organization of the United Nations",
+      "verifiedOn": "2026-11-15",
+      "evidence": "Chapter III distinguishes total/effective rainfall, soil storage, crop needs and irrigation efficiency in planning and operation.",
+      "scope": "No universal conversion of forecast rainfall into field-available water, irrigation volume, or reservoir inflow."
+    },
+    {
+      "id": "open-meteo-context",
+      "title": "Open-Meteo · alcance del pronóstico meteorológico",
+      "url": "https://open-meteo.com/en/docs",
+      "provider": "Open-Meteo",
+      "verifiedOn": "2026-11-15",
+      "evidence": "Weather Forecast API documents numerical forecasts up to 16 days, daily precipitation, temperature and relative humidity. Actual request URL, response and retrieval timestamp are preserved under /data/forecast/.",
+      "scope": "A point-model forecast is context, not observed rainfall or basin inflow. Model issuance time is not supplied by the stored response."
+    }
+  ]
+}
