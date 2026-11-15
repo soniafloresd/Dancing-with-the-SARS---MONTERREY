@@ -8,7 +8,19 @@ Run from the repository root with the shared Python environment (rasterio, numpy
 .venv/Scripts/python tests/urban_test.py
 ```
 
-Additional historical GHSL epochs can be prepared with `--epochs 1980,1985,1990,1995,2000,2005,2010,2015`. The processor rejects projected epochs 2025/2030. An index is published after each completed image/epoch, allowing the UI to consume real outputs incrementally.
+The target historical GHSL series has ten nominal epochs: **1975, 1980, 1985, 1990, 1995, 2000, 2005, 2010, 2015 and 2020**. The current `ghsl.json` lists only completed real artifacts and is authoritative about availability. The intermediate epochs are official GHSL raster estimates, not values interpolated by this application. To prepare only the eight intermediate epochs while preserving existing 1975/2020 artifacts:
+
+```powershell
+.venv/Scripts/python processing/urban/build.py --stage ghsl --epochs 1980,1985,1990,1995,2000,2005,2010,2015
+```
+
+The processor rejects projected epochs 2025/2030. It preserves other completed epochs by ID and publishes JSON indexes by atomic replacement after each completed image/epoch. If JRC times out, rerun the command: completed downloads are cached and published epochs remain intact. Existing Sentinel-2 context assets remain independent and retain their acquisition dates.
+
+**Delivery checkpoint, 2026-11-15:** six real GHSL epochs are published: 1975, 1980, 1985, 1990, 1995 and 2020. Epochs 2000, 2005, 2010 and 2015 remain missing after two retry rounds against the official JRC server. The 2000/2005 requests ended in read timeouts; 2010/2015 returned HTTP errors after earlier timeouts. A request to the previously accessible 1975 source also timed out during the outage. The missing epochs are explicitly listed in `ghsl.json` and its warnings; no synthetic values or images replace them. Resume only those four epochs when the source is available:
+
+```powershell
+.venv/Scripts/python processing/urban/build.py --stage ghsl --epochs 2000,2005,2010,2015
+```
 
 **DENUE processing is disabled in this MVP.** `--stage denue` raises an explicit error before any DENUE download or output. Use the specific `satellite`, `ghsl` or `index` stages; the default/`all` flow eventually reaches the disabled DENUE stage after its preceding stages. The old DENUE implementation is retained as `_build_denue_unverified_legacy` for review, and the public builder never invokes it.
 
@@ -22,7 +34,7 @@ Re-enabling DENUE requires a reviewed edition manifest binding the official edit
 - The fixed rectangle `[-100.60, 25.50, -100.00, 26.00]` is labelled **Rectángulo de estudio Monterrey**. It is not an official metropolitan boundary. Compare epochs within this rectangle only.
 - GHSL is estimated historical built surface, not a measurement of industry or water use. The nominal epoch date does not describe an individual acquisition.
 - The preserved, disabled DENUE implementation selects establishments in SCIAN sectors 31–33; those records would not measure water withdrawal. INEGI's 05/2026 bulletin was published on 2026-05-20, but that fact does not identify an arbitrary later download from the mutable URL. No history may be inferred from establishment registration dates.
-- Dynamic World requires an authenticated export and is not included in these artifacts unless a separately verified export is prepared.
+- Dynamic World is not included without a separately verified scientific export. The public catalog and product documentation were accessible; the official collection API returned HTTP 401 without authentication on 2026-11-15. See [the access assessment](DYNAMIC_WORLD_ACCESS.md) and [machine-readable check](../../public/data/urban/dynamic-world-access.json). Public visualization access is not treated as a numeric export.
 
 ## Sources and reuse
 

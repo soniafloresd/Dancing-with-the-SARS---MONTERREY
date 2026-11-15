@@ -1,0 +1,115 @@
+{
+  "status": "crosschecked_not_ground_truth",
+  "checkedAt": "2026-11-15T12:17:41.631884Z",
+  "observationId": "el-cuchillo-s1-2018-07-17",
+  "assessmentRole": "posthoc_diagnostic_not_held_out_validation",
+  "maskSha256": "88bc39c58309b166f38290f0dd01f220d9daed0f4cdc34a4406dfda89cd27ea0",
+  "sourceProductId": "S2B_T14RMP_20180719T172037_L2A",
+  "sourceUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T14RMP_20180719T172037_L2A",
+  "collectionId": "sentinel-2-c1-l2a",
+  "unsignedAssetUrl": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/14/R/MP/2018/7/S2B_T14RMP_20180719T172037_L2A/SCL.tif",
+  "acquiredAt": "2018-07-19T17:26:41.176000Z",
+  "dateOffsetDays": 2.6976649844791667,
+  "referenceSensor": "Sentinel-2 MSI",
+  "reference": "Sen2Cor Level-2A SCL class 6 (water)",
+  "referencePixelSpacingMeters": 20,
+  "comparisonCrs": "EPSG:32614",
+  "comparisonPixelSpacingMeters": 20,
+  "clearAoiFraction": 0.9374669530552381,
+  "excludedClasses": [
+    0,
+    1,
+    2,
+    3,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "metrics": {
+    "truePositivePixels": 24120,
+    "falsePositivePixels": 42296,
+    "falseNegativePixels": 134451,
+    "trueNegativePixels": 226422,
+    "iou": 0.12007945556014676,
+    "waterPrecision": 0.36316550228860517,
+    "waterRecall": 0.15210851921221408,
+    "candidateWaterAreaOnClearPixelsKm2": 26.5664,
+    "referenceWaterAreaOnClearPixelsKm2": 63.4284
+  },
+  "sourceProperties": {
+    "created": "2024-02-12T05:21:16.268Z",
+    "platform": "sentinel-2b",
+    "constellation": "sentinel-2",
+    "instruments": [
+      "msi"
+    ],
+    "eo:cloud_cover": 0.251044,
+    "proj:epsg": 32614,
+    "proj:centroid": {
+      "lat": 25.72313,
+      "lon": -99.44999
+    },
+    "mgrs:utm_zone": 14,
+    "mgrs:latitude_band": "R",
+    "mgrs:grid_square": "MP",
+    "grid:code": "MGRS-14RMP",
+    "view:azimuth": 268.52865670204676,
+    "view:incidence_angle": 4.9037877545141,
+    "view:sun_azimuth": 101.605357759714,
+    "view:sun_elevation": 71.5508087658041,
+    "s2:tile_id": "S2B_OPER_MSI_L2A_TL_S2RP_20230714T035503_A007145_T14RMP_N05.00",
+    "s2:degraded_msi_data_percentage": 0.0054,
+    "s2:nodata_pixel_percentage": 0,
+    "s2:saturated_defective_pixel_percentage": 0,
+    "s2:dark_features_percentage": 0.010591,
+    "s2:cloud_shadow_percentage": 0.00431,
+    "s2:vegetation_percentage": 49.518538,
+    "s2:not_vegetated_percentage": 49.386528,
+    "s2:water_percentage": 0.710104,
+    "s2:unclassified_percentage": 0.118885,
+    "s2:medium_proba_clouds_percentage": 0.231771,
+    "s2:high_proba_clouds_percentage": 0.019161,
+    "s2:thin_cirrus_percentage": 0.000113,
+    "s2:snow_ice_percentage": 0,
+    "s2:product_type": "S2MSI2A",
+    "s2:processing_baseline": "05.00",
+    "s2:product_uri": "S2B_MSIL2A_20180719T170849_N0500_R112_T14RMP_20230714T035503.SAFE",
+    "s2:generation_time": "2023-07-14T03:55:03.000000Z",
+    "s2:datatake_id": "GS2B_20180719T170849_007145_N05.00",
+    "s2:datatake_type": "INS-NOBS",
+    "s2:datastrip_id": "S2B_OPER_MSI_L2A_DS_S2RP_20230714T035503_S20180719T172037_N05.00",
+    "s2:reflectance_conversion_factor": 0.96793626472916,
+    "datetime": "2018-07-19T17:26:41.176000Z",
+    "earthsearch:payload_id": "roda-sentinel-2-c1-l2a/workflow-sentinel-2-c1-l2a-to-stac/d5de5396ff601012fbee20e6e904281c",
+    "storage:platform": "AWS",
+    "storage:region": "us-west-2",
+    "storage:requester_pays": false,
+    "processing:software": {
+      "sentinel-2-c1-l2a-to-stac": "v2024.02.01"
+    },
+    "updated": "2024-02-12T05:21:16.268Z"
+  },
+  "method": "Rasterize exported SAR candidate polygons onto common 20m grid; compare only clear SCL vegetation/bare-ground/water pixels within JRC AOI.",
+  "limitations": [
+    "SCL is an independent automated optical classification, not ground truth.",
+    "The v2 dominant-component filter was selected after reviewing SCL agreement; these comparisons are post-hoc diagnostics, not held-out validation.",
+    "Water can change between acquisitions; mixed shoreline pixels and co-registration affect agreement.",
+    "This cross-check does not grant validated status to any SAR observation."
+  ],
+  "attempts": [
+    {
+      "sourceProductId": "S2A_14RMP_20180714_0_L2A",
+      "clearAoiFraction": 0.6808603065878879
+    },
+    {
+      "sourceProductId": "S2B_14RMP_20180719_0_L2A",
+      "clearAoiFraction": 0.7869769258278465
+    },
+    {
+      "sourceProductId": "S2B_T14RMP_20180719T172037_L2A",
+      "clearAoiFraction": 0.9374669530552381
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "observationId": "la-boca-s1-2026-11-03",
+  "processedAt": "2026-11-15T12:17:42.448284Z",
+  "sourceItemUrl": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-1-rtc/items/S1D_IW_GRDH_1SDV_20261103T004136_20261103T004201_005296_00A13A_rtc",
+  "sourceProductId": "S1D_IW_GRDH_1SDV_20261103T004136_20261103T004201_005296_00A13A_rtc",
+  "sourceProperties": {
+    "datetime": "2026-11-03T00:41:48.523707Z",
+    "platform": "sentinel-1d",
+    "s1:shape": [
+      28063,
+      21173
+    ],
+    "proj:bbox": [
+      324730.0,
+      2783340.0,
+      605360.0,
+      2995070.0
+    ],
+    "proj:epsg": 32614,
+    "proj:shape": [
+      21173,
+      28063
+    ],
+    "end_datetime": "2026-11-03T00:42:01.022985Z",
+    "constellation": "Sentinel-1",
+    "proj:centroid": {
+      "lat": 26.11851,
+      "lon": -99.34487
+    },
+    "s1:resolution": "high",
+    "proj:transform": [
+      10.0,
+      0.0,
+      324730.0,
+      0.0,
+      -10.0,
+      2995070.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "s1:datatake_id": "41274",
+    "start_datetime": "2026-11-03T00:41:36.024429Z",
+    "s1:orbit_source": "RESORB",
+    "s1:slice_number": "8",
+    "s1:total_slices": "15",
+    "sar:looks_range": 5,
+    "sat:orbit_state": "ascending",
+    "sar:product_type": "GRD",
+    "sar:looks_azimuth": 1,
+    "sar:polarizations": [
+      "VV",
+      "VH"
+    ],
+    "sar:frequency_band": "C",
+    "sat:absolute_orbit": 5296,
+    "sat:relative_orbit": 5,
+    "s1:processing_level": "1",
+    "sar:instrument_mode": "IW",
+    "sar:center_frequency": 5.405,
+    "sar:resolution_range": 20,
+    "s1:product_identifier": "S1D_IW_GRDH_1SDV_20261103T004136_20261103T004201_005296_00A13A_F634",
+    "s1:product_timeliness": "Fast-24h",
+    "s1:processing_datetime": "2026-11-03T03:21:30.000000Z",
+    "sar:resolution_azimuth": 22,
+    "sar:pixel_spacing_range": 10,
+    "sar:observation_direction": "right",
+    "sar:pixel_spacing_azimuth": 10,
+    "sar:looks_equivalent_number": 4.4,
+    "s1:instrument_configuration_ID": "5",
+    "sat:platform_international_designator": "2025-251A"
+  },
+  "unsignedAssetUrls": {
+    "vv": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2026/11/3/IW/DV/S1D_IW_GRDH_1SDV_20261103T004136_20261103T004201_005296_00A13A_F634/measurement/iw-vv.rtc.tiff",
+    "vh": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2026/11/3/IW/DV/S1D_IW_GRDH_1SDV_20261103T004136_20261103T004201_005296_00A13A_F634/measurement/iw-vh.rtc.tiff"
+  },
+  "sourceQuantity": "terrain-corrected gamma naught power",
+  "sourceUnits": "linear",
+  "sourceFileChecksums": {
+    "vv": "7aa7f4ea7369b996c2a1da26dcdffd45",
+    "vh": "355c31b4ffa7f60f7fe742bde7b44563"
+  },
+  "algorithm": {
+    "algorithm": "constrained-edge-otsu-dominant-pool-v2",
+    "inputUnits": "gamma0_linear",
+    "thresholdUnits": "dB",
+    "initialThresholdDb": -16,
+    "edgeBufferMeters": 150,
+    "medianFilterPixels": 3,
+    "minimumComponentPixels": 9,
+    "validPixelCount": 54829,
+    "thresholdDb": -13.938230514526367,
+    "histogramSeparation": 0.83913654088974,
+    "spatialFilter": "largest 4-connected candidate component within source-derived reservoir AOI",
+    "candidatePixelCountBeforeSpatialFilter": 38285,
+    "retainedPixelCount": 38185,
+    "omittedDisconnectedCandidatePixels": 100,
+    "spatialFilterLimitation": "Disconnected real water pools can be omitted; this estimates the dominant connected open-water body only.",
+    "samplePixelCount": 43148,
+    "failed": false,
+    "flags": [
+      "experimental_algorithm",
+      "independent_validation_pending",
+      "wind_shadow_dark_soil_not_fully_corrected",
+      "dominant_connected_pool_only"
+    ]
+  },
+  "quality": "processed_unvalidated",
+  "waterAreaKm2": 3.8185,
+  "comparability": {
+    "baselinePlatform": "sentinel-1a",
+    "platform": "sentinel-1d",
+    "relativeOrbit": 5,
+    "orbitState": "ascending",
+    "flags": [
+      "platform_change_from_2022_baseline",
+      "outside_midyear_comparison_window"
+    ],
+    "limitation": "Individual acquisition, not an annual mean. Cross-platform and seasonal differences are not independently calibrated."
+  },
+  "candidateAreaKm2": 3.8185,
+  "coverageFraction": 1.0,
+  "aoi": {
+    "sourceId": "jrc-gsw-extent-v1.5",
+    "sourceUrl": "https://s3.waw4-1.cloudferro.com/swift/v1/global-surface-water/download2024/Aggregated/VER1-5/extent/extent_110W_30N_v1_5_2024.tif",
+    "sourceVersion": "1.5",
+    "retrievedAt": "2026-11-15T11:05:55.984411Z",
+    "temporalCoverage": "1984/2024",
+    "sourceCrs": "EPSG:4326",
+    "nativePixelSpacingMeters": 30,
+    "bufferMeters": 90,
+    "derivation": "Largest connected maximum-observed-water component in published reservoir search box; reference-point distance checked; buffered 90m in EPSG:32614.",
+    "referencePoint": [
+      -100.14444444444445,
+      25.4325
+    ],
+    "referencePointDistanceMeters": 0.0,
+    "referencePointSource": "https://archivo.revistas.ucr.ac.cr/index.php/rbt/article/download/19410/24515?inline=1",
+    "maxExtentAreaKm2": 3.994796296183445,
+    "touchesSearchBoundary": false,
+    "geometryCrs": "EPSG:32614",
+    "limitation": "Historical observed-water envelope, not an official hydraulic boundary or current water mask."
+  },
+  "spatial": {
+    "crs": "EPSG:32614",
+    "transform": [
+      10.0,
+      0.0,
+      383720.0,
+      0.0,
+      -10.0,
+      2815180.0
+    ],
+    "shape": [
+      523,
+      331
+    ],
+    "pixelSpacingMeters": 10.0,
+    "nativeResolutionMeters": [
+      20,
+      22
+    ],
+    "displayCrs": "EPSG:4326",
+    "displayBounds": [
+      [
+        25.40186361817404,
+        -100.15650662963401
+      ],
+      [
+        25.449339411268227,
+        -100.12315308755933
+      ]
+    ]
+  },
+  "maskGeojsonSimplificationMeters": 5,
+  "areaMethod": "Count valid pixels in dominant connected candidate open-water component in EPSG:32614 multiplied by affine pixel area; excludes nodata and disconnected candidate components.",
+  "validation": {
+    "status": "posthoc_optical_agreement_diagnostic",
+    "heldOut": false,
+    "referenceIsGroundTruth": false,
+    "sourceId": "s2-scl-S2B_T14RLP_20261104T172543_L2A",
+    "referenceObservations": [
+      {
+        "id": "S2B_T14RLP_20261104T172543_L2A",
+        "date": "2026-11-04T17:26:47.436000Z",
+        "dateOffsetDays": 1.6979040774652778,
+        "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T14RLP_20261104T172543_L2A"
+      }
+    ],
+    "metrics": {
+      "truePositivePixels": 9313,
+      "falsePositivePixels": 139,
+      "falseNegativePixels": 668,
+      "trueNegativePixels": 3290,
+      "iou": 0.9202569169960474,
+      "waterPrecision": 0.9852941176470589,
+      "waterRecall": 0.9330728383929466,
+      "candidateWaterAreaOnClearPixelsKm2": 3.7808,
+      "referenceWaterAreaOnClearPixelsKm2": 3.9924000000000004
+    },
+    "clearAoiFraction": 0.9781181619256017,
+    "artifact": "/data/sar/la-boca-s1-2026-11-03/optical-crosscheck.json",
+    "limitations": [
+      "SCL is an independent automated optical classification, not ground truth.",
+      "The v2 dominant-component filter was selected after reviewing SCL agreement; these comparisons are post-hoc diagnostics, not held-out validation.",
+      "Water can change between acquisitions; mixed shoreline pixels and co-registration affect agreement.",
+      "This cross-check does not grant validated status to any SAR observation."
+    ]
+  },
+  "codeSha256": "c3b603b63ee4d566a5a34c2d4e0183c4aa5d93e9209e2e2d7bdd73432ad0bf47",
+  "measurementScope": "Cuerpo principal conectado de agua candidata; puede omitir agua desconectada."
+}

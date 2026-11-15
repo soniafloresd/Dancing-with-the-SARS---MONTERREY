@@ -1,0 +1,12 @@
+{
+  "status": "no_clear_reference",
+  "checkedAt": "2026-11-15T12:17:31.488188Z",
+  "attempts": [],
+  "observationId": "la-boca-s1-2015-11-18",
+  "maskSha256": "259a74aa64cbd27f4353b3d6b6e55c360cc2cf237d35072f6a3219de1f88d48a",
+  "limitations": [
+    "No nearby SCL scene passed 90% clear AOI coverage; no validation inferred.",
+    "The v2 dominant-component filter was selected after reviewing SCL agreement; these comparisons are post-hoc diagnostics, not held-out validation."
+  ],
+  "assessmentRole": "posthoc_diagnostic_not_held_out_validation"
+}

@@ -22,7 +22,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 from scipy.ndimage import label
-from shapely.geometry import shape, mapping, Point
+from shapely.geometry import shape, mapping, Point, box
 from shapely.ops import transform as transform_geometry, unary_union
 from pyproj import Transformer
 
@@ -180,6 +180,12 @@ def process(item, area_id):
         raise ValueError('Expected common metric CRS EPSG:32614 for these reservoir scenes')
     aoi = geometry_mask([mapping(envelope)], out_shape=data.shape[1:], transform=affine, invert=True)
     mask, valid, db, algorithm = classify_water(data[0], aoi, abs(affine.a), nodata)
+    platform = item['properties'].get('platform', '').lower()
+    comparison_flags = []
+    if platform != 'sentinel-1a':
+        comparison_flags.append('platform_change_from_2022_baseline')
+    if not '06-01' <= date[5:] <= '08-31':
+        comparison_flags.append('outside_midyear_comparison_window')
     coverage = float(np.count_nonzero(valid & aoi) / max(np.count_nonzero(aoi), 1))
     failed = algorithm['failed'] or coverage < .95
     quality = 'failed_quality' if failed else 'processed_unvalidated'
@@ -205,6 +211,11 @@ def process(item, area_id):
                 'sourceQuantity': 'terrain-corrected gamma naught power', 'sourceUnits': 'linear',
                 'sourceFileChecksums': {band: item['assets'][band].get('file:checksum') for band in ['vv', 'vh']},
                 'algorithm': algorithm, 'quality': quality, 'waterAreaKm2': area_value,
+                'comparability': {'baselinePlatform': 'sentinel-1a', 'platform': platform,
+                                  'relativeOrbit': item['properties'].get('sat:relative_orbit'),
+                                  'orbitState': item['properties'].get('sat:orbit_state'),
+                                  'flags': comparison_flags,
+                                  'limitation': 'Individual acquisition, not an annual mean. Cross-platform and seasonal differences are not independently calibrated.'},
                 'candidateAreaKm2': round(area_km2(mask, affine), 6), 'coverageFraction': coverage,
                 'aoi': {k: v for k, v in aoi_record.items() if k != 'geometry'},
                 'spatial': {'crs': str(crs), 'transform': list(affine)[:6], 'shape': list(mask.shape),
@@ -220,7 +231,7 @@ def process(item, area_id):
                    'date': item['properties']['datetime'], 'value': area_value, 'unit': 'km2',
                    'sourceId': source_id, 'quality': quality, 'coverageFraction': coverage,
                    'assets': {'maskGeojson': base + '/water.geojson', 'radarImage': base + '/radar.png',
-                              'bounds': bounds, 'metadata': base + '/metadata.json'}, 'flags': algorithm['flags']}
+                              'bounds': bounds, 'metadata': base + '/metadata.json'}, 'flags': algorithm['flags'] + comparison_flags}
     source = {'id': source_id, 'title': f'Sentinel-1 RTC {date}', 'provider': 'ESA / Microsoft Planetary Computer',
               'url': metadata['sourceItemUrl'], 'retrievedAt': now(), 'license': 'proprietary (Copernicus Sentinel data terms)',
               'version': 'sentinel-1-rtc; source product ID and checksum in metadata', 'sensor': 'Sentinel-1 C-band SAR',
@@ -233,9 +244,39 @@ def process(item, area_id):
     return observation, source
 
 
-def find_items(dates, annual):
-    geometry = {'type': 'Point', 'coordinates': AREAS['cerro-prieto']['point']}
+def select_annual_items(items, years=None, platform=None, required_geometry=None, latest=False):
+    """One actual acquisition per year by date, with explicit platform/AOI filters."""
+    by_year = {}
+    wanted = {str(year) for year in years} if years else None
+    for item in items:
+        properties = item['properties']
+        year = properties['datetime'][:4]
+        if wanted and year not in wanted:
+            continue
+        if platform and properties.get('platform', '').lower() != platform.lower():
+            continue
+        if not {'vv', 'vh'}.issubset(item.get('assets', {})):
+            continue
+        if required_geometry is not None and not shape(item['geometry']).covers(required_geometry):
+            continue
+        target = datetime.fromisoformat(year + '-07-15')
+        acquired = datetime.fromisoformat(properties['datetime'][:10])
+        distance = -acquired.toordinal() if latest else abs((acquired - target).days)
+        if year not in by_year or distance < by_year[year][0]:
+            by_year[year] = (distance, item)
+    return [value[1] for _, value in sorted(by_year.items())]
+
+
+def find_items(dates, annual, years=None, platform=None, required_areas=None, latest=False):
+    footprint = unary_union([transform_geometry(TO_GEO, reservoir_envelope(area)[0])
+                             for area in required_areas]) if required_areas else None
+    # Query a compact bounding polygon; enforce the full detailed AOI locally.
+    # The JRC shoreline can exceed the STAC server's request-size limit.
+    geometry = mapping(box(*footprint.bounds)) if footprint is not None else {
+        'type': 'Point', 'coordinates': AREAS['cerro-prieto']['point']}
     start, end = ('2015-01-01', now()[:10]) if annual else (min(dates), max(dates))
+    if years:
+        start, end = f'{min(years)}-01-01', min(f'{max(years)}-12-31', now()[:10])
     payload = {'collections': ['sentinel-1-rtc'], 'intersects': geometry,
                'datetime': f'{start}T00:00:00Z/{end}T23:59:59Z', 'limit': 1000,
                'query': {'sat:relative_orbit': {'eq': 5}, 'sat:orbit_state': {'eq': 'ascending'}},
@@ -252,14 +293,10 @@ def find_items(dates, annual):
         items.extend(result['features'])
     selected = [item for item in items if item['properties']['datetime'][:10] in dates]
     if annual:
-        by_year = {}
-        for item in items:
-            year = item['properties']['datetime'][:4]
-            target = datetime.fromisoformat(year + '-07-15')
-            distance = abs((datetime.fromisoformat(item['properties']['datetime'][:10]) - target).days)
-            if year not in by_year or distance < by_year[year][0]:
-                by_year[year] = (distance, item)
-        selected.extend(value[1] for value in by_year.values())
+        selected.extend(select_annual_items(items, years, platform, footprint, latest))
+        missing = set(map(str, years or [])) - {item['properties']['datetime'][:4] for item in selected}
+        if missing:
+            print('No fully covering acquisition for requested years: ' + ', '.join(sorted(missing)), flush=True)
     return sorted({item['id']: item for item in selected}.values(), key=lambda item: item['properties']['datetime'])
 
 
@@ -267,6 +304,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--dates', nargs='+', default=['2022-07-20'])
     parser.add_argument('--annual', action='store_true')
+    parser.add_argument('--years', type=int, nargs='+', help='Process only selected annual years; implies --annual')
+    parser.add_argument('--platform', help='Optional platform filter for annual selections, e.g. sentinel-1a')
+    parser.add_argument('--latest', action='store_true', help='Use latest fully covering acquisition in each selected year instead of nearest July 15')
     parser.add_argument('--force', action='store_true', help='Reprocess selected observations using already cached bounded source windows')
     parser.add_argument('--areas', nargs='+', choices=list(AREAS), default=list(AREAS))
     args = parser.parse_args()
@@ -281,13 +321,15 @@ def main():
                      'NISAR scientific pixels pending authorized Earthdata access.']}
     sources = {source['id']: source for source in index['sources']}
     observations = {obs['id']: obs for obs in index['observations']}
-    sources['jrc-gsw-extent-v1.5'] = {'id': 'jrc-gsw-extent-v1.5', 'title': 'JRC Global Surface Water maximum observed extent',
+    sources.setdefault('jrc-gsw-extent-v1.5', {'id': 'jrc-gsw-extent-v1.5', 'title': 'JRC Global Surface Water maximum observed extent',
         'provider': 'European Commission Joint Research Centre', 'url': 'https://global-surface-water.appspot.com/download',
         'retrievedAt': now(), 'license': 'Copernicus free and open access', 'version': '1.5 (1984–2024)',
         'sensor': 'Landsat optical archive', 'spatialCoverage': 'reservoir search areas', 'temporalResolution': '1984–2024 aggregate',
         'units': 'water occurrence class', 'method': 'Historical water envelope used only as processing AOI',
-        'resolutionMeters': 30, 'pixelSpacingMeters': 30}
-    items = find_items(args.dates, args.annual)
+        'resolutionMeters': 30, 'pixelSpacingMeters': 30})
+    annual = args.annual or bool(args.years)
+    items = find_items([] if args.years else args.dates, annual, args.years,
+                       args.platform or ('sentinel-1a' if annual else None), args.areas if annual else None, args.latest)
     if not items:
         raise RuntimeError('No matching real Sentinel-1 scenes found')
     for item in items:

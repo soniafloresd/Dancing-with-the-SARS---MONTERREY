@@ -1,0 +1,66 @@
+{
+  "areaId": "monterrey",
+  "area": {
+    "name": "Rectángulo de estudio Monterrey",
+    "bbox": [
+      -100.6,
+      25.5,
+      -100.0,
+      26.0
+    ]
+  },
+  "boundaryNote": "Fixed study rectangle; not an official metropolitan boundary.",
+  "epoch": 1985,
+  "dateMeaning": "nominal GHSL epoch, not an individual satellite acquisition date",
+  "provenance": {
+    "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E1985_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E1985_GLOBE_R2023A_54009_100_V1_0_R6_C9.zip",
+    "retrievedAt": "2026-11-15T12:05:09.955920Z",
+    "sha256": "ac23fd8389e26551e7010a810a9c9586461be5435ac2af0cc978aaac783b3bc2",
+    "bytes": 6848263,
+    "lastModified": "Tue, 24 Sep 2024 12:40:32 GMT"
+  },
+  "native": {
+    "crs": "ESRI:54009",
+    "resolutionMeters": [
+      100.0,
+      100.0
+    ],
+    "nodata": 65535.0,
+    "sourceRaster": "GHS_BUILT_S_E1985_GLOBE_R2023A_54009_100_V1_0_R6_C9.tif",
+    "pixelSelection": "cell centre in densified fixed rectangle"
+  },
+  "method": "Sum built-up surface values (already m²) within a fixed centre-selected raster AOI, divided by 1e6. No extra pixel-area multiplication. Epochs are modelled estimates.",
+  "builtUpAreaKm2": 108.984182,
+  "coverageFraction": 1.0,
+  "selectedCellCount": 334813,
+  "validCellCount": 334813,
+  "selectedGridAreaKm2": 3348.13,
+  "output": {
+    "crs": "EPSG:4326",
+    "northUp": true,
+    "transform": [
+      0.0005999999999999943,
+      0.0,
+      -100.6,
+      0.0,
+      -0.0005405405405405405,
+      26.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "width": 1000,
+    "height": 925,
+    "bounds": [
+      [
+        25.5,
+        -100.6
+      ],
+      [
+        26.0,
+        -100.0
+      ]
+    ],
+    "bytes": 103476
+  }
+}

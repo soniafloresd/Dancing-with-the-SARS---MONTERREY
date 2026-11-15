@@ -34,7 +34,7 @@ def crosscheck(observation):
     bbox = transform_geometry(TO_GEO, envelope).bounds
     acquired = datetime.fromisoformat(observation['date'].replace('Z', '+00:00'))
     since, until = acquired - timedelta(days=7), acquired + timedelta(days=7)
-    payload = {'collections': ['sentinel-2-l2a'], 'bbox': list(bbox), 'limit': 100,
+    payload = {'collections': ['sentinel-2-c1-l2a', 'sentinel-2-l2a'], 'bbox': list(bbox), 'limit': 100,
                'datetime': since.isoformat() + '/' + until.isoformat()}
     response = SESSION.post('https://earth-search.aws.element84.com/v1/search', json=payload, timeout=60)
     response.raise_for_status()
@@ -80,6 +80,7 @@ def crosscheck(observation):
                   'assessmentRole': 'posthoc_diagnostic_not_held_out_validation',
                   'maskSha256': hashlib.sha256((OUTPUT / observation['id'] / 'water.geojson').read_bytes()).hexdigest(),
                   'sourceProductId': item['id'], 'sourceUrl': f'https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/{item["id"]}',
+                  'collectionId': item.get('collection', 'sentinel-2-l2a'),
                   'unsignedAssetUrl': url, 'acquiredAt': item['properties']['datetime'],
                   'dateOffsetDays': (optical_time - acquired).total_seconds() / 86400,
                   'referenceSensor': 'Sentinel-2 MSI', 'reference': 'Sen2Cor Level-2A SCL class 6 (water)',
@@ -91,10 +92,13 @@ def crosscheck(observation):
                                  'The v2 dominant-component filter was selected after reviewing SCL agreement; these comparisons are post-hoc diagnostics, not held-out validation.',
                                  'Water can change between acquisitions; mixed shoreline pixels and co-registration affect agreement.',
                                  'This cross-check does not grant validated status to any SAR observation.'], 'attempts': attempts}
+        result['sourceUrl'] = f'https://earth-search.aws.element84.com/v1/collections/{result["collectionId"]}/items/{item["id"]}'
         save_json(OUTPUT / observation['id'] / 'optical-crosscheck.json', result)
         print(json.dumps({'id': observation['id'], 'opticalDate': result['acquiredAt'], 'clear': coverage, **result['metrics']}), flush=True)
         return result
     result = {'status': 'no_clear_reference', 'checkedAt': now(), 'attempts': attempts,
+              'observationId': observation['id'],
+              'maskSha256': hashlib.sha256((OUTPUT / observation['id'] / 'water.geojson').read_bytes()).hexdigest(),
               'limitations': ['No nearby SCL scene passed 90% clear AOI coverage; no validation inferred.']}
     save_json(OUTPUT / observation['id'] / 'optical-crosscheck.json', result)
     return result

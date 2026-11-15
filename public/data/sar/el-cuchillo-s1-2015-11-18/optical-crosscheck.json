@@ -1,0 +1,12 @@
+{
+  "status": "no_clear_reference",
+  "checkedAt": "2026-11-15T12:17:31.263848Z",
+  "attempts": [],
+  "observationId": "el-cuchillo-s1-2015-11-18",
+  "maskSha256": "2af4da17baf99e2e5c7edc263f2d842888dc40d220a996268fe9de48d7ff2b48",
+  "limitations": [
+    "No nearby SCL scene passed 90% clear AOI coverage; no validation inferred.",
+    "The v2 dominant-component filter was selected after reviewing SCL agreement; these comparisons are post-hoc diagnostics, not held-out validation."
+  ],
+  "assessmentRole": "posthoc_diagnostic_not_held_out_validation"
+}

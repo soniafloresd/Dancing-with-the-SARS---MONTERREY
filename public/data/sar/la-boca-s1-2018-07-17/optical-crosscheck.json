@@ -1,0 +1,105 @@
+{
+  "status": "crosschecked_not_ground_truth",
+  "checkedAt": "2026-11-15T12:17:42.857258Z",
+  "observationId": "la-boca-s1-2018-07-17",
+  "assessmentRole": "posthoc_diagnostic_not_held_out_validation",
+  "maskSha256": "cff844e569843e08af9f473d4551af976182515b618ffda60992784a4d7e2237",
+  "sourceProductId": "S2B_14RLP_20180719_0_L2A",
+  "sourceUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_14RLP_20180719_0_L2A",
+  "collectionId": "sentinel-2-l2a",
+  "unsignedAssetUrl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/14/R/LP/2018/7/S2B_14RLP_20180719_0_L2A/SCL.tif",
+  "acquiredAt": "2018-07-19T17:20:37.187000Z",
+  "dateOffsetDays": 2.6934521488310184,
+  "referenceSensor": "Sentinel-2 MSI",
+  "reference": "Sen2Cor Level-2A SCL class 6 (water)",
+  "referencePixelSpacingMeters": 20,
+  "comparisonCrs": "EPSG:32614",
+  "comparisonPixelSpacingMeters": 20,
+  "clearAoiFraction": 0.9726477024070022,
+  "excludedClasses": [
+    0,
+    1,
+    2,
+    3,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "metrics": {
+    "truePositivePixels": 7766,
+    "falsePositivePixels": 455,
+    "falseNegativePixels": 486,
+    "trueNegativePixels": 4628,
+    "iou": 0.8919260365223384,
+    "waterPrecision": 0.9446539350443985,
+    "waterRecall": 0.9411051866214251,
+    "candidateWaterAreaOnClearPixelsKm2": 3.2884,
+    "referenceWaterAreaOnClearPixelsKm2": 3.3008
+  },
+  "sourceProperties": {
+    "created": "2022-11-08T08:10:55.051Z",
+    "platform": "sentinel-2b",
+    "constellation": "sentinel-2",
+    "instruments": [
+      "msi"
+    ],
+    "eo:cloud_cover": 3.800559,
+    "proj:epsg": 32614,
+    "mgrs:utm_zone": 14,
+    "mgrs:latitude_band": "R",
+    "mgrs:grid_square": "LP",
+    "grid:code": "MGRS-14RLP",
+    "view:sun_azimuth": 100.659466692848,
+    "view:sun_elevation": 70.68206379267261,
+    "s2:degraded_msi_data_percentage": 0,
+    "s2:nodata_pixel_percentage": 0.000368,
+    "s2:saturated_defective_pixel_percentage": 0,
+    "s2:dark_features_percentage": 0.454559,
+    "s2:cloud_shadow_percentage": 0.401526,
+    "s2:vegetation_percentage": 46.86417,
+    "s2:not_vegetated_percentage": 47.429115,
+    "s2:water_percentage": 0.035226,
+    "s2:unclassified_percentage": 1.002263,
+    "s2:medium_proba_clouds_percentage": 0.655096,
+    "s2:high_proba_clouds_percentage": 3.098263,
+    "s2:thin_cirrus_percentage": 0.0472,
+    "s2:snow_ice_percentage": 0.012588,
+    "s2:product_type": "S2MSI2A",
+    "s2:processing_baseline": "00.01",
+    "s2:product_uri": "S2B_MSIL2A_20180719T170849_N0001_R112_T14RLP_20200924T150857.SAFE",
+    "s2:generation_time": "2020-09-24T15:08:57.326Z",
+    "s2:datatake_id": "GS2B_20180719T170849_007145_N00.01",
+    "s2:datatake_type": "INS-NOBS",
+    "s2:datastrip_id": "S2B_OPER_MSI_L2A_DS_SHIT_20200924T150859_S20180719T172037_N00.01",
+    "s2:granule_id": "S2B_OPER_MSI_L2A_TL_SHIT_20200924T150859_A007145_T14RLP_N00.01",
+    "s2:reflectance_conversion_factor": 0.96793626472916,
+    "datetime": "2018-07-19T17:20:37.187000Z",
+    "s2:sequence": "0",
+    "earthsearch:s3_path": "s3://sentinel-cogs/sentinel-s2-l2a-cogs/14/R/LP/2018/7/S2B_14RLP_20180719_0_L2A",
+    "earthsearch:payload_id": "roda-sentinel2/workflow-sentinel2-to-stac/a81a77b0f8fa79a0ad62d5e2969a6dda",
+    "earthsearch:boa_offset_applied": false,
+    "processing:software": {
+      "sentinel2-to-stac": "0.1.0"
+    },
+    "updated": "2022-11-08T08:10:55.051Z"
+  },
+  "method": "Rasterize exported SAR candidate polygons onto common 20m grid; compare only clear SCL vegetation/bare-ground/water pixels within JRC AOI.",
+  "limitations": [
+    "SCL is an independent automated optical classification, not ground truth.",
+    "The v2 dominant-component filter was selected after reviewing SCL agreement; these comparisons are post-hoc diagnostics, not held-out validation.",
+    "Water can change between acquisitions; mixed shoreline pixels and co-registration affect agreement.",
+    "This cross-check does not grant validated status to any SAR observation."
+  ],
+  "attempts": [
+    {
+      "sourceProductId": "S2A_14RLP_20180714_0_L2A",
+      "clearAoiFraction": 0.49401896425966446
+    },
+    {
+      "sourceProductId": "S2B_14RLP_20180719_0_L2A",
+      "clearAoiFraction": 0.9726477024070022
+    }
+  ]
+}

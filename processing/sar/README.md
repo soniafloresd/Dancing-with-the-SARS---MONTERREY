@@ -13,7 +13,20 @@ From the repository root on Windows:
 .\.venv\Scripts\python.exe processing/sar/process.py --dates 2022-01-09 2022-11-17
 ```
 
-`--annual` adds one actual acquisition per available year nearest July 15, using relative orbit 5 ascending. These are representative observations, never annual averages. 2015 starts late locally and is not seasonally comparable. Existing observations are preserved on repeat runs. Individual `--areas` can be selected.
+`--annual` adds one actual acquisition per available year nearest July 15, using relative orbit 5 ascending and Sentinel-1A by default. `--years 2015 2018 2020 2024 2025` restricts this selection to explicit years. These are individual observations, never annual averages or a continuous annual record. The earliest selected 2015 RTC acquisition is in November and is not seasonally comparable with July. Existing observations are preserved on repeat runs. Individual `--areas` can be selected.
+
+For the 2026 Sentinel-1D acquisitions, run each reservoir separately because the reservoir group crosses adjacent source scene boundaries. The selection requires the full source-derived reservoir AOI to be inside the actual STAC scene footprint. Catalog searches use a small bounding polygon to avoid server request-size limits; precise footprint coverage is checked locally.
+
+```powershell
+foreach ($area in @('cerro-prieto', 'la-boca', 'el-cuchillo')) {
+  .\.venv\Scripts\python.exe processing/sar/process.py --years 2026 --platform sentinel-1d --areas $area
+  .\.venv\Scripts\python.exe processing/sar/process.py --years 2026 --platform sentinel-1d --areas $area --latest
+}
+.\.venv\Scripts\python.exe processing/sar/validate_optical.py
+.\.venv\Scripts\python.exe processing/sar/finalize.py
+```
+
+`--latest` selects the most recent completely covering acquisition for each requested year, solely by date and footprint, before classification. Rejected acquisitions remain in the index with a null measurement. Cross-platform comparisons with the 2022 Sentinel-1A baseline are flagged; the project has not established cross-platform quantitative equivalence. The actual source timestamp remains authoritative. Processing writes each complete observation and then atomically replaces the index; do not run multiple index writers concurrently.
 
 ## Provenance and safeguards
 
@@ -32,7 +45,7 @@ Dark dry soil, radar shadow, wind roughening, emergent vegetation and mixed shor
 
 `validate_optical.py` cross-checks the candidate masks against real near-date Sentinel-2 L2A SCL class 6 (water), restricted to clear vegetation/bare-ground/water classes on a common 20 m grid. SCL is another automated classification, **not ground truth**. Each result records its optical date, temporal offset, clear fraction, source ID and overlap metrics. No observation is promoted to validated status.
 
-The dominant-component filter was selected **after inspecting v1 masks and SCL agreement**. Consequently these nine cross-checks are diagnostic comparisons, not independent held-out validation of v2. Neither model is suitable for official operational water reporting. July Cerro Prieto and El Cuchillo remain rejected even after this filter; low histogram separation is not overridden to manufacture a useful result.
+The dominant-component filter was selected **after inspecting the original nine 2022 v1 masks and SCL agreement**. The published cross-checks are diagnostic comparisons, not independently designed held-out validation of v2. Later acquisitions use the unchanged classifier and quality cutoffs. Missing clear optical references are explicitly recorded with no accuracy metrics. Neither model is suitable for official operational water reporting. July 2022 Cerro Prieto and El Cuchillo remain rejected even after this filter; low histogram separation is not overridden to manufacture a useful result.
 
 `archive_v1.py` preserves the original v1 classifications as small GeoTIFFs in ignored `cache/v1-original-masks/`, reconstructed exactly from unchanged RTC windows and unchanged thresholds. The reconstruction checks original candidate pixel counts. Public `v1-values.json` preserves original areas, parameters, source IDs and archive hashes for the audit trail.
 

@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "observationId": "cerro-prieto-s1-2018-07-17",
+  "processedAt": "2026-11-15T12:15:23.916799Z",
+  "sourceItemUrl": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-1-rtc/items/S1A_IW_GRDH_1SDV_20180717T004150_20180717T004215_022827_02799B_rtc",
+  "sourceProductId": "S1A_IW_GRDH_1SDV_20180717T004150_20180717T004215_022827_02799B_rtc",
+  "sourceProperties": {
+    "datetime": "2018-07-17T00:42:02.921341Z",
+    "platform": "SENTINEL-1A",
+    "s1:shape": [
+      28063,
+      21234
+    ],
+    "proj:bbox": [
+      342000.0,
+      2690260.0,
+      622630.0,
+      2902600.0
+    ],
+    "proj:epsg": 32614,
+    "proj:shape": [
+      21234,
+      28063
+    ],
+    "end_datetime": "2018-07-17 00:42:15.420612+00:00",
+    "constellation": "Sentinel-1",
+    "s1:resolution": "high",
+    "proj:transform": [
+      10.0,
+      0.0,
+      342000.0,
+      0.0,
+      -10.0,
+      2902600.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "s1:datatake_id": "162203",
+    "start_datetime": "2018-07-17 00:41:50.422069+00:00",
+    "s1:orbit_source": "RESORB",
+    "s1:slice_number": "9",
+    "s1:total_slices": "16",
+    "sar:looks_range": 5,
+    "sat:orbit_state": "ascending",
+    "sar:product_type": "GRD",
+    "sar:looks_azimuth": 1,
+    "sar:polarizations": [
+      "VV",
+      "VH"
+    ],
+    "sar:frequency_band": "C",
+    "sat:absolute_orbit": 22827,
+    "sat:relative_orbit": 5,
+    "s1:processing_level": "1",
+    "sar:instrument_mode": "IW",
+    "sar:center_frequency": 5.405,
+    "sar:resolution_range": 20,
+    "s1:product_timeliness": "Fast-24h",
+    "sar:resolution_azimuth": 22,
+    "sar:pixel_spacing_range": 10,
+    "sar:observation_direction": "right",
+    "sar:pixel_spacing_azimuth": 10,
+    "sar:looks_equivalent_number": 4.4,
+    "s1:instrument_configuration_ID": "6",
+    "sat:platform_international_designator": "2014-016A"
+  },
+  "unsignedAssetUrls": {
+    "vv": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2018/7/17/IW/DV/S1A_IW_GRDH_1SDV_20180717T004150_20180717T004215_022827_02799B_D5F6/measurement/iw-vv.rtc.tiff",
+    "vh": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2018/7/17/IW/DV/S1A_IW_GRDH_1SDV_20180717T004150_20180717T004215_022827_02799B_D5F6/measurement/iw-vh.rtc.tiff"
+  },
+  "sourceQuantity": "terrain-corrected gamma naught power",
+  "sourceUnits": "linear",
+  "sourceFileChecksums": {
+    "vv": "c7f0d6169627cad8d1da11777d6d6cfc",
+    "vh": "69195c594404f646be415ea3eef5a9c6"
+  },
+  "algorithm": {
+    "algorithm": "constrained-edge-otsu-dominant-pool-v2",
+    "inputUnits": "gamma0_linear",
+    "thresholdUnits": "dB",
+    "initialThresholdDb": -16,
+    "edgeBufferMeters": 150,
+    "medianFilterPixels": 3,
+    "minimumComponentPixels": 9,
+    "validPixelCount": 340113,
+    "thresholdDb": -13.531818389892578,
+    "histogramSeparation": 0.7622475028038025,
+    "spatialFilter": "largest 4-connected candidate component within source-derived reservoir AOI",
+    "candidatePixelCountBeforeSpatialFilter": 176222,
+    "retainedPixelCount": 154002,
+    "omittedDisconnectedCandidatePixels": 22220,
+    "spatialFilterLimitation": "Disconnected real water pools can be omitted; this estimates the dominant connected open-water body only.",
+    "samplePixelCount": 254793,
+    "failed": false,
+    "flags": [
+      "experimental_algorithm",
+      "independent_validation_pending",
+      "wind_shadow_dark_soil_not_fully_corrected",
+      "dominant_connected_pool_only"
+    ]
+  },
+  "quality": "processed_unvalidated",
+  "waterAreaKm2": 15.4002,
+  "comparability": {
+    "baselinePlatform": "sentinel-1a",
+    "platform": "sentinel-1a",
+    "relativeOrbit": 5,
+    "orbitState": "ascending",
+    "flags": [],
+    "limitation": "Individual acquisition, not an annual mean. Cross-platform and seasonal differences are not independently calibrated."
+  },
+  "candidateAreaKm2": 15.4002,
+  "coverageFraction": 1.0,
+  "aoi": {
+    "sourceId": "jrc-gsw-extent-v1.5",
+    "sourceUrl": "https://s3.waw4-1.cloudferro.com/swift/v1/global-surface-water/download2024/Aggregated/VER1-5/extent/extent_100W_30N_v1_5_2024.tif",
+    "sourceVersion": "1.5",
+    "retrievedAt": "2026-11-15T11:05:40.468872Z",
+    "temporalCoverage": "1984/2024",
+    "sourceCrs": "EPSG:4326",
+    "nativePixelSpacingMeters": 30,
+    "bufferMeters": 90,
+    "derivation": "Largest connected maximum-observed-water component in published reservoir search box; reference-point distance checked; buffered 90m in EPSG:32614.",
+    "referencePoint": [
+      -99.42222222222223,
+      24.91611111111111
+    ],
+    "referencePointDistanceMeters": 0.0,
+    "referencePointSource": "https://archivo.revistas.ucr.ac.cr/index.php/rbt/article/download/19410/24515?inline=1",
+    "maxExtentAreaKm2": 29.344284962627015,
+    "touchesSearchBoundary": false,
+    "geometryCrs": "EPSG:32614",
+    "limitation": "Historical observed-water envelope, not an official hydraulic boundary or current water mask."
+  },
+  "spatial": {
+    "crs": "EPSG:32614",
+    "transform": [
+      10.0,
+      0.0,
+      451040.0,
+      0.0,
+      -10.0,
+      2759390.0
+    ],
+    "shape": [
+      689,
+      994
+    ],
+    "pixelSpacingMeters": 10.0,
+    "nativeResolutionMeters": [
+      20,
+      22
+    ],
+    "displayCrs": "EPSG:4326",
+    "displayBounds": [
+      [
+        24.88679525119117,
+        -99.48498252197682
+      ],
+      [
+        24.94930590556837,
+        -99.38632807717
+      ]
+    ]
+  },
+  "maskGeojsonSimplificationMeters": 5,
+  "areaMethod": "Count valid pixels in dominant connected candidate open-water component in EPSG:32614 multiplied by affine pixel area; excludes nodata and disconnected candidate components.",
+  "validation": {
+    "status": "no_clear_reference",
+    "heldOut": false,
+    "referenceIsGroundTruth": false,
+    "referenceObservations": [],
+    "metrics": null,
+    "artifact": "/data/sar/cerro-prieto-s1-2018-07-17/optical-crosscheck.json",
+    "limitations": [
+      "No nearby SCL scene passed 90% clear AOI coverage; no validation inferred.",
+      "The v2 dominant-component filter was selected after reviewing SCL agreement; these comparisons are post-hoc diagnostics, not held-out validation."
+    ]
+  },
+  "codeSha256": "c3b603b63ee4d566a5a34c2d4e0183c4aa5d93e9209e2e2d7bdd73432ad0bf47",
+  "measurementScope": "Cuerpo principal conectado de agua candidata; puede omitir agua desconectada."
+}

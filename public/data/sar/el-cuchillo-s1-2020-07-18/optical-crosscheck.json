@@ -1,0 +1,45 @@
+{
+  "status": "no_clear_reference",
+  "checkedAt": "2026-11-15T12:17:57.865436Z",
+  "attempts": [
+    {
+      "sourceProductId": "S2B_14RMP_20200718_0_L2A",
+      "clearAoiFraction": 0.5380887292640706
+    },
+    {
+      "sourceProductId": "S2B_T14RMP_20200718T171439_L2A",
+      "clearAoiFraction": 0.432369221858264
+    },
+    {
+      "sourceProductId": "S2B_14RMP_20200718_1_L2A",
+      "clearAoiFraction": 0.432369221858264
+    },
+    {
+      "sourceProductId": "S2A_T14RMP_20200713T171937_L2A",
+      "clearAoiFraction": 0.8891136507741487
+    },
+    {
+      "sourceProductId": "S2A_14RMP_20200713_1_L2A",
+      "clearAoiFraction": 0.8891136507741487
+    },
+    {
+      "sourceProductId": "S2A_14RMP_20200713_0_L2A",
+      "clearAoiFraction": 0.7454995820452796
+    },
+    {
+      "sourceProductId": "S2A_T14RMP_20200723T171645_L2A",
+      "clearAoiFraction": 0.8564429749600145
+    },
+    {
+      "sourceProductId": "S2A_14RMP_20200723_1_L2A",
+      "clearAoiFraction": 0.8564429749600145
+    }
+  ],
+  "observationId": "el-cuchillo-s1-2020-07-18",
+  "maskSha256": "f81a32323babf893764d2e4c8d4e2b790b0aa6540cb2b85e64e97226058fdcf7",
+  "limitations": [
+    "No nearby SCL scene passed 90% clear AOI coverage; no validation inferred.",
+    "The v2 dominant-component filter was selected after reviewing SCL agreement; these comparisons are post-hoc diagnostics, not held-out validation."
+  ],
+  "assessmentRole": "posthoc_diagnostic_not_held_out_validation"
+}

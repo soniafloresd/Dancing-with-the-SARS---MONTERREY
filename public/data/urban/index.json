@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-15T11:12:48.826028Z",
+  "generatedAt": "2026-11-15T12:23:01.104465Z",
   "status": "partial",
   "sources": [
     {
@@ -142,6 +142,102 @@
       "resolutionMeters": 100,
       "method": "Sum built-up surface values (already m²) within a fixed centre-selected raster AOI, divided by 1e6. No extra pixel-area multiplication. Epochs are modelled estimates.",
       "citation": "Pesaresi & Politis (2023), doi:10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA; Pesaresi et al. (2024), doi:10.1080/17538947.2024.2390454"
+    },
+    {
+      "id": "ghsl-r2023a-1980",
+      "title": "GHS-BUILT-S R2023A · 1980",
+      "provider": "European Commission Joint Research Centre",
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E1980_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E1980_GLOBE_R2023A_54009_100_V1_0_R6_C9.zip",
+      "retrievedAt": "2026-11-15T12:04:58.478821Z",
+      "license": "CC BY 4.0; © European Union; derived crop and aggregation by AQUA PULSE",
+      "version": "R2023A V1.0",
+      "sensor": "Landsat and Sentinel-2 derived",
+      "spatialCoverage": {
+        "name": "Rectángulo de estudio Monterrey",
+        "bbox": [
+          -100.6,
+          25.5,
+          -100.0,
+          26.0
+        ]
+      },
+      "temporalResolution": "five-year modelled epoch",
+      "units": "m² built-up surface per 100 m grid cell",
+      "resolutionMeters": 100,
+      "method": "Sum built-up surface values (already m²) within a fixed centre-selected raster AOI, divided by 1e6. No extra pixel-area multiplication. Epochs are modelled estimates.",
+      "citation": "Pesaresi & Politis (2023), doi:10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA; Pesaresi et al. (2024), doi:10.1080/17538947.2024.2390454"
+    },
+    {
+      "id": "ghsl-r2023a-1985",
+      "title": "GHS-BUILT-S R2023A · 1985",
+      "provider": "European Commission Joint Research Centre",
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E1985_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E1985_GLOBE_R2023A_54009_100_V1_0_R6_C9.zip",
+      "retrievedAt": "2026-11-15T12:05:09.955920Z",
+      "license": "CC BY 4.0; © European Union; derived crop and aggregation by AQUA PULSE",
+      "version": "R2023A V1.0",
+      "sensor": "Landsat and Sentinel-2 derived",
+      "spatialCoverage": {
+        "name": "Rectángulo de estudio Monterrey",
+        "bbox": [
+          -100.6,
+          25.5,
+          -100.0,
+          26.0
+        ]
+      },
+      "temporalResolution": "five-year modelled epoch",
+      "units": "m² built-up surface per 100 m grid cell",
+      "resolutionMeters": 100,
+      "method": "Sum built-up surface values (already m²) within a fixed centre-selected raster AOI, divided by 1e6. No extra pixel-area multiplication. Epochs are modelled estimates.",
+      "citation": "Pesaresi & Politis (2023), doi:10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA; Pesaresi et al. (2024), doi:10.1080/17538947.2024.2390454"
+    },
+    {
+      "id": "ghsl-r2023a-1990",
+      "title": "GHS-BUILT-S R2023A · 1990",
+      "provider": "European Commission Joint Research Centre",
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E1990_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E1990_GLOBE_R2023A_54009_100_V1_0_R6_C9.zip",
+      "retrievedAt": "2026-11-15T12:05:47.227797Z",
+      "license": "CC BY 4.0; © European Union; derived crop and aggregation by AQUA PULSE",
+      "version": "R2023A V1.0",
+      "sensor": "Landsat and Sentinel-2 derived",
+      "spatialCoverage": {
+        "name": "Rectángulo de estudio Monterrey",
+        "bbox": [
+          -100.6,
+          25.5,
+          -100.0,
+          26.0
+        ]
+      },
+      "temporalResolution": "five-year modelled epoch",
+      "units": "m² built-up surface per 100 m grid cell",
+      "resolutionMeters": 100,
+      "method": "Sum built-up surface values (already m²) within a fixed centre-selected raster AOI, divided by 1e6. No extra pixel-area multiplication. Epochs are modelled estimates.",
+      "citation": "Pesaresi & Politis (2023), doi:10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA; Pesaresi et al. (2024), doi:10.1080/17538947.2024.2390454"
+    },
+    {
+      "id": "ghsl-r2023a-1995",
+      "title": "GHS-BUILT-S R2023A · 1995",
+      "provider": "European Commission Joint Research Centre",
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E1995_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E1995_GLOBE_R2023A_54009_100_V1_0_R6_C9.zip",
+      "retrievedAt": "2026-11-15T12:08:41.909700Z",
+      "license": "CC BY 4.0; © European Union; derived crop and aggregation by AQUA PULSE",
+      "version": "R2023A V1.0",
+      "sensor": "Landsat and Sentinel-2 derived",
+      "spatialCoverage": {
+        "name": "Rectángulo de estudio Monterrey",
+        "bbox": [
+          -100.6,
+          25.5,
+          -100.0,
+          26.0
+        ]
+      },
+      "temporalResolution": "five-year modelled epoch",
+      "units": "m² built-up surface per 100 m grid cell",
+      "resolutionMeters": 100,
+      "method": "Sum built-up surface values (already m²) within a fixed centre-selected raster AOI, divided by 1e6. No extra pixel-area multiplication. Epochs are modelled estimates.",
+      "citation": "Pesaresi & Politis (2023), doi:10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA; Pesaresi et al. (2024), doi:10.1080/17538947.2024.2390454"
     }
   ],
   "observations": [
@@ -176,6 +272,134 @@
       "granularity": "year",
       "periodStart": "1975-01-01",
       "periodEnd": "1975-12-31"
+    },
+    {
+      "id": "built-up-monterrey-1980",
+      "areaId": "monterrey",
+      "variable": "built_up_area",
+      "date": "1980",
+      "granularity": "year",
+      "periodStart": "1980-01-01",
+      "periodEnd": "1980-12-31",
+      "value": 101.693061,
+      "unit": "km2",
+      "sourceId": "ghsl-r2023a-1980",
+      "quality": "estimated",
+      "coverageFraction": 1.0,
+      "assets": {
+        "image": "/data/urban/ghsl-built-1980.webp",
+        "bounds": [
+          [
+            25.5,
+            -100.6
+          ],
+          [
+            26.0,
+            -100.0
+          ]
+        ],
+        "metadata": "/data/urban/ghsl-built-1980-metadata.json"
+      },
+      "flags": [
+        "nominal_modelled_epoch",
+        "fixed_rectangle_not_official_metro_boundary"
+      ]
+    },
+    {
+      "id": "built-up-monterrey-1985",
+      "areaId": "monterrey",
+      "variable": "built_up_area",
+      "date": "1985",
+      "granularity": "year",
+      "periodStart": "1985-01-01",
+      "periodEnd": "1985-12-31",
+      "value": 108.984182,
+      "unit": "km2",
+      "sourceId": "ghsl-r2023a-1985",
+      "quality": "estimated",
+      "coverageFraction": 1.0,
+      "assets": {
+        "image": "/data/urban/ghsl-built-1985.webp",
+        "bounds": [
+          [
+            25.5,
+            -100.6
+          ],
+          [
+            26.0,
+            -100.0
+          ]
+        ],
+        "metadata": "/data/urban/ghsl-built-1985-metadata.json"
+      },
+      "flags": [
+        "nominal_modelled_epoch",
+        "fixed_rectangle_not_official_metro_boundary"
+      ]
+    },
+    {
+      "id": "built-up-monterrey-1990",
+      "areaId": "monterrey",
+      "variable": "built_up_area",
+      "date": "1990",
+      "granularity": "year",
+      "periodStart": "1990-01-01",
+      "periodEnd": "1990-12-31",
+      "value": 117.622134,
+      "unit": "km2",
+      "sourceId": "ghsl-r2023a-1990",
+      "quality": "estimated",
+      "coverageFraction": 1.0,
+      "assets": {
+        "image": "/data/urban/ghsl-built-1990.webp",
+        "bounds": [
+          [
+            25.5,
+            -100.6
+          ],
+          [
+            26.0,
+            -100.0
+          ]
+        ],
+        "metadata": "/data/urban/ghsl-built-1990-metadata.json"
+      },
+      "flags": [
+        "nominal_modelled_epoch",
+        "fixed_rectangle_not_official_metro_boundary"
+      ]
+    },
+    {
+      "id": "built-up-monterrey-1995",
+      "areaId": "monterrey",
+      "variable": "built_up_area",
+      "date": "1995",
+      "granularity": "year",
+      "periodStart": "1995-01-01",
+      "periodEnd": "1995-12-31",
+      "value": 137.853788,
+      "unit": "km2",
+      "sourceId": "ghsl-r2023a-1995",
+      "quality": "estimated",
+      "coverageFraction": 1.0,
+      "assets": {
+        "image": "/data/urban/ghsl-built-1995.webp",
+        "bounds": [
+          [
+            25.5,
+            -100.6
+          ],
+          [
+            26.0,
+            -100.0
+          ]
+        ],
+        "metadata": "/data/urban/ghsl-built-1995-metadata.json"
+      },
+      "flags": [
+        "nominal_modelled_epoch",
+        "fixed_rectangle_not_official_metro_boundary"
+      ]
     },
     {
       "id": "built-up-monterrey-2020",
@@ -352,6 +576,150 @@
       "role": "built_up_surface"
     },
     {
+      "id": "ghsl-built-1980",
+      "areaId": "monterrey",
+      "role": "built_up_surface",
+      "title": "Superficie construida estimada · 1980",
+      "kind": "image",
+      "date": "1980",
+      "granularity": "year",
+      "periodStart": "1980-01-01",
+      "periodEnd": "1980-12-31",
+      "sourceId": "ghsl-r2023a-1980",
+      "url": "/data/urban/ghsl-built-1980.webp",
+      "bounds": [
+        [
+          25.5,
+          -100.6
+        ],
+        [
+          26.0,
+          -100.0
+        ]
+      ],
+      "units": "m² built per 100 m cell",
+      "quality": "estimated",
+      "legend": {
+        "color": "#32e0a6",
+        "label": "Más opaco = mayor fracción construida estimada",
+        "range": [
+          0,
+          10000
+        ]
+      },
+      "warnings": [
+        "Estimación GHSL; no mide consumo de agua ni identifica fábricas. Transparencia puede indicar cero construido o NoData: consulte cobertura."
+      ]
+    },
+    {
+      "id": "ghsl-built-1985",
+      "areaId": "monterrey",
+      "role": "built_up_surface",
+      "title": "Superficie construida estimada · 1985",
+      "kind": "image",
+      "date": "1985",
+      "granularity": "year",
+      "periodStart": "1985-01-01",
+      "periodEnd": "1985-12-31",
+      "sourceId": "ghsl-r2023a-1985",
+      "url": "/data/urban/ghsl-built-1985.webp",
+      "bounds": [
+        [
+          25.5,
+          -100.6
+        ],
+        [
+          26.0,
+          -100.0
+        ]
+      ],
+      "units": "m² built per 100 m cell",
+      "quality": "estimated",
+      "legend": {
+        "color": "#32e0a6",
+        "label": "Más opaco = mayor fracción construida estimada",
+        "range": [
+          0,
+          10000
+        ]
+      },
+      "warnings": [
+        "Estimación GHSL; no mide consumo de agua ni identifica fábricas. Transparencia puede indicar cero construido o NoData: consulte cobertura."
+      ]
+    },
+    {
+      "id": "ghsl-built-1990",
+      "areaId": "monterrey",
+      "role": "built_up_surface",
+      "title": "Superficie construida estimada · 1990",
+      "kind": "image",
+      "date": "1990",
+      "granularity": "year",
+      "periodStart": "1990-01-01",
+      "periodEnd": "1990-12-31",
+      "sourceId": "ghsl-r2023a-1990",
+      "url": "/data/urban/ghsl-built-1990.webp",
+      "bounds": [
+        [
+          25.5,
+          -100.6
+        ],
+        [
+          26.0,
+          -100.0
+        ]
+      ],
+      "units": "m² built per 100 m cell",
+      "quality": "estimated",
+      "legend": {
+        "color": "#32e0a6",
+        "label": "Más opaco = mayor fracción construida estimada",
+        "range": [
+          0,
+          10000
+        ]
+      },
+      "warnings": [
+        "Estimación GHSL; no mide consumo de agua ni identifica fábricas. Transparencia puede indicar cero construido o NoData: consulte cobertura."
+      ]
+    },
+    {
+      "id": "ghsl-built-1995",
+      "areaId": "monterrey",
+      "role": "built_up_surface",
+      "title": "Superficie construida estimada · 1995",
+      "kind": "image",
+      "date": "1995",
+      "granularity": "year",
+      "periodStart": "1995-01-01",
+      "periodEnd": "1995-12-31",
+      "sourceId": "ghsl-r2023a-1995",
+      "url": "/data/urban/ghsl-built-1995.webp",
+      "bounds": [
+        [
+          25.5,
+          -100.6
+        ],
+        [
+          26.0,
+          -100.0
+        ]
+      ],
+      "units": "m² built per 100 m cell",
+      "quality": "estimated",
+      "legend": {
+        "color": "#32e0a6",
+        "label": "Más opaco = mayor fracción construida estimada",
+        "range": [
+          0,
+          10000
+        ]
+      },
+      "warnings": [
+        "Estimación GHSL; no mide consumo de agua ni identifica fábricas. Transparencia puede indicar cero construido o NoData: consulte cobertura."
+      ]
+    },
+    {
       "id": "ghsl-built-2020",
       "areaId": "monterrey",
       "title": "Superficie construida estimada · 2020",
@@ -391,7 +759,9 @@
   "warnings": [
     "Todos los valores usan el mismo rectángulo de estudio; no son totales oficiales del Área Metropolitana de Monterrey.",
     "Los años GHSL son épocas nominales estimadas; no se incluyen proyecciones de 2025 o 2030.",
+    "Serie GHSL incompleta: no se han preparado las épocas 2000, 2005, 2010, 2015. Solo se muestran archivos reales disponibles; no se interpolan las épocas faltantes.",
     "Pendiente de preparación: denue",
-    "GHSL representa estimaciones de superficie construida. DENUE muestra establecimientos, no consumo de agua. Dynamic World no se incluye sin una exportación real verificada."
+    "GHSL representa estimaciones de superficie construida. DENUE muestra establecimientos, no consumo de agua. Dynamic World no se incluye sin una exportación real verificada.",
+    "Dynamic World no incluido: la API oficial respondió HTTP 401 sin autenticación en la comprobación del 2026-11-15. Se necesita acceso autorizado a Earth Engine y una exportación científica verificada; no se han generado métricas ni capas de este producto."
   ]
 }

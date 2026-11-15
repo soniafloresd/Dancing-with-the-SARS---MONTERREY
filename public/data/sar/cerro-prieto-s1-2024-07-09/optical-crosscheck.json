@@ -1,0 +1,37 @@
+{
+  "status": "no_clear_reference",
+  "checkedAt": "2026-11-15T12:14:10.216080Z",
+  "attempts": [
+    {
+      "sourceProductId": "S2B_T14RMN_20240707T171542_L2A",
+      "clearAoiFraction": 0.0
+    },
+    {
+      "sourceProductId": "S2B_14RMN_20240707_0_L2A",
+      "clearAoiFraction": 0.0
+    },
+    {
+      "sourceProductId": "S2A_T14RMN_20240712T171603_L2A",
+      "clearAoiFraction": 0.0
+    },
+    {
+      "sourceProductId": "S2A_14RMN_20240712_0_L2A",
+      "clearAoiFraction": 0.0
+    },
+    {
+      "sourceProductId": "S2A_T14RMN_20240702T171910_L2A",
+      "clearAoiFraction": 0.7766141463586835
+    },
+    {
+      "sourceProductId": "S2A_14RMN_20240702_0_L2A",
+      "clearAoiFraction": 0.7766141463586835
+    }
+  ],
+  "observationId": "cerro-prieto-s1-2024-07-09",
+  "maskSha256": "7859919a0499900bfaa3d44a64c6ac6b5f2761c00643ae5830d844a5bff15d73",
+  "limitations": [
+    "No nearby SCL scene passed 90% clear AOI coverage; no validation inferred.",
+    "The v2 dominant-component filter was selected after reviewing SCL agreement; these comparisons are post-hoc diagnostics, not held-out validation."
+  ],
+  "assessmentRole": "posthoc_diagnostic_not_held_out_validation"
+}

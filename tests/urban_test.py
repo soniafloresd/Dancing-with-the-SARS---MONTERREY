@@ -62,6 +62,59 @@ class UrbanScienceTests(unittest.TestCase):
 
 
 class RealArtifactTests(unittest.TestCase):
+    def test_ghsl_epochs_keep_comparable_boundary_units_and_year_precision(self):
+        directory = ROOT / "public" / "data" / "urban"
+        path = directory / "ghsl.json"
+        if not path.exists():
+            self.skipTest("Real GHSL artifacts not yet prepared")
+        dataset = json.loads(path.read_text(encoding="utf-8"))
+        observations = dataset["observations"]
+        expected_years = [str(year) for year in range(1975, 2021, 5)]
+        years = [row["date"] for row in observations]
+        self.assertGreater(len(years), 2, "The historical extension must contain real intermediate epochs")
+        self.assertEqual(years, sorted(set(years)))
+        self.assertTrue(set(years).issubset(expected_years))
+        self.assertTrue({"1975", "2020"}.issubset(years), "The original endpoint epochs must remain available")
+        self.assertEqual([row["date"] for row in dataset["layers"]], years)
+        self.assertEqual(dataset["expectedEpochs"], expected_years)
+        self.assertEqual(dataset["missingEpochs"], [year for year in expected_years if year not in years])
+        if dataset["missingEpochs"]:
+            self.assertEqual(dataset["status"], "partial")
+            self.assertTrue(any("Serie GHSL incompleta:" in warning for warning in dataset["warnings"]))
+        sources = {source["id"]: source for source in dataset["sources"]}
+        selected_counts = set()
+        for observation, layer in zip(observations, dataset["layers"]):
+            year = observation["date"]
+            self.assertEqual(observation["unit"], "km2")
+            self.assertEqual(observation["quality"], "estimated")
+            self.assertEqual(observation["granularity"], "year")
+            self.assertEqual(observation["periodStart"], f"{year}-01-01")
+            self.assertEqual(observation["periodEnd"], f"{year}-12-31")
+            self.assertEqual(layer["granularity"], "year")
+            self.assertEqual(layer["role"], "built_up_surface")
+            self.assertEqual(layer["bounds"], [[25.5, -100.6], [26.0, -100.0]])
+            self.assertEqual(observation["coverageFraction"], 1.0)
+            self.assertEqual(sources[observation["sourceId"]]["resolutionMeters"], 100)
+            meta = json.loads((ROOT / "public" / observation["assets"]["metadata"].lstrip("/")).read_text(encoding="utf-8"))
+            selected_counts.add(meta["selectedCellCount"])
+            self.assertGreaterEqual(observation["value"], 0)
+            self.assertLessEqual(observation["value"], meta["selectedGridAreaKm2"])
+            self.assertAlmostEqual(observation["value"], meta["builtUpAreaKm2"])
+        self.assertEqual(len(selected_counts), 1, "Each epoch must use the same raster-centre selection")
+
+    def test_access_check_does_not_publish_dynamic_world_measurements(self):
+        path = ROOT / "public" / "data" / "urban" / "dynamic-world-access.json"
+        if not path.exists():
+            self.skipTest("Dynamic World access check has not been run")
+        report = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(report["kind"], "access_verification")
+        self.assertEqual(report["observations"], [])
+        self.assertEqual(report["layers"], [])
+        self.assertTrue(all(check["authenticationSent"] is False for check in report["checks"]))
+        index = json.loads((path.parent / "index.json").read_text(encoding="utf-8"))
+        if any(check.get("httpStatus") == 401 for check in report["checks"]):
+            self.assertTrue(any("Dynamic World" in warning and "401" in warning for warning in index["warnings"]))
+
     def test_existing_manifest_references_and_image_alignment(self):
         path = ROOT / "public" / "data" / "urban" / "index.json"
         if not path.exists():

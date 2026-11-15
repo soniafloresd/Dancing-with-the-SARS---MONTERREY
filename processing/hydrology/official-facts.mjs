@@ -61,6 +61,28 @@ export const sourceFacts = [
     ],
   },
   {
+    id: 'nl-statistical-annex-2025',
+    title: 'Gobierno de Nuevo León / SADM — Cuarto informe, anexo estadístico 2025',
+    provider: 'Gobierno de Nuevo León; Servicios de Agua y Drenaje de Monterrey, Planeación Hídrica y Fuentes de Abasto',
+    url: 'https://www.nl.gob.mx/sites/default/files/repositorio/4o_INFORME/cuarto_informe_anexo_estadistico.pdf',
+    temporalResolution: 'month', version: 'Octubre 2024–septiembre 2025; septiembre es estimación oficial',
+    evidence: { access: 'official_document_indexed_text', tableTitle: 'CAPACIDAD Y NIVEL DE ALMACENAMIENTO DE AGUA EN LAS PRINCIPALES PRESAS', verification: 'Tablas numéricas de volumen y porcentaje recuperadas del índice web del documento oficial el 15 noviembre 2026. Descarga directa HTTP 403; sin hash, página o verificación visual declarados.' },
+    method: 'Transcripción de valores individuales de las tres presas. Mm³ = hm³. Los porcentajes se copian de la tabla, no se calculan con una capacidad fija; el denominador de La Boca varía por mes. No se usa el total que incluye la presa León. Día mensual desconocido.',
+    estimatedMonths: ['2025-09'],
+    rows: [
+      ['2024-10',329.1,37.8,1072.5],['2024-11',343.1,38.8,1159.5],['2024-12',347.5,38.2,1175.7],
+      ['2025-01',349.7,37.5,1202.7],['2025-02',345.3,35.3,1074.8],['2025-03',340.0,34.9,1069.0],
+      ['2025-04',329.1,33.7,1054.0],['2025-05',313.8,31.2,885.3],['2025-06',304.4,33.1,888.7],
+      ['2025-07',292.8,33.8,869.1],['2025-08',281.1,32.7,840.9],['2025-09',270.5,33.0,791.6],
+    ],
+    reportedPercentages: {
+      '2024-10':[109.7,108.1,95.5], '2024-11':[114.4,98.2,103.2], '2024-12':[115.8,96.8,104.7],
+      '2025-01':[116.6,94.9,107.1], '2025-02':[115.1,89.3,95.7], '2025-03':[113.3,88.3,95.2],
+      '2025-04':[109.7,85.4,93.8], '2025-05':[104.6,78.9,78.8], '2025-06':[101.5,94.5,79.1],
+      '2025-07':[97.6,96.6,77.4], '2025-08':[93.7,93.4,74.9], '2025-09':[90.2,94.3,70.5],
+    },
+  },
+  {
     id: 'sadm-levels-2026-10-12',
     title: 'SADM — Niveles de presas, corte del 12 de octubre de 2026',
     provider: 'Servicios de Agua y Drenaje de Monterrey, Dirección de Operaciones',

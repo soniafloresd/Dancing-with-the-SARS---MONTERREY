@@ -92,5 +92,10 @@ def merge_index():
         result["status"] = "partial"
         result["warnings"].append("Pendiente de preparación: " + ", ".join(set(stages) - set(found)))
     result["warnings"].append("GHSL representa estimaciones de superficie construida. DENUE muestra establecimientos, no consumo de agua. Dynamic World no se incluye sin una exportación real verificada.")
+    access_path = OUTPUT / "dynamic-world-access.json"
+    if access_path.exists():
+        access = json.loads(access_path.read_text(encoding="utf-8"))
+        if any(check.get("name") == "earth_engine_collection_metadata" and check.get("httpStatus") == 401 for check in access.get("checks", [])):
+            result["warnings"].append("Dynamic World no incluido: la API oficial respondió HTTP 401 sin autenticación en la comprobación del " + access["generatedAt"][:10] + ". Se necesita acceso autorizado a Earth Engine y una exportación científica verificada; no se han generado métricas ni capas de este producto.")
     write_json(OUTPUT / "index.json", result)
     return result

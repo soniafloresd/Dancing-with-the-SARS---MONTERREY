@@ -1,0 +1,45 @@
+{
+  "status": "no_clear_reference",
+  "checkedAt": "2026-11-15T12:17:47.397078Z",
+  "attempts": [
+    {
+      "sourceProductId": "S2B_14RMN_20200718_0_L2A",
+      "clearAoiFraction": 0.7331230952072767
+    },
+    {
+      "sourceProductId": "S2B_T14RMN_20200718T171439_L2A",
+      "clearAoiFraction": 0.7489144887801089
+    },
+    {
+      "sourceProductId": "S2B_14RMN_20200718_1_L2A",
+      "clearAoiFraction": 0.7489144887801089
+    },
+    {
+      "sourceProductId": "S2A_T14RMN_20200713T171937_L2A",
+      "clearAoiFraction": 0.8159984938164103
+    },
+    {
+      "sourceProductId": "S2A_14RMN_20200713_1_L2A",
+      "clearAoiFraction": 0.8159984938164103
+    },
+    {
+      "sourceProductId": "S2A_14RMN_20200713_0_L2A",
+      "clearAoiFraction": 0.6516362095948601
+    },
+    {
+      "sourceProductId": "S2A_T14RMN_20200723T171645_L2A",
+      "clearAoiFraction": 0.405987079768895
+    },
+    {
+      "sourceProductId": "S2A_14RMN_20200723_3_L2A",
+      "clearAoiFraction": 0.405987079768895
+    }
+  ],
+  "observationId": "cerro-prieto-s1-2020-07-18",
+  "maskSha256": "d0c578fd01168e477d29722dcde71a66a985b1fa4300629ef4ccd17c5703819f",
+  "limitations": [
+    "No nearby SCL scene passed 90% clear AOI coverage; no validation inferred.",
+    "The v2 dominant-component filter was selected after reviewing SCL agreement; these comparisons are post-hoc diagnostics, not held-out validation."
+  ],
+  "assessmentRole": "posthoc_diagnostic_not_held_out_validation"
+}

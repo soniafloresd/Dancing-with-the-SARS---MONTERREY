@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-15T12:05:54.242279Z",
+  "kind": "access_verification",
+  "status": "unavailable",
+  "sources": [],
+  "observations": [],
+  "layers": [],
+  "dataset": {
+    "id": "GOOGLE/DYNAMICWORLD/V1",
+    "startDate": "2015-06-27",
+    "pixelSizeMeters": 10,
+    "license": "CC BY 4.0",
+    "catalogUrl": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1"
+  },
+  "checks": [
+    {
+      "name": "official_catalog",
+      "url": "https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1",
+      "httpStatus": 200,
+      "authenticationSent": false,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "name": "official_public_explorer_about",
+      "url": "https://dynamicworld.app/about/index.html",
+      "httpStatus": 200,
+      "authenticationSent": false,
+      "contentType": "text/html"
+    },
+    {
+      "name": "earth_engine_collection_metadata",
+      "url": "https://earthengine.googleapis.com/v1/projects/earthengine-public/assets/GOOGLE/DYNAMICWORLD/V1",
+      "httpStatus": 401,
+      "authenticationSent": false,
+      "contentType": "application/json; charset=UTF-8",
+      "apiStatus": "UNAUTHENTICATED",
+      "message": "Request is missing required authentication credential. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project."
+    }
+  ],
+  "decision": "No credential-free scientific pixel export was verified. Public documentation or visualization access is not a numeric export.",
+  "warnings": [
+    "No Dynamic World image, area, probability, or time-series value has been published by this access check.",
+    "Use an authorized Earth Engine project and a separately verified real export before integrating this dataset."
+  ]
+}

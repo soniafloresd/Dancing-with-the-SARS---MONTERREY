@@ -35,6 +35,19 @@ def summarize_built(data, inside, nodata):
     return float(data[valid].astype("float64").sum() / 1e6), float(valid.sum() / inside.sum()), valid
 
 
+def record_epoch_coverage(result):
+    expected = [str(year) for year in range(1975, 2021, 5)]
+    available = {row["date"] for row in result["observations"] if row["variable"] == "built_up_area"}
+    missing = [year for year in expected if year not in available]
+    result["expectedEpochs"] = expected
+    result["missingEpochs"] = missing
+    result["status"] = "partial" if missing else "ready"
+    result["warnings"] = [warning for warning in result.get("warnings", []) if not warning.startswith("Serie GHSL incompleta:")]
+    if missing:
+        result["warnings"].append("Serie GHSL incompleta: no se han preparado las épocas " + ", ".join(missing) + ". Solo se muestran archivos reales disponibles; no se interpolan las épocas faltantes.")
+    return result
+
+
 def build_ghsl(epochs=(1975, 2020)):
     if any(year not in range(1975, 2021, 5) for year in epochs):
         raise ValueError("Only historical five-year epochs 1975–2020 are allowed; 2025/2030 are projections.")
@@ -114,6 +127,7 @@ def build_ghsl(epochs=(1975, 2020)):
         result["observations"].sort(key=lambda item: item["date"])
         result["layers"].sort(key=lambda item: item["date"])
         result["warnings"] = ["Todos los valores usan el mismo rectángulo de estudio; no son totales oficiales del Área Metropolitana de Monterrey.", "Los años GHSL son épocas nominales estimadas; no se incluyen proyecciones de 2025 o 2030."]
+        record_epoch_coverage(result)
         write_json(OUTPUT / "ghsl.json", result)
         merge_index()
         print(f"GHSL ready {year}: {value:.3f} km², valid={coverage:.3f}", flush=True)
