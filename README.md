@@ -6,6 +6,8 @@ Proyecto NASA Space Apps 2026. Repositorio original: **Dancing-with-the-SARS---M
 
 ## AQUA PULSE · versión 2 — 15 noviembre 2026
 
+Rescate de interfaz y mapa publicado en [`8d72cf3`](https://github.com/soniafloresd/Dancing-with-the-SARS---MONTERREY/commit/8d72cf3aedce66841854e98495bfec430eac1e03): revisión visual real, 94 pruebas Node, 27 Python y compilación aprobadas.
+
 La ruta principal sirve el observatorio con una entrada ciudadana: **¿Cómo está el agua?, ¿Cómo cambió la ciudad?, ¿Qué podría pasar? y ¿Qué puedo hacer?** La vista inicial explora **2022**, con La Boca seleccionada, el volumen oficial y su fecha visibles. **Ver datos recientes** lleva a 2026. El catálogo original sigue disponible en `/index.html`, sin eliminar su código ni su historial.
 
 - Mapa Leaflet de las tres presas con agua candidata vectorial sobre contexto satelital fechado. **Ver imagen radar original** abre una imagen secundaria con procedencia y calidad; el radar gris no se superpone al mapa principal. Los límites experimentales permanecen visibles.
