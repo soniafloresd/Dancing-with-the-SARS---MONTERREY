@@ -1,0 +1,898 @@
+TAP version 13
+# Subtest: advice direction follows the actual scenario difference, never percentile labels or low-fill thresholds
+ok 1 - advice direction follows the actual scenario difference, never percentile labels or low-fill thresholds
+  ---
+  duration_ms: 164.8111
+  type: 'test'
+  ...
+# Subtest: missing, zero and stale weather are distinct and never diagnose drought
+ok 2 - missing, zero and stale weather are distinct and never diagnose drought
+  ---
+  duration_ms: 21.267
+  type: 'test'
+  ...
+# Subtest: every recommendation links an inspected primary foundation and source manifests agree
+ok 3 - every recommendation links an inspected primary foundation and source manifests agree
+  ---
+  duration_ms: 179.6761
+  type: 'test'
+  ...
+# Subtest: advisory DOM preserves profile across forecast updates and exposes real dates without inventing issuance
+ok 4 - advisory DOM preserves profile across forecast updates and exposes real dates without inventing issuance
+  ---
+  duration_ms: 1378.1831
+  type: 'test'
+  ...
+# Subtest: the quick advice stays brief and changes with the scenario for both profiles
+ok 5 - the quick advice stays brief and changes with the scenario for both profiles
+  ---
+  duration_ms: 34.4343
+  type: 'test'
+  ...
+# Subtest: agricultural actions use practical maintenance and condition rainfall decisions on crop and irrigation system
+ok 6 - agricultural actions use practical maintenance and condition rainfall decisions on crop and irrigation system
+  ---
+  duration_ms: 28.985
+  type: 'test'
+  ...
+# Subtest: saved rainfall never becomes upcoming weather after part of the window has passed
+ok 7 - saved rainfall never becomes upcoming weather after part of the window has passed
+  ---
+  duration_ms: 20.7042
+  type: 'test'
+  ...
+# Subtest: monthly intervals order at month end while display retains monthly precision
+ok 8 - monthly intervals order at month end while display retains monthly precision
+  ---
+  duration_ms: 7.6469
+  type: 'test'
+  ...
+# Subtest: combined storage only sums three unambiguous records of the same period and unit
+ok 9 - combined storage only sums three unambiguous records of the same period and unit
+  ---
+  duration_ms: 5.4693
+  type: 'test'
+  ...
+# Subtest: latest selection never silently replaces a failed or missing observation with an older good value
+ok 10 - latest selection never silently replaces a failed or missing observation with an older good value
+  ---
+  duration_ms: 2.2795
+  type: 'test'
+  ...
+# Subtest: timeline preserves real dates and reporting precision, with no invented daily records
+ok 11 - timeline preserves real dates and reporting precision, with no invented daily records
+  ---
+  duration_ms: 1.5089
+  type: 'test'
+  ...
+# Subtest: a selected published calendar day includes same-day SAR while exact timestamps remain exact
+ok 12 - a selected published calendar day includes same-day SAR while exact timestamps remain exact
+  ---
+  duration_ms: 0.7122
+  type: 'test'
+  ...
+# Subtest: monthly/yearly selections include the complete reporting interval without inventing a daily date
+ok 13 - monthly/yearly selections include the complete reporting interval without inventing a daily date
+  ---
+  duration_ms: 4.8178
+  type: 'test'
+  ...
+# Subtest: the integrated application and every referenced processed asset are served with usable content types
+ok 14 - the integrated application and every referenced processed asset are served with usable content types
+  ---
+  duration_ms: 2969.153
+  type: 'test'
+  ...
+# Subtest: Vercel handlers preserve reservoir identity and snapshot evidence without filesystem writes
+ok 15 - Vercel handlers preserve reservoir identity and snapshot evidence without filesystem writes
+  ---
+  duration_ms: 67.6295
+  type: 'test'
+  ...
+# Subtest: real Leaflet isolates water, NISAR and genuine GHSL comparisons while reusing static layers/renderers
+ok 16 - real Leaflet isolates water, NISAR and genuine GHSL comparisons while reusing static layers/renderers
+  ---
+  duration_ms: 1526.8765
+  type: 'test'
+  ...
+# Subtest: main map defaults to water geometry and focuses actual SAR bounds with truthful fallbacks
+ok 17 - main map defaults to water geometry and focuses actual SAR bounds with truthful fallbacks
+  ---
+  duration_ms: 920.2268
+  type: 'test'
+  ...
+# Subtest: quality-rejected acquisitions show their authentic radar, including each comparison side
+ok 18 - quality-rejected acquisitions show their authentic radar, including each comparison side
+  ---
+  duration_ms: 607.8671
+  type: 'test'
+  ...
+# Subtest: unknown dates clear observation layers while real optical context survives
+ok 19 - unknown dates clear observation layers while real optical context survives
+  ---
+  duration_ms: 358.8198
+  type: 'test'
+  ...
+# Subtest: GHSL ignores obsolete loads across rapid epochs and reuses a loaded actual epoch
+ok 20 - GHSL ignores obsolete loads across rapid epochs and reuses a loaded actual epoch
+  ---
+  duration_ms: 504.0786
+  type: 'test'
+  ...
+# Subtest: GHSL timeouts retry twice and manual retry recovers without stale image events
+ok 21 - GHSL timeouts retry twice and manual retry recovers without stale image events
+  ---
+  duration_ms: 494.9003
+  type: 'test'
+  ...
+# Subtest: GHSL comparison reports both images and repairs invalid bounds without discarding the ready side
+ok 22 - GHSL comparison reports both images and repairs invalid bounds without discarding the ready side
+  ---
+  duration_ms: 2674.3349
+  type: 'test'
+  ...
+# Subtest: retired GHSL images detach Leaflet zoom listeners before focusing another area
+ok 23 - retired GHSL images detach Leaflet zoom listeners before focusing another area
+  ---
+  duration_ms: 2864.1653
+  type: 'test'
+  ...
+# Subtest: storage chart exposes the real monthly records, official estimates, and independent series toggles
+ok 24 - storage chart exposes the real monthly records, official estimates, and independent series toggles
+  ---
+  duration_ms: 8293.2338
+  type: 'test'
+  ...
+# Subtest: Alberto dates, combined volume, cursor, keyboard and accessible table select exact published dates
+ok 25 - Alberto dates, combined volume, cursor, keyboard and accessible table select exact published dates
+  ---
+  duration_ms: 10540.0698
+  type: 'test'
+  ...
+# Subtest: rendered storage lines break at unavailable records and long gaps, retaining nulls in the table
+ok 26 - rendered storage lines break at unavailable records and long gaps, retaining nulls in the table
+  ---
+  duration_ms: 620.3544
+  type: 'test'
+  ...
+# Subtest: controller opens an actual selected-reservoir acquisition with only real years and dates
+ok 27 - controller opens an actual selected-reservoir acquisition with only real years and dates
+  ---
+  duration_ms: 6976.9366
+  type: 'test'
+  ...
+# Subtest: forecast remains usable when the optional official context is unavailable
+ok 28 - forecast remains usable when the optional official context is unavailable
+  ---
+  duration_ms: 2441.0746
+  type: 'test'
+  ...
+# Subtest: unsupported dates cannot enter the map timeline and selecting a real year exposes only its acquisitions
+ok 29 - unsupported dates cannot enter the map timeline and selecting a real year exposes only its acquisitions
+  ---
+  duration_ms: 4238.0637
+  type: 'test'
+  ...
+# Subtest: NISAR dates follow the selected reservoir and a single processed view cannot autoplay
+ok 30 - NISAR dates follow the selected reservoir and a single processed view cannot autoplay
+  ---
+  duration_ms: 4227.3644
+  type: 'test'
+  ...
+# Subtest: entering NISAR renders its real Leaflet layer and explicit hiding survives reservoir and date changes
+ok 31 - entering NISAR renders its real Leaflet layer and explicit hiding survives reservoir and date changes
+  ---
+  duration_ms: 3348.8307
+  type: 'test'
+  ...
+# Subtest: urban CTA selects a real epoch and A/B comparison reports the actual estimated change
+ok 32 - urban CTA selects a real epoch and A/B comparison reports the actual estimated change
+  ---
+  duration_ms: 2402.8007
+  type: 'test'
+  ...
+# Subtest: water-history links restore the visible storage chart from the urban view
+ok 33 - water-history links restore the visible storage chart from the urban view
+  ---
+  duration_ms: 15915.9653
+  type: 'test'
+  ...
+# Subtest: official storage dates preserve monthly precision and never claim matching radar water
+ok 34 - official storage dates preserve monthly precision and never claim matching radar water
+  ---
+  duration_ms: 10312.1965
+  type: 'test'
+  ...
+# Subtest: rejected radar remains a real selectable acquisition without a fabricated water area
+ok 35 - rejected radar remains a real selectable acquisition without a fabricated water area
+  ---
+  duration_ms: 7020.5457
+  type: 'test'
+  ...
+# Subtest: basic chart selections preserve the active radar acquisition while inspecting official dates
+ok 36 - basic chart selections preserve the active radar acquisition while inspecting official dates
+  ---
+  duration_ms: 3482.0922
+  type: 'test'
+  ...
+# Subtest: advanced chart selections may change source and basic mode preserves an explicit expert choice
+ok 37 - advanced chart selections may change source and basic mode preserves an explicit expert choice
+  ---
+  duration_ms: 3817.6834
+  type: 'test'
+  ...
+# Subtest: latest-record CTA opens the official chart while retaining the radar map view
+ok 38 - latest-record CTA opens the official chart while retaining the radar map view
+  ---
+  duration_ms: 6998.7819
+  type: 'test'
+  ...
+# Subtest: switching away from radar clears a pending original-image load and returning recovers the exact acquisition
+ok 39 - switching away from radar clears a pending original-image load and returning recovers the exact acquisition
+  ---
+  duration_ms: 1924.6846
+  type: 'test'
+  ...
+# Subtest: playback visits actual acquisitions only, pauses on manual input and stops at the last record
+ok 40 - playback visits actual acquisitions only, pauses on manual input and stops at the last record
+  ---
+  duration_ms: 16956.784
+  type: 'test'
+  ...
+# Subtest: focused reservoir cards retain keyboard focus and reconfigure the exact observation catalog
+ok 41 - focused reservoir cards retain keyboard focus and reconfigure the exact observation catalog
+  ---
+  duration_ms: 12408.1199
+  type: 'test'
+  ...
+# Subtest: forecast controls update contextual advice while retaining the selected user profile
+ok 42 - forecast controls update contextual advice while retaining the selected user profile
+  ---
+  duration_ms: 7404.4259
+  type: 'test'
+  ...
+# Subtest: CMR latitude/longitude pairs become GeoJSON longitude/latitude coordinates
+ok 43 - CMR latitude/longitude pairs become GeoJSON longitude/latitude coordinates
+  ---
+  duration_ms: 13.6123
+  type: 'test'
+  ...
+# Subtest: point coverage distinguishes inside, boundary, and bbox-only false positives
+ok 44 - point coverage distinguishes inside, boundary, and bbox-only false positives
+  ---
+  duration_ms: 3.0804
+  type: 'test'
+  ...
+# Subtest: separate footprint polygons remain separate and gaps are not covered
+ok 45 - separate footprint polygons remain separate and gaps are not covered
+  ---
+  duration_ms: 0.9084
+  type: 'test'
+  ...
+# Subtest: missing or malformed footprints stay unknown instead of claiming no coverage
+ok 46 - missing or malformed footprints stay unknown instead of claiming no coverage
+  ---
+  duration_ms: 1.1158
+  type: 'test'
+  ...
+# Subtest: normalization preserves source identity and dates while excluding unsafe/inherited links
+ok 47 - normalization preserves source identity and dates while excluding unsafe/inherited links
+  ---
+  duration_ms: 1.6664
+  type: 'test'
+  ...
+# Subtest: pagination returns all unique granules and keeps a reproducible spatial query
+ok 48 - pagination returns all unique granules and keeps a reproducible spatial query
+  ---
+  duration_ms: 41.3292
+  type: 'test'
+  ...
+# Subtest: hitting the page limit reports incomplete results instead of a complete inventory
+ok 49 - hitting the page limit reports incomplete results instead of a complete inventory
+  ---
+  duration_ms: 14.2632
+  type: 'test'
+  ...
+# Subtest: a valid zero-hit response is complete and has no observations
+ok 50 - a valid zero-hit response is complete and has no observations
+  ---
+  duration_ms: 7.8312
+  type: 'test'
+  ...
+# Subtest: upstream HTTP failures reject rather than masquerading as zero observations
+ok 51 - upstream HTTP failures reject rather than masquerading as zero observations
+  ---
+  duration_ms: 1.6652
+  type: 'test'
+  ...
+# Subtest: network failures reject rather than masquerading as zero observations
+ok 52 - network failures reject rather than masquerading as zero observations
+  ---
+  duration_ms: 6.6338
+  type: 'test'
+  ...
+# Subtest: malformed geometry containers remain unknown without crashing the whole collection
+ok 53 - malformed geometry containers remain unknown without crashing the whole collection
+  ---
+  duration_ms: 0.6983
+  type: 'test'
+  ...
+# Subtest: collinear or repeated coordinate rings do not claim valid spatial coverage
+ok 54 - collinear or repeated coordinate rings do not claim valid spatial coverage
+  ---
+  duration_ms: 0.3577
+  type: 'test'
+  ...
+# Subtest: an incomplete query without a CMR hit count leaves the total unknown
+ok 55 - an incomplete query without a CMR hit count leaves the total unknown
+  ---
+  duration_ms: 1.7362
+  type: 'test'
+  ...
+# Subtest: an invalid negative CMR hit count is not represented as an actual total
+ok 56 - an invalid negative CMR hit count is not represented as an actual total
+  ---
+  duration_ms: 0.9634
+  type: 'test'
+  ...
+# Subtest: a reported total smaller than returned unique granules rejects the inconsistent inventory
+ok 57 - a reported total smaller than returned unique granules rejects the inconsistent inventory
+  ---
+  duration_ms: 1.4487
+  type: 'test'
+  ...
+# Subtest: a non-integer CMR hit count stays unknown if pagination stops early
+ok 58 - a non-integer CMR hit count stays unknown if pagination stops early
+  ---
+  duration_ms: 1.494
+  type: 'test'
+  ...
+# Subtest: domestic demand preserves litre and hm3 dimensional conversion exactly
+ok 59 - domestic demand preserves litre and hm3 dimensional conversion exactly
+  ---
+  duration_ms: 0.8173
+  type: 'test'
+  ...
+# Subtest: missing, invalid and overflowing assumptions never become zero consumption
+ok 60 - missing, invalid and overflowing assumptions never become zero consumption
+  ---
+  duration_ms: 0.6557
+  type: 'test'
+  ...
+# Subtest: population provenance retains municipality totals and actual censuses only
+ok 61 - population provenance retains municipality totals and actual censuses only
+  ---
+  duration_ms: 1.8348
+  type: 'test'
+  ...
+# Subtest: wrong geography, unavailable sources and ambiguous years are excluded
+ok 62 - wrong geography, unavailable sources and ambiguous years are excluded
+  ---
+  duration_ms: 50.0931
+  type: 'test'
+  ...
+# Subtest: default UI selects latest included census and shows only actual observed points
+ok 63 - default UI selects latest included census and shows only actual observed points
+  ---
+  duration_ms: 106.0944
+  type: 'test'
+  ...
+# Subtest: editable rate recalculates all census scenarios without rewriting population or inventing years
+ok 64 - editable rate recalculates all census scenarios without rewriting population or inventing years
+  ---
+  duration_ms: 406.3165
+  type: 'test'
+  ...
+# Subtest: invalid blank rate leaves censuses usable and never shows a zero-valued demand series
+ok 65 - invalid blank rate leaves censuses usable and never shows a zero-valued demand series
+  ---
+  duration_ms: 532.1914
+  type: 'test'
+  ...
+# Subtest: census selection works by menu and keyboard and updates actual source year
+ok 66 - census selection works by menu and keyboard and updates actual source year
+  ---
+  duration_ms: 186.7565
+  type: 'test'
+  ...
+# Subtest: census fetch failure exposes retry and recovers without fabricated metrics
+ok 67 - census fetch failure exposes retry and recovers without fabricated metrics
+  ---
+  duration_ms: 194.055
+  type: 'test'
+  ...
+# Subtest: persistence preserves the observed volume with a dated stale input and exact horizon
+ok 68 - persistence preserves the observed volume with a dated stale input and exact horizon
+  ---
+  duration_ms: 28.7674
+  type: 'test'
+  ...
+# Subtest: historical scenarios never learn future months, bridge a gap, or use estimated records
+ok 69 - historical scenarios never learn future months, bridge a gap, or use estimated records
+  ---
+  duration_ms: 20.8646
+  type: 'test'
+  ...
+# Subtest: missing and rejected inputs remain unavailable rather than becoming a zero-volume forecast
+ok 70 - missing and rejected inputs remain unavailable rather than becoming a zero-volume forecast
+  ---
+  duration_ms: 0.6031
+  type: 'test'
+  ...
+# Subtest: real archive supports only retrospective nominal-month diagnostics, not exact daily validation
+ok 71 - real archive supports only retrospective nominal-month diagnostics, not exact daily validation
+  ---
+  duration_ms: 27.9067
+  type: 'test'
+  ...
+# Subtest: weather and ten-year reference artifacts preserve actual response provenance and their limited horizons
+ok 72 - weather and ten-year reference artifacts preserve actual response provenance and their limited horizons
+  ---
+  duration_ms: 12.0763
+  type: 'test'
+  ...
+# Subtest: forecast defaults to current official records and separates historical exploration from the map calendar
+ok 73 - forecast defaults to current official records and separates historical exploration from the map calendar
+  ---
+  duration_ms: 2464.2702
+  type: 'test'
+  ...
+# Subtest: unavailable rain never becomes zero or changes storage math
+ok 74 - unavailable rain never becomes zero or changes storage math
+  ---
+  duration_ms: 238.8026
+  type: 'test'
+  ...
+# Subtest: the latest official snapshot never adds different dates, missing areas, estimates or future records
+ok 75 - the latest official snapshot never adds different dates, missing areas, estimates or future records
+  ---
+  duration_ms: 8.895
+  type: 'test'
+  ...
+# Subtest: historical mode keeps its manual date and current records available when toggled
+ok 76 - historical mode keeps its manual date and current records available when toggled
+  ---
+  duration_ms: 760.1911
+  type: 'test'
+  ...
+# Subtest: each current scenario starts at its own actual observation, not at another reservoir date or today
+ok 77 - each current scenario starts at its own actual observation, not at another reservoir date or today
+  ---
+  duration_ms: 601.7753
+  type: 'test'
+  ...
+# Subtest: each reservoir has a numeric reference prediction at all horizons from its latest government record
+ok 78 - each reservoir has a numeric reference prediction at all horizons from its latest government record
+  ---
+  duration_ms: 2521.653
+  type: 'test'
+  ...
+# Subtest: a historical period with too few changes keeps an explicit baseline prediction and can recover from an absent record
+ok 79 - a historical period with too few changes keeps an explicit baseline prediction and can recover from an absent record
+  ---
+  duration_ms: 883.5346
+  type: 'test'
+  ...
+# Subtest: the official transfer announcement is disclosed without subtracting an unverified executed volume
+ok 80 - the official transfer announcement is disclosed without subtracting an unverified executed volume
+  ---
+  duration_ms: 395.6651
+  type: 'test'
+  ...
+# Subtest: all official Nuevo León aquifers have unique, matching identities across records, geometry and source evidence
+ok 81 - all official Nuevo León aquifers have unique, matching identities across records, geometry and source evidence
+  ---
+  duration_ms: 1.2153
+  type: 'test'
+  ...
+# Subtest: published balances match both the original DBF and official state table without rebuilding administrative extraction
+ok 82 - published balances match both the original DBF and official state table without rebuilding administrative extraction
+  ---
+  duration_ms: 5.7993
+  type: 'test'
+  ...
+# Subtest: annual units and source dates remain explicit, with study, publication and REPDA cutoff kept distinct
+ok 83 - annual units and source dates remain explicit, with study, publication and REPDA cutoff kept distinct
+  ---
+  duration_ms: 1.6596
+  type: 'test'
+  ...
+# Subtest: official geometries have closed WGS84 rings in northeastern Mexico and locate Monterrey in aquifer 1906
+ok 84 - official geometries have closed WGS84 rings in northeastern Mexico and locate Monterrey in aquifer 1906
+  ---
+  duration_ms: 41.394
+  type: 'test'
+  ...
+# Subtest: GeoJSON export preserves all original boundary edges without smoothing or rounding coordinates
+ok 85 - GeoJSON export preserves all original boundary edges without smoothing or rounding coordinates
+  ---
+  duration_ms: 130.8458
+  type: 'test'
+  ...
+# Subtest: committed source evidence and GeoJSON match the manifest SHA-256 hashes and independent geometry provenance
+ok 86 - committed source evidence and GeoJSON match the manifest SHA-256 hashes and independent geometry provenance
+  ---
+  duration_ms: 36.2364
+  type: 'test'
+  ...
+# Subtest: groundwater balance preserves reported values and never replaces missing values with zero or a calculated estimate
+ok 87 - groundwater balance preserves reported values and never replaces missing values with zero or a calculated estimate
+  ---
+  duration_ms: 3.0037
+  type: 'test'
+  ...
+# Subtest: real Leaflet selects Monterrey, renders only local official boundaries and supports map keyboard selection
+ok 88 - real Leaflet selects Monterrey, renders only local official boundaries and supports map keyboard selection
+  ---
+  duration_ms: 390.3632
+  type: 'test'
+  ...
+# Subtest: missing balance and missing geometry remain independent without fabricated quantities
+ok 89 - missing balance and missing geometry remain independent without fabricated quantities
+  ---
+  duration_ms: 256.9765
+  type: 'test'
+  ...
+# Subtest: failed data requests expose a retry, and a successful retry restores the explorer
+ok 90 - failed data requests expose a retry, and a successful retry restores the explorer
+  ---
+  duration_ms: 205.2848
+  type: 'test'
+  ...
+# Subtest: balances work without Leaflet and radar explanation never presents an unvalidated layer as measured water
+ok 91 - balances work without Leaflet and radar explanation never presents an unvalidated layer as measured water
+  ---
+  duration_ms: 83.449
+  type: 'test'
+  ...
+# Subtest: local satellite context is dated only after loading and a failed image never hides official boundaries
+ok 92 - local satellite context is dated only after loading and a failed image never hides official boundaries
+  ---
+  duration_ms: 170.8113
+  type: 'test'
+  ...
+# Subtest: geometry retains its own source and date when the balance index fails
+ok 93 - geometry retains its own source and date when the balance index fails
+  ---
+  duration_ms: 145.1198
+  type: 'test'
+  ...
+# Subtest: published groundwater files render every official polygon and preserve the distinct study and publication dates
+ok 94 - published groundwater files render every official polygon and preserve the distinct study and publication dates
+  ---
+  duration_ms: 685.2008
+  type: 'test'
+  ...
+# Subtest: chart never bridges missing values or gaps longer than 45 days
+ok 95 - chart never bridges missing values or gaps longer than 45 days
+  ---
+  duration_ms: 5.6009
+  type: 'test'
+  ...
+# Subtest: monthly and daily chart records are kept in separate line segments
+ok 96 - monthly and daily chart records are kept in separate line segments
+  ---
+  duration_ms: 2.5234
+  type: 'test'
+  ...
+# Subtest: Alberto range compares exact daily records; unknown monthly dates stay in archive
+ok 97 - Alberto range compares exact daily records; unknown monthly dates stay in archive
+  ---
+  duration_ms: 6.0668
+  type: 'test'
+  ...
+# Subtest: 2022 story preserves reported months and official estimates without inserting dates
+ok 98 - 2022 story preserves reported months and official estimates without inserting dates
+  ---
+  duration_ms: 0.4757
+  type: 'test'
+  ...
+# Subtest: year and preset availability comes only from valid official records of visible series
+ok 99 - year and preset availability comes only from valid official records of visible series
+  ---
+  duration_ms: 0.6488
+  type: 'test'
+  ...
+# Subtest: annual windows keep Jan-Dec boundaries and stop the current year at the consultation time
+ok 100 - annual windows keep Jan-Dec boundaries and stop the current year at the consultation time
+  ---
+  duration_ms: 19.1998
+  type: 'test'
+  ...
+# Subtest: gap shading reflects absent observations and never turns unavailable values into observations
+ok 101 - gap shading reflects absent observations and never turns unavailable values into observations
+  ---
+  duration_ms: 3.197
+  type: 'test'
+  ...
+# Subtest: fill percentages require explicit source reporting and are never aggregated across reservoirs
+ok 102 - fill percentages require explicit source reporting and are never aggregated across reservoirs
+  ---
+  duration_ms: 1.1085
+  type: 'test'
+  ...
+# Subtest: a date without an exact observation clears the prior inspector and its source links
+ok 103 - a date without an exact observation clears the prior inspector and its source links
+  ---
+  duration_ms: 756.7297
+  type: 'test'
+  ...
+# Subtest: preset buttons sync their last real date without losing the interval to a calendar echo
+ok 104 - preset buttons sync their last real date without losing the interval to a calendar echo
+  ---
+  duration_ms: 986.4039
+  type: 'test'
+  ...
+# Subtest: the inspector and table display only reported percentages, with unavailable values left blank
+ok 105 - the inspector and table display only reported percentages, with unavailable values left blank
+  ---
+  duration_ms: 252.0272
+  type: 'test'
+  ...
+# Subtest: a populated annual storage view fits the real interval instead of drawing twelve empty months
+ok 106 - a populated annual storage view fits the real interval instead of drawing twelve empty months
+  ---
+  duration_ms: 259.1157
+  type: 'test'
+  ...
+# Subtest: the year menu updates with visible series and preserves an available year when map dates have no records
+ok 107 - the year menu updates with visible series and preserves an available year when map dates have no records
+  ---
+  duration_ms: 263.7432
+  type: 'test'
+  ...
+# Subtest: unavailable presets cannot empty the chart and selections never use the latest hidden series date
+ok 108 - unavailable presets cannot empty the chart and selections never use the latest hidden series date
+  ---
+  duration_ms: 232.6391
+  type: 'test'
+  ...
+# Subtest: no visible official data disables years and removes empty presets without inventing zeros
+ok 109 - no visible official data disables years and removes empty presets without inventing zeros
+  ---
+  duration_ms: 176.1175
+  type: 'test'
+  ...
+# Subtest: storage importer preserves missing dates and missing values without manufacturing a curve
+ok 110 - storage importer preserves missing dates and missing values without manufacturing a curve
+  ---
+  duration_ms: 4.8247
+  type: 'test'
+  ...
+# Subtest: storage units must be explicit; cubic metres convert to hm3 exactly
+ok 111 - storage units must be explicit; cubic metres convert to hm3 exactly
+  ---
+  duration_ms: 0.5483
+  type: 'test'
+  ...
+# Subtest: quoted decimal-comma CSV and metadata lines require an explicit parsing configuration
+ok 112 - quoted decimal-comma CSV and metadata lines require an explicit parsing configuration
+  ---
+  duration_ms: 0.4383
+  type: 'test'
+  ...
+# Subtest: invalid dates, conflicting duplicate dates, and negative volumes fail loudly
+ok 113 - invalid dates, conflicting duplicate dates, and negative volumes fail loudly
+  ---
+  duration_ms: 0.9691
+  type: 'test'
+  ...
+# Subtest: weather preserves provider nulls and identifies reanalysis as estimated
+ok 114 - weather preserves provider nulls and identifies reanalysis as estimated
+  ---
+  duration_ms: 5.4093
+  type: 'test'
+  ...
+# Subtest: official report artifact separates monthly estimates and exact Alberto dates
+ok 115 - official report artifact separates monthly estimates and exact Alberto dates
+  ---
+  duration_ms: 9.6283
+  type: 'test'
+  ...
+# Subtest: shipped weather has sourced model values at daily dates, never station-observed labels
+ok 116 - shipped weather has sourced model values at daily dates, never station-observed labels
+  ---
+  duration_ms: 356.8909
+  type: 'test'
+  ...
+# Subtest: the latest SADM report preserves date, individual volumes and evidence without adopting its inconsistent total
+ok 117 - the latest SADM report preserves date, individual volumes and evidence without adopting its inconsistent total
+  ---
+  duration_ms: 235.005
+  type: 'test'
+  ...
+# Subtest: rainfall windows and monthly totals require every calendar day, never fill gaps
+ok 118 - rainfall windows and monthly totals require every calendar day, never fill gaps
+  ---
+  duration_ms: 83.6974
+  type: 'test'
+  ...
+# Subtest: normalization preserves nulls and explicitly centers constant series
+ok 119 - normalization preserves nulls and explicitly centers constant series
+  ---
+  duration_ms: 0.3601
+  type: 'test'
+  ...
+# Subtest: correlation uses actual compatible pairs and does not manufacture monthly/daily matches
+ok 120 - correlation uses actual compatible pairs and does not manufacture monthly/daily matches
+  ---
+  duration_ms: 4.2238
+  type: 'test'
+  ...
+# Subtest: combined reservoir selection never invents a combined basin meteorology
+ok 121 - combined reservoir selection never invents a combined basin meteorology
+  ---
+  duration_ms: 0.4423
+  type: 'test'
+  ...
+# Subtest: monthly correlation carries summed precipitation/ET0 units and mean temperature/humidity units
+ok 122 - monthly correlation carries summed precipitation/ET0 units and mean temperature/humidity units
+  ---
+  duration_ms: 2.4346
+  type: 'test'
+  ...
+# Subtest: scatter axes and tooltips use monthly totals while raw daily view retains daily units
+ok 123 - scatter axes and tooltips use monthly totals while raw daily view retains daily units
+  ---
+  duration_ms: 1025.103
+  type: 'test'
+  ...
+# Subtest: one useful default chart retains original values and legend visibility without a second plot
+ok 124 - one useful default chart retains original values and legend visibility without a second plot
+  ---
+  duration_ms: 1740.5484
+  type: 'test'
+  ...
+# Subtest: presets and period controls coordinate real dates and enforce four selected series
+ok 125 - presets and period controls coordinate real dates and enforce four selected series
+  ---
+  duration_ms: 4241.1355
+  type: 'test'
+  ...
+# Subtest: raw view has one explicit unit axis and only compatible visible series
+ok 126 - raw view has one explicit unit axis and only compatible visible series
+  ---
+  duration_ms: 3011.7001
+  type: 'test'
+  ...
+# Subtest: unavailable variables stay in the selector and never produce empty subplots
+ok 127 - unavailable variables stay in the selector and never produce empty subplots
+  ---
+  duration_ms: 891.112
+  type: 'test'
+  ...
+# Subtest: time-series paths never bridge missing observations, long gaps, or GHSL epochs
+ok 128 - time-series paths never bridge missing observations, long gaps, or GHSL epochs
+  ---
+  duration_ms: 0.6809
+  type: 'test'
+  ...
+# Subtest: advanced correlation replaces the main plot and global date updates preserve the chosen archive without echo
+ok 129 - advanced correlation replaces the main plot and global date updates preserve the chosen archive without echo
+  ---
+  duration_ms: 2579.5096
+  type: 'test'
+  ...
+# Subtest: observed domain ignores missing, rejected and invalid records and adds only a small visual margin
+ok 130 - observed domain ignores missing, rejected and invalid records and adds only a small visual margin
+  ---
+  duration_ms: 0.411
+  type: 'test'
+  ...
+# Subtest: shared coverage warns for missing series, disjoint periods and an isolated shared point
+ok 131 - shared coverage warns for missing series, disjoint periods and an isolated shared point
+  ---
+  duration_ms: 0.3415
+  type: 'test'
+  ...
+# Subtest: an incomplete year fits its actual data and manual dates remain bounded by real observations
+ok 132 - an incomplete year fits its actual data and manual dates remain bounded by real observations
+  ---
+  duration_ms: 201.517
+  type: 'test'
+  ...
+# Subtest: combined storage fits complete real dates and never turns an absent reservoir into zero
+ok 133 - combined storage fits complete real dates and never turns an absent reservoir into zero
+  ---
+  duration_ms: 168.3655
+  type: 'test'
+  ...
+# Subtest: urban epochs and recent water remain visibly separate when their coverage does not overlap
+ok 134 - urban epochs and recent water remain visibly separate when their coverage does not overlap
+  ---
+  duration_ms: 167.0066
+  type: 'test'
+  ...
+# Subtest: HTTP rejects unknown reservoirs without producing a fabricated empty catalog
+ok 135 - HTTP rejects unknown reservoirs without producing a fabricated empty catalog
+  ---
+  duration_ms: 98.3608
+  type: 'test'
+  ...
+# Subtest: static routes cannot escape public/vendor directories or expose source and package files
+ok 136 - static routes cannot escape public/vendor directories or expose source and package files
+  ---
+  duration_ms: 80.7883
+  type: 'test'
+  ...
+# Subtest: existing snapshot remains usable when all live collection requests fail
+ok 137 - existing snapshot remains usable when all live collection requests fail
+  ---
+  duration_ms: 57.9601
+  type: 'test'
+  ...
+# Subtest: a partially failed refresh preserves the last complete snapshot on disk and in the response
+ok 138 - a partially failed refresh preserves the last complete snapshot on disk and in the response
+  ---
+  duration_ms: 76.6917
+  type: 'test'
+  ...
+# Subtest: a genuine complete empty live catalog replaces an older nonempty snapshot
+ok 139 - a genuine complete empty live catalog replaces an older nonempty snapshot
+  ---
+  duration_ms: 86.6233
+  type: 'test'
+  ...
+# Subtest: all upstream failures without a snapshot produce HTTP 502 rather than an empty success
+ok 140 - all upstream failures without a snapshot produce HTTP 502 rather than an empty success
+  ---
+  duration_ms: 33.1931
+  type: 'test'
+  ...
+# Subtest: partial results without an old snapshot expose failed collections as unknown and are not persisted
+ok 141 - partial results without an old snapshot expose failed collections as unknown and are not persisted
+  ---
+  duration_ms: 43.2477
+  type: 'test'
+  ...
+# Subtest: map catalogs expose only real dates for the selected layer and reservoir
+ok 142 - map catalogs expose only real dates for the selected layer and reservoir
+  ---
+  duration_ms: 6.1539
+  type: 'test'
+  ...
+# Subtest: unprocessed radar and missing urban rasters never enter the map calendar
+ok 143 - unprocessed radar and missing urban rasters never enter the map calendar
+  ---
+  duration_ms: 10.1919
+  type: 'test'
+  ...
+# Subtest: maps never retain radar on another date, month or year; published quality stays explicit
+ok 144 - maps never retain radar on another date, month or year; published quality stays explicit
+  ---
+  duration_ms: 18.7604
+  type: 'test'
+  ...
+# Subtest: urban comparison uses two real GHSL epochs and one unchanged geographic extent
+ok 145 - urban comparison uses two real GHSL epochs and one unchanged geographic extent
+  ---
+  duration_ms: 135.5387
+  type: 'test'
+  ...
+# Subtest: urban comparison never creates a missing epoch or sums incompatible reservoir dates
+ok 146 - urban comparison never creates a missing epoch or sums incompatible reservoir dates
+  ---
+  duration_ms: 72.5508
+  type: 'test'
+  ...
+# Subtest: the product has four working anchor destinations and advanced comparison starts closed at the end
+ok 147 - the product has four working anchor destinations and advanced comparison starts closed at the end
+  ---
+  duration_ms: 152.3687
+  type: 'test'
+  ...
+# Subtest: urban satellite reference is omitted if the geographic extent does not match
+ok 148 - urban satellite reference is omitted if the geographic extent does not match
+  ---
+  duration_ms: 52.212
+  type: 'test'
+  ...
+1..148
+# tests 148
+# suites 0
+# pass 148
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 190384.5605

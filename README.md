@@ -4,6 +4,16 @@
 
 Proyecto NASA Space Apps 2026. Repositorio original: **Dancing-with-the-SARS---MONTERREY**. Esta integración conserva tanto el commit inicial del repositorio como el historial de la demo local WaterPulse NL. La evolución hacia AQUA PULSE se realiza por hitos comprobables; no se presentan funciones pendientes como terminadas.
 
+## El agua bajo nuestros pies · 15 noviembre 2026
+
+Nuevo acceso visible al inicio y sección `#subsuelo`: mapa interactivo de los **23 acuíferos de Nuevo León** con cartografía oficial CONAGUA de 2023. El acuífero **Área Metropolitana de Monterrey (1906)** se selecciona al abrir. Sus límites conservan los vértices originales; la imagen óptica local de 4 noviembre 2026 es únicamente referencia de superficie.
+
+Se muestran disponibilidad media anual, recarga, descarga natural comprometida y extracción considerada, con unidades **hm³/año**, fecha de publicación y fuente. El balance publicado de 1906 es **−12.385534 hm³/año**; el déficit administrativo no representa el agua físicamente almacenada. La publicación DOF de 9 noviembre 2023, el estudio de 2024 y el corte REPDA de 30 diciembre 2022 permanecen diferenciados.
+
+«¿Qué nos dice el radar?» explica InSAR sin atribuirle detección directa de agua profunda. Se encontraron productos OPERA DISP-S1 catalogados sobre Monterrey, pero la descarga numérica requiere acceso Earthdata y su calidad local aún no se ha validado: no se muestra una capa de deformación. «Potencial de recarga — exploratorio» permanece deshabilitado, con los datos y metodología pendientes explícitos.
+
+Consulta [fuentes y transformación](docs/groundwater-sources.md), [revisión científica](docs/groundwater-scientific-qa.md) y [verificación de la función](docs/groundwater-validation.md). Pasan **148/148 pruebas Node**, **27/27 Python** y la compilación. Chrome confirmó el contenido cargado; capturas, consola y revisión visual móvil siguen pendientes por fallos de las herramientas. Se conserva el stack y las funciones de presas, ciudad, pronóstico y recomendaciones.
+
 ## Correcciones finales de UX y datos · 15 noviembre 2026
 
 Dos accesos principales: **¿Cómo ha cambiado nuestra agua?** y **Una ciudad que crece necesita más agua**. Navegación **Explorar / Entender / Predecir / Actuar**. La vista principal de presas ofrece una sola experiencia radar, sin el selector «Qué quieres ver». Otras fuentes permanecen en las herramientas avanzadas. Cada fuente ofrece únicamente fechas reales de la presa seleccionada: Sentinel-1, NISAR, épocas GHSL o almacenamiento oficial. Se eliminó el calendario arbitrario; 1995 solo se puede elegir en GHSL. Play recorre observaciones reales y se detiene en la última. Una clasificación rechazada muestra su radar original, sin inventar área de agua. La gráfica de almacenamiento ofrece únicamente años y períodos con registros de las series visibles.

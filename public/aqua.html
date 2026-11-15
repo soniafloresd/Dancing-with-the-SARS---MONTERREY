@@ -12,12 +12,14 @@
   <link rel="stylesheet" href="/aqua-multivariable.css"><link rel="stylesheet" href="/aqua-forecast.css">
   <link rel="stylesheet" href="/aqua-advisory.css">
   <link rel="stylesheet" href="/aqua-demand.css">
+  <link rel="stylesheet" href="/aqua-groundwater.css">
   <link rel="stylesheet" href="/aqua-rescue.css">
   <link rel="stylesheet" href="/aqua-product.css">
   <script src="/vendor/leaflet/leaflet.js" defer></script>
   <script src="/aqua.mjs" type="module"></script>
   <script src="/aqua-urban-story.mjs" type="module"></script>
   <script src="/aqua-demand.mjs" type="module"></script>
+  <script src="/aqua-groundwater.mjs" type="module"></script>
 </head>
 <body data-experience="basic">
   <a class="skip" href="#explorar">Ir al explorador</a>
@@ -35,7 +37,7 @@
     <section class="hero">
       <div class="hero-intro"><p class="eyebrow">EL AGUA DE MONTERREY, A LA VISTA</p>
         <h1>El agua cambia.<br><span>Entendámosla juntos.</span></h1>
-        <p class="hero-copy">Tres presas, una ciudad y decisiones que nos importan. Explora sus cambios con datos oficiales e imágenes satelitales.</p>
+        <p class="hero-copy">Tres presas, una ciudad y el agua bajo nuestros pies. Explora sus cambios con datos oficiales e imágenes satelitales.</p>
       </div>
       <aside class="hero-storage" aria-label="Registro de agua almacenada de la presa seleccionada" aria-live="polite">
         <div><span class="tiny-label">AGUA ALMACENADA</span><strong id="hero-storage-name">Presa seleccionada</strong></div>
@@ -55,6 +57,11 @@
         <div><p class="eyebrow">CRECIMIENTO DE MONTERREY</p><h2>Una ciudad que crece necesita más agua</h2><p>Descubre cómo ha crecido Monterrey y qué significa para nuestra demanda de agua.</p><a id="explore-city-story" class="story-choice-link" href="#explorar">Ver crecimiento en el mapa <span aria-hidden="true">↗</span></a></div>
       </article>
     </section>
+    <a id="explore-groundwater-story" class="groundwater-entry" href="#subsuelo">
+      <span class="groundwater-entry-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m3 10 13-6 13 6-13 6-13-6Zm0 7 13 6 13-6M3 24l13 6 13-6"/></svg></span>
+      <span class="groundwater-entry-copy"><span class="eyebrow">TAMBIÉN BAJO TIERRA</span><strong>El agua bajo nuestros pies</strong><span>Límites y balance oficial de los acuíferos.</span></span>
+      <span class="groundwater-entry-action">Explorar acuíferos <span aria-hidden="true">↗</span></span>
+    </a>
     <div id="app-status" class="app-status" role="status">Cargando registros y capas verificables…</div>
     <section id="explorar" class="explorer" aria-labelledby="explore-title">
       <div class="section-heading"><div><p class="eyebrow">01 / EXPLORAR EL TERRITORIO</p><h2 id="explore-title">El agua de Monterrey</h2></div><button class="quiet-button" id="fit-region">Ver la región <span aria-hidden="true">↗</span></button></div>
@@ -127,6 +134,11 @@
       </div>
       <p class="city-caveat">Más superficie construida no equivale a más consumo industrial. El crecimiento urbano, por sí solo, no explica una sequía.</p>
       <details class="city-method"><summary>Fuentes, alcance y datos que faltan</summary><p>Los mapas muestran superficie construida estimada por GHSL (JRC), dentro del mismo rectángulo de estudio, no el límite oficial metropolitano. Son épocas nominales del modelo; no fotografías tomadas en esos años. El fondo satelital conserva su propia fecha y sirve solo para ubicar el territorio.</p><p>No están disponibles las épocas GHSL 2000, 2005, 2010 y 2015. Dynamic World requiere una exportación verificada. No se ha integrado un inventario DENUE con edición comprobada ni una serie de consumo industrial; el indicador INEGI mostrado es un corte económico de 2023.</p><p>Los registros de agua empiezan después de las épocas GHSL incluidas: se presentan como contexto, no como series simultáneas ni prueba de causalidad.</p><a href="https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php" target="_blank" rel="noopener noreferrer">Metodología GHSL ↗</a></details>
+    </section>
+    <section id="subsuelo" class="groundwater-section" aria-labelledby="groundwater-title">
+      <div class="section-heading"><div><p class="eyebrow">ACUÍFEROS · NUEVO LEÓN</p><h2 id="groundwater-title">El agua bajo nuestros pies</h2></div><span class="section-unit">BALANCE OFICIAL · CONAGUA</span></div>
+      <p class="section-intro">Explora los límites oficiales y el balance anual del agua subterránea.</p>
+      <div id="groundwater-module" aria-label="Mapa y balance oficial de los acuíferos"><p class="empty-message" role="status">Cargando acuíferos y fuentes oficiales…</p></div>
     </section>
     <section id="pronostico" class="forecast-section" aria-labelledby="forecast-title"><div class="section-heading"><div><p class="eyebrow">03 / EXPLORAR EL FUTURO</p><h2 id="forecast-title">¿Tendremos suficiente agua?</h2></div></div><p class="section-intro">Explora cómo podrían cambiar las reservas en los próximos meses.</p><div id="forecast-module" class="chart-shell"><p class="empty-message">Preparando escenarios con registros reales…</p></div></section>
     <section id="acciones" class="advisory-section" aria-labelledby="advisory-title"><div class="section-heading"><div><p class="eyebrow">04 / PASAR A LA ACCIÓN</p><h2 id="advisory-title">¿Qué puedo hacer?</h2></div></div><div id="advisory-module"></div></section>
