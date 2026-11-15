@@ -1,0 +1,26 @@
+# AQUA PULSE — artifact contract v1
+
+All output is real, sourced and reproducible. The frontend consumes small static artifacts. Raw downloads, credentials, signed URLs and Python environments must not be committed.
+
+## Ownership
+Root owns shared shell, server, package/deployment config, README, this contract and `tasks/board.md`. SAR owns `processing/sar/`, `public/data/sar/`, `tests/sar*`. Hydrology owns `processing/hydrology/`, `public/data/hydrology/`, `tests/hydrology*`. Urban owns `processing/urban/`, `public/data/urban/`, `tests/urban*`. Only root commits/pushes. Agents must not edit shared files or run Git mutations.
+
+## Shared envelope
+Each dataset index is `{schemaVersion:1, generatedAt, status:'ready'|'partial'|'unavailable', sources:[], observations:[], layers:[], warnings:[]}`. Empty arrays are allowed; fictional values are not. The paths are `/data/sar/index.json`, `/data/hydrology/storage.json`, `/data/hydrology/weather.json`, `/data/urban/index.json`.
+
+`sources[]`: `{id,title,provider,url,retrievedAt,license,version?,sensor?,maturity?,spatialCoverage,temporalResolution,units,method?,resolutionMeters?,pixelSpacingMeters?}`. `url` and asset URLs must not contain access tokens. Keep retrieval provenance and exact source version. Independent sources must have independent IDs.
+
+`observations[]`: `{id,areaId,variable,date,value,unit,sourceId,quality,coverageFraction?,periodStart?,periodEnd?,assets?,flags?:[]}`. areaId is `cerro-prieto`, `la-boca`, `el-cuchillo`, or `monterrey`. date is actual ISO acquisition/observation date, not invented timeline position. value is number or null. quality is `observed`, `estimated`, `processed_unvalidated`, `validated`, `failed_quality`, or `unavailable`. Source maturity is separate from project quality.
+
+`assets`: `{maskGeojson?,radarImage?,image?,bounds?,metadata?}`. URL strings start `/data/...`; `bounds` are Leaflet `[[south,west],[north,east]]` EPSG:4326. GeoJSON coordinates are longitude/latitude. PNG/WebP overlays must be reprojected north-up to EPSG:4326 before using those bounds. Image opacity must never imply no-data is water.
+
+`layers[]`: `{id,title,kind:'geojson'|'image',date,sourceId,url,bounds?,units,quality,legend?,warnings?:[]}` for independent background/industry/urban layers. Include units and native spatial resolution in source descriptors.
+
+## Metrics
+- SAR: variable `surface_water_area`, unit `km2`. Store real mask + radar overview, validity coverage, algorithm/parameters in sidecar metadata. Independent S1 and NISAR series. No area when quality fails; source JRC max extent is an AOI, never current water.
+- Storage: variable `storage`, unit `hm3`. Missing dates/values remain missing. Root derives combined storage only on exact common dates for all 3 reservoirs. `fill_percentage` unit `%` only from independently documented capacity consistent with source/date.
+- Weather: `precipitation` mm/day, `temperature` degC, `relative_humidity` %, `et0` mm/day. Label reanalysis/model vs station measurement. Preserve provider date granularity.
+- Urban: `built_up_area` km2 in fixed named boundary; observed/estimated epochs only. Industry points use `manufacturing_establishments` count and real snapshot date, not fabricated historical values.
+
+## Demo gate
+First target: one real Sentinel-1 date ×3 reservoirs, one authentic official storage chart, working timeline. Annual history and advanced features follow. Sources are visible in UI and exports. On authentication failures continue independent work and document exact setup, never harvest credentials.

@@ -1,4 +1,10 @@
-# WaterPulse NL
+# AQUA PULSE
+
+**The Hidden History of Monterrey's Water Crisis**
+
+Proyecto NASA Space Apps 2026. Repositorio original: **Dancing-with-the-SARS---MONTERREY**. Esta integración conserva tanto el commit inicial del repositorio como el historial de la demo local WaterPulse NL. La evolución hacia AQUA PULSE se realiza por hitos comprobables; no se presentan funciones pendientes como terminadas.
+
+## Demo existente: WaterPulse NL
 
 Explorador local de observaciones NISAR GCOV para Cerro Prieto, La Boca y El Cuchillo. Incluye datos reales consultados en NASA CMR/ASF el 14 de noviembre de 2026, hora de México (15 de noviembre UTC). Esta versión verifica disponibilidad, madurez y huellas; el procesamiento de píxeles de agua sigue pendiente.
 

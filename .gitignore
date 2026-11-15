@@ -10,3 +10,16 @@ __pycache__/
 *.tif
 *.tiff
 *.zip
+.venv/
+venv/
+.cache/
+data/raw/
+processing/**/downloads/
+processing/**/cache/
+*.tmp
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+.vercel/
+dist/
