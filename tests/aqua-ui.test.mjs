@@ -225,7 +225,8 @@ test('controller keeps official chart, story navigation, provenance, and failed-
   const dates = [...new Set(sar.observations.map(row => row.date))].sort((a, b) => timestamp(a) - timestamp(b));
   f.query('#master-timeline').value = String(dates.indexOf(failed.date));
   f.event(f.query('#master-timeline'), 'input');
-  assert.match(f.query('#surface-value').textContent, /^—/);
+  assert.equal(f.query('#surface-value').textContent, '');
+  assert.equal(f.query('#surface-value').closest('.area-metric').hidden, true);
   assert.equal(f.query('#surface-quality').textContent, qualityLabel('failed_quality'));
   assert.match(f.query('#layer-source').textContent, /la máscara y su área no se muestran como agua/);
   assert.match(f.query('#layer-source').textContent, /Resolución nativa: 20 × 22 m.*Espaciado de píxel: 10 m/);
@@ -240,10 +241,12 @@ test('global calendar selects every year and reports real held dates without ret
   year.value='1976';f.event(year,'change');
   assert.equal(f.query('#timeline-date').textContent,'1976');
   assert.match(f.query('#coverage-ledger').textContent,/1975/);
-  assert.match(f.query('#map-observation-status').textContent,/sin adquisición anterior/);
+  assert.match(f.query('#map-observation-status').textContent,/Sin observación radar/);
   assert.equal(f.query('#storage-chart .aq-chart-inspect-value'),null);
   assert.match(f.query('#storage-chart').textContent,/Sin registros/);
-  assert.match(f.query('#forecast-module').textContent,/Sin registro observado/);
+  assert.equal(f.query('[data-forecast-mode="current"]').getAttribute('aria-pressed'),'true');
+  const latestOfficial = latestAt(storage.observations.filter(row=>row.quality==='observed'),'la-boca','storage',new Date().toISOString().slice(0,10));
+  assert.equal(f.query('[data-forecast-anchor]').textContent,labelDate(latestOfficial.date),'current analysis keeps the latest official base independently of a historical map year');
   year.value='2025';f.event(year,'change');
   assert.equal(f.query('#timeline-date').textContent,'2025');
   assert.match(f.query('#surface-date').textContent,/2025/);
@@ -253,6 +256,56 @@ test('global calendar selects every year and reports real held dates without ret
   assert.equal(f.query('#timeline-date').textContent,labelDate('2025-07'));
   assert.ok(f.query('#storage-chart .aq-chart-date-status').textContent.includes(labelDate('2025-07')));
   assert.match(f.query('#surface-date').textContent,/2025/);
+});
+
+test('empty SAR years expose a short recovery path without fabricated measurements or acquisition dates', async t => {
+  const f = await controllerFixture(t), year = f.query('#timeline-year');
+  for (const value of ['1995','2016','2019','2023']) {
+    year.value = value; f.event(year,'change');
+    assert.equal(f.query('#timeline-date').textContent,value);
+    assert.equal(f.query('#surface-date').hidden,true);
+    assert.equal(f.query('#surface-date').textContent,'');
+    assert.equal(f.query('#surface-value').textContent,'');
+    assert.equal(f.query('#surface-value').closest('.area-metric').hidden,true);
+    assert.equal(f.query('#surface-quality').hidden,true);
+    assert.equal(f.query('#surface-empty').textContent,'No tenemos una observación radar para este año.');
+    assert.equal(f.query('#available-radar-dates').hidden,false);
+    assert.equal(f.query('#compare-button').disabled,true);
+    assert.equal(year.selectedOptions[0].dataset.radar,'false');
+    assert.doesNotMatch(f.query('#map-observation-status').textContent,/2015|2018|2022/);
+  }
+  year.value='1995'; f.event(year,'change');
+  assert.equal(year.selectedOptions[0].dataset.urban,'true');
+  f.click(f.query('#available-radar-dates'));
+  assert.equal(f.query('#radar-available-dates').hidden,false);
+  const available = f.all('[data-radar-date]');
+  assert.equal(available.length,sar.observations.filter(row=>row.areaId==='la-boca').length);
+  assert.ok(available.every(button=>sar.observations.some(row=>row.areaId==='la-boca' && row.date===button.dataset.radarDate)));
+  f.click(available.find(button=>button.dataset.radarDate.startsWith('2022-11-17')));
+  assert.equal(f.query('#radar-available-dates').hidden,true);
+  assert.equal(f.query('#surface-date').hidden,false);
+  assert.match(f.query('#surface-date').textContent,/17 nov 2022/);
+  assert.match(f.query('#surface-value').textContent,/km²/);
+  assert.equal(f.query('#surface-empty').hidden,true);
+});
+
+test('basic map view controls preserve the selected year and independent urban evidence without SAR', async t => {
+  const f=await controllerFixture(t), year=f.query('#timeline-year');
+  year.value='1995'; f.event(year,'change');
+  assert.equal(f.query('#surface-empty').hidden,false);
+  f.click(f.query('#map-view-urban'));
+  assert.equal(f.query('#timeline-date').textContent,'1995');
+  assert.equal(f.query('#selected-name').textContent,'Monterrey');
+  assert.equal(f.query('#surface-empty').hidden,true);
+  assert.match(f.query('#surface-date').textContent,/1995/);
+  assert.equal(f.query('#map-view-urban').getAttribute('aria-pressed'),'true');
+  assert.equal(f.query('#layer-urban').checked,true);
+  f.click(f.query('#map-view-water'));
+  assert.equal(f.query('#timeline-date').textContent,'1995');
+  assert.equal(f.query('#surface-empty').hidden,false);
+  assert.equal(f.query('#surface-date').hidden,true);
+  assert.equal(f.query('#layer-urban').checked,true,'returning to water never deletes independent GHSL evidence');
+  assert.equal(f.query('#map-view-water').getAttribute('aria-pressed'),'true');
 });
 
 test('NISAR mode shows sourced daily RGB, retains each reservoir actual date, and never derives water quantities', async t => {
@@ -291,8 +344,9 @@ test('NISAR mode shows sourced daily RGB, retains each reservoir actual date, an
   f.click(f.query('[data-area="la-boca"]'));
   timeline.value = '0';
   f.event(timeline, 'input');
-  assert.equal(f.query('#surface-value').textContent, '—');
-  assert.equal(f.query('#surface-date').textContent, 'Sin vista NISAR anterior a esta fecha');
+  assert.equal(f.query('#surface-value').textContent, '');
+  assert.equal(f.query('#surface-date').textContent, '');
+  assert.equal(f.query('#surface-date').hidden, true);
   assert.equal(f.all('#layer-source a').length, 0, 'a future La Boca mosaic is not substituted for the selected October day');
   timeline.value = timeline.max;
   f.event(timeline, 'input');
@@ -339,7 +393,7 @@ test('a freely requested day synchronizes the dashboard without adding a satelli
   assert.ok(Number(f.query('#master-timeline').value) > 0);
   assert.match(f.query('#timeline-note').textContent, /una consulta no crea una observación/);
   assert.match(f.query('#surface-date').textContent, /16 jul 2025/);
-  assert.match(f.query('#map-observation-status').textContent, /última imagen real/);
+  assert.match(f.query('#map-observation-status').textContent, /Última imagen real/);
   assert.ok(f.query('#storage-chart .aq-chart-date-status').textContent.includes(labelDate('2025-10-07')));
   assert.match(f.query('#multivariable-chart .multi-context').textContent, /2025/);
 });
@@ -411,7 +465,7 @@ test('late radar load cannot reveal a future image after selecting a date withou
 
 test('city context survives selecting an arbitrary calendar year and reports held authentic epochs', async t => {
   const f = await controllerFixture(t);
-  f.click(f.query('#nav-city'));
+  f.click(f.query('#map-view-urban'));
   const year = f.query('#timeline-year'); year.value='1976'; f.event(year,'change');
   assert.equal(f.query('#selected-name').textContent, 'Monterrey');
   assert.equal(f.query('#timeline-date').textContent, '1976');
@@ -420,7 +474,7 @@ test('city context survives selecting an arbitrary calendar year and reports hel
   assert.match(f.query('#urban-layer-message').textContent, /No hay observación disponible.*1975/);
   f.query('#layer-urban').checked=false; f.event(f.query('#layer-urban'),'change');
   assert.match(f.query('#urban-layer-message').textContent, /desactivada/);
-  f.click(f.query('#nav-water'));
+  f.click(f.query('#map-view-water'));
   assert.equal(f.query('#selected-name').textContent, 'La Boca');
 });
 

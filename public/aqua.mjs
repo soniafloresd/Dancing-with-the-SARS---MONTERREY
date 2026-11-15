@@ -1,7 +1,7 @@
-import { combinedStorage, latestAt, latestLayerAt, labelDate, number, timestamp, timelineDates, qualityLabel, safeUrl, escapeHtml as e } from './aqua-data.mjs';
+import { combinedStorage, latestAt, labelDate, number, timestamp, timelineDates, qualityLabel, safeUrl, escapeHtml as e } from './aqua-data.mjs';
 import { createAquaMap } from './aqua-map.mjs';
 import { createStorageChart } from './aqua-chart.mjs';
-import { calendarYears, calendarMonths, availableDays, effectiveDate, coverageState, todayUTC } from './aqua-temporal.mjs';
+import { calendarYears, calendarMonths, availableDays, effectiveDate, coverageState, todayUTC, radarAt, radarLayerAt, radarAbsenceMessage } from './aqua-temporal.mjs';
 import { createMultivariableChart } from './aqua-multivariable.mjs';
 import { createForecast } from './aqua-forecast.mjs';
 import { createAdvisory } from './aqua-advisory.mjs';
@@ -84,7 +84,7 @@ function renderCards() {
     const observation = latestAt(state.storage.observations, reservoir.id, 'storage', queryDate());
     const dateLabel = observation ? `${labelDate(observation.date)}${observation.granularity === 'month' ? ' · día no especificado' : ''}${observation.quality === 'estimated' ? ' · estimación' : ''}` : null;
     const compactDate = observation ? `${labelDate(observation.date)}${observation.quality === 'estimated' ? ' · estim.' : ''}` : 'Sin registro';
-    return `<button class="reservoir-card" data-area="${e(reservoir.id)}" aria-pressed="${reservoir.id === state.selected}" aria-label="Explorar ${e(reservoir.name)}"><h3>${e(reservoir.name)}</h3><span class="card-volume">${number(observation?.value)} <small>hm³</small></span><span class="place">${e(reservoir.region)}</span><span class="card-date"><span class="card-date-full">${observation ? `Registro: ${e(dateLabel)}` : 'Sin registro anterior a esta fecha'}</span><span class="card-date-compact">${e(compactDate)}</span></span></button>`;
+    return `<button class="reservoir-card" data-area="${e(reservoir.id)}" aria-pressed="${reservoir.id === state.selected}" aria-label="Explorar ${e(reservoir.name)}"><h3>${e(reservoir.name)}</h3><span class="card-volume">${Number.isFinite(observation?.value) ? `${number(observation.value)} <small>hm³</small>` : '<small>Sin registro</small>'}</span><span class="place">${e(reservoir.region)}</span><span class="card-date"><span class="card-date-full">${observation ? `Registro: ${e(dateLabel)}` : 'Sin registro anterior a esta fecha'}</span><span class="card-date-compact">${e(compactDate)}</span></span></button>`;
   }).join('');
   if ($('reservoir-cards-note')) $('reservoir-cards-note').textContent = 'Volúmenes reportados en hm³. Cada tarjeta conserva su fecha; los registros mensuales no especifican un día.';
   for (const button of $('reservoir-cards').querySelectorAll('button')) {
@@ -94,15 +94,25 @@ function renderCards() {
 }
 function renderSelected() {
   const reservoir = state.reservoirs.find(r => r.id === state.selected); if (!reservoir) return;
-  const observation = latestAt(state.sar.observations, reservoir.id, 'surface_water_area', queryDate());
+  const observation = radarAt(state.sar.observations, reservoir.id, queryDate());
+  const measured = Number.isFinite(observation?.value) && !['failed_quality', 'unavailable'].includes(observation?.quality);
   const source = state.sar.sources.find(s => s.id === observation?.sourceId);
   $('selected-name').textContent = reservoir.name; $('selected-region').textContent = reservoir.region;
   $('water-mode-note').textContent = 'Observado · clasificación experimental. Reconstrucción espacial no disponible: falta una relación área–volumen verificada. El volumen no modifica los polígonos.';
-  $('surface-title').textContent = 'Cuerpo principal de agua candidata';
+  $('surface-title').textContent = 'Agua observada por radar · experimental';
   $('map-label').textContent = state.mapView === 'urban' ? 'MONTERREY · RECTÁNGULO DE ESTUDIO GHSL' : `${reservoir.name.toUpperCase()} · NUEVO LEÓN`;
-  $('surface-value').innerHTML = `${number(observation?.value, 2)} <small>km²</small>`;
-  $('surface-date').textContent = observation ? `Adquisición: ${labelDate(observation.date)} · UTC` : 'Sin adquisición anterior a la fecha seleccionada';
+  $('surface-value').innerHTML = measured ? `${number(observation.value, 2)} <small>km²</small>` : '';
+  $('surface-value').closest('.area-metric').hidden = !measured;
+  $('surface-date').textContent = observation ? `Adquisición: ${labelDate(observation.date)} · UTC` : '';
+  $('surface-date').hidden = !observation;
+  $('surface-quality').hidden = !observation;
   $('surface-quality').textContent = observation ? qualityLabel(observation.quality) : 'Sin observación';
+  if ($('surface-empty')) {
+    $('surface-empty').hidden = measured;
+    $('surface-empty').textContent = observation ? 'Esta observación radar no permite medir el agua con suficiente confianza.' : radarAbsenceMessage(state.sar.observations, reservoir.id, queryDate());
+  }
+  if ($('available-radar-dates')) $('available-radar-dates').hidden = Boolean(observation) || state.mapView === 'urban';
+  if ($('radar-available-dates') && state.mapView === 'urban') $('radar-available-dates').hidden = true;
   let sourceMarkup = observation ? `<p>${sourceLink(source)}</p><p>${e(source?.sensor)} · ${e(source?.provider)}</p><p>Resolución nativa: ${e(Array.isArray(source?.resolutionMeters) ? source.resolutionMeters.join(' × ') : source?.resolutionMeters ?? 'No documentada')} m. Espaciado de píxel: ${e(source?.pixelSpacingMeters ?? '—')} m.</p><p>${e(qualityLabel(observation.quality))}. Cobertura válida: ${number(observation.coverageFraction * 100)}%.</p>` : '<p>No hay una adquisición de radar disponible para este momento.</p>';
   if (observation?.quality === 'failed_quality') sourceMarkup += '<p>El clasificador no separa agua con suficiente confianza. Se conserva el radar original; la máscara y su área no se muestran como agua.</p>';
   else if (observation) sourceMarkup += '<p>Agua candidata: puede incluir suelo oscuro, sombras y otros falsos positivos. Sin validación independiente; no usar como medida oficial.</p>';
@@ -118,32 +128,44 @@ function renderSelected() {
   if (state.mapView === 'urban') {
     const source = state.urban.sources.find(item=>item.id===built?.sourceId);
     $('selected-name').textContent = 'Monterrey'; $('selected-region').textContent = 'Rectángulo fijo de estudio · no límite administrativo';
-    $('surface-title').textContent = 'Superficie construida estimada'; $('surface-value').innerHTML = `${number(built?.value,2)} <small>km²</small>`;
-    $('surface-date').textContent = built ? `Época nominal: ${built.date}` : 'Sin época anterior a la fecha solicitada';
+    $('surface-title').textContent = 'Superficie construida estimada'; $('surface-value').innerHTML = Number.isFinite(built?.value) ? `${number(built.value,2)} <small>km²</small>` : '';
+    $('surface-value').closest('.area-metric').hidden = !Number.isFinite(built?.value);
+    $('surface-date').textContent = built ? `Época nominal: ${built.date}` : '';
+    $('surface-date').hidden = !built; $('surface-quality').hidden = !built;
+    if ($('surface-empty')) { $('surface-empty').hidden = Boolean(built); $('surface-empty').textContent = 'No tenemos una época urbana anterior a esta fecha.'; }
     $('surface-quality').textContent = 'Estimación GHSL · no es industria';
     $('water-mode-note').textContent = 'Cada imagen representa una época real del producto GHSL. No se inventa crecimiento anual ni se transforma superficie construida en actividad industrial.';
     $('layer-source').innerHTML = built ? `<p>${sourceLink(source)}</p><p>GHSL · estimación histórica · rejilla de 100 m</p><p>${e(source?.method??'Suma de superficie construida en el mismo rectángulo de estudio. Las épocas no son fotografías de un día concreto.')}</p>` : '<p>No hay una época GHSL disponible antes de esta fecha.</p>';
   }
 }
 function renderNisar(reservoir) {
-  const layer = latestLayerAt(state.nisar.layers, reservoir.id, state.date);
+  const layer = radarLayerAt(state.nisar.layers, reservoir.id, queryDate());
   const source = state.nisar.sources.find(item => item.id === layer?.sourceId);
   $('surface-title').textContent = 'NISAR · vista previa oficial';
   $('water-mode-note').textContent = 'Visualización NISAR auténtica. El falso color no es una clasificación de agua; no se deriva área ni volumen de estos RGB.';
-  $('surface-value').innerHTML = layer ? 'GCOV <small>RGB</small>' : '—';
-  $('surface-date').textContent = layer ? `Fecha efectiva: ${labelDate(layer.date)} · UTC` : 'Sin vista NISAR anterior a esta fecha';
+  $('surface-value').innerHTML = layer ? 'GCOV <small>RGB</small>' : '';
+  $('surface-value').closest('.area-metric').hidden = !layer;
+  $('surface-date').textContent = layer ? `Fecha efectiva: ${labelDate(layer.date)} · UTC` : '';
+  $('surface-date').hidden = !layer; $('surface-quality').hidden = !layer;
+  if ($('surface-empty')) { $('surface-empty').hidden = Boolean(layer); $('surface-empty').textContent = layer ? '' : radarAbsenceMessage(state.nisar.layers, reservoir.id, queryDate()); }
+  if ($('available-radar-dates')) $('available-radar-dates').hidden = Boolean(layer);
   $('surface-quality').textContent = 'Visualización · sin área derivada';
   $('layer-source').innerHTML = layer ? `<p>${sourceLink(source)}</p><p>${e(source?.sensor ?? 'NISAR L-band SAR')} · ${e(source?.provider ?? 'NASA GIBS / ASF')}</p><p>Producto de origen: ${e(source?.maturity ?? 'Consultar fuente')}. La visualización RGB no es una medición de retrodispersión ni una máscara de agua.</p><p>Rejilla de visualización GIBS: ${number(source?.visualizationPixelSpacingMeters, 3)} m. La resolución nativa no se infiere de esta imagen. El PNG exportado puede tener un espaciado distinto.</p><p>${e(source?.method ?? '')}</p><p>El color azul también puede corresponder a suelo o arena. No estimamos área a partir de los colores.</p>${safeUrl(layer.metadata) ? `<p><a href="${e(layer.metadata)}" target="_blank" rel="noopener noreferrer">Fecha efectiva y procedencia ↗</a></p>` : ''}` : '<p>Esta presa no tiene una vista previa anterior a la fecha seleccionada. No se sustituye con imágenes de otra fecha sin indicarlo.</p>';
   if (layer) $('context-caption').textContent = `NISAR GCOV · ${labelDate(layer.date)} · vista RGB, sin medición de agua / ${$('context-caption').textContent}`;
 }
 function render() {
-  const hasNisar = state.nisar.layers.some(layer => timestamp(layer) <= timestamp(queryDate()) + 86400000 - 1);
+  const hasNisar = state.reservoirs.some(area => radarLayerAt(state.nisar.layers, area.id, queryDate()));
   const nisarDisabled = !hasNisar || state.mode === 'radar' || state.mapView === 'urban';
   if (nisarDisabled) $('layer-nisar').checked = false;
   const isNisar = state.mode === 'nisar' || $('layer-nisar').checked;
   $('layer-water').disabled = isNisar; $('layer-radar').disabled = isNisar;
   $('layer-nisar').disabled = nisarDisabled;
   renderCards(); renderSelected();
+  if ($('available-radar-dates')?.hidden && $('radar-available-dates')) {
+    $('radar-available-dates').hidden = true;
+    $('available-radar-dates').setAttribute('aria-expanded', 'false');
+  }
+  for (const [id, active] of [['map-view-water', state.mapView === 'water'], ['map-view-urban', state.mapView === 'urban']]) $(id)?.setAttribute('aria-pressed', String(active));
   state.year = state.date.slice(0, 4); $('timeline-year').value = state.year;
   $('requested-date').value = state.date.length >= 10 ? state.date.slice(0, 10) : '';
   $('timeline-date').textContent = labelDate(state.date);
@@ -153,7 +175,7 @@ function render() {
   $('timeline-note').textContent = ['years', 'months', 'days'].includes(state.mode) ? `${state.mode === 'days' ? 'Solo días con datos en este año.' : 'Calendario de consulta, no frecuencia de observación.'} Cada capa conserva su fecha real. ${effectiveDate(state.date) !== state.date ? `Consulta hasta ${labelDate(todayUTC())}.` : ''}` : precisionNote;
   const comparisonKind = state.mapView === 'urban' ? 'urban' : 'water';
   const comparable = comparisonKind === 'urban' ? state.urban.observations.filter(o=>o.variable==='built_up_area'&&o.areaId==='monterrey') : state.sar.observations.filter(o=>o.areaId===state.selected);
-  const after = comparisonKind === 'urban' ? latestAt(comparable,'monterrey','built_up_area',queryDate()) : latestAt(comparable,state.selected,'surface_water_area',queryDate());
+  const after = comparisonKind === 'urban' ? latestAt(comparable,'monterrey','built_up_area',queryDate()) : radarAt(comparable,state.selected,queryDate());
   const priorDates = [...new Set(comparable.filter(o => timestamp(o.date) < timestamp(after?.date ?? '')).map(o => o.date))].sort((a, b) => timestamp(a) - timestamp(b));
   $('compare-button').disabled = !priorDates.length || isNisar;
   if (!priorDates.length || isNisar) state.compare = false;
@@ -174,12 +196,40 @@ function render() {
   state.multi?.setDate(state.date);
   state.forecast?.setDate(queryDate());
   renderCoverage(isNisar);
+  renderTemporalAvailability(isNisar);
   state.experience?.render();
+}
+function renderTemporalAvailability(isNisar) {
+  const radarRows = (isNisar ? state.nisar.layers : state.sar.observations).filter(row => row.areaId === state.selected);
+  const radarYears = new Set(radarRows.map(row => row.date.slice(0, 4)));
+  const urbanYears = new Set(state.urban.observations.filter(row => row.variable === 'built_up_area').map(row => row.date));
+  for (const option of $('timeline-year').options) {
+    const availability = [radarYears.has(option.value) ? 'radar' : '', urbanYears.has(option.value) ? 'ciudad' : ''].filter(Boolean);
+    option.textContent = `${option.value} · ${availability.join(' + ') || 'sin observación'}`;
+    option.dataset.radar = String(radarYears.has(option.value));
+    option.dataset.urban = String(urbanYears.has(option.value));
+  }
+  if ($('timeline-availability')) {
+    const year = state.date.slice(0, 4), count = radarRows.filter(row => row.date.startsWith(year)).length;
+    $('timeline-availability').textContent = `${year}: ${count ? `${count} ${count === 1 ? 'adquisición radar' : 'adquisiciones radar'}` : 'sin radar'}${urbanYears.has(year) ? ' · época urbana disponible' : ''}.`;
+  }
+  if ($('radar-available-dates')) {
+    const focusedDate = $('radar-available-dates').contains(document.activeElement) ? document.activeElement.dataset.radarDate : null;
+    $('radar-available-dates').innerHTML = `<p>Fechas reales de ${isNisar ? 'NISAR' : 'Sentinel-1'} · ${e(state.reservoirs.find(row => row.id === state.selected)?.name)}</p><div class="available-date-list">${[...radarRows].sort((a,b) => timestamp(b)-timestamp(a)).map(row => `<button type="button" class="quiet-button" data-radar-date="${e(row.date)}">${e(labelDate(row.date))}${row.quality === 'failed_quality' ? ' · sin medición de agua' : ''}</button>`).join('') || '<p>No hay adquisiciones publicadas para esta presa.</p>'}</div>`;
+    for (const button of $('radar-available-dates').querySelectorAll('[data-radar-date]')) {
+      button.addEventListener('click', () => {
+        $('radar-available-dates').hidden = true; $('available-radar-dates')?.setAttribute('aria-expanded','false');
+        chooseDate(button.dataset.radarDate);
+        $('timeline-year').focus({preventScroll:true});
+      });
+      if (button.dataset.radarDate === focusedDate) button.focus({preventScroll:true});
+    }
+  }
 }
 function renderCoverage(isNisar) {
   const records = [
     ['Almacenamiento oficial', latestAt(state.storage.observations, state.selected, 'storage', queryDate()), 'hm³'],
-    [isNisar ? 'NISAR · RGB' : 'Sentinel-1 · agua candidata', isNisar ? latestLayerAt(state.nisar.layers, state.selected, queryDate()) : latestAt(state.sar.observations, state.selected, 'surface_water_area', queryDate()), isNisar ? 'Sin área derivada' : 'km²'],
+    [isNisar ? 'NISAR · RGB' : 'Sentinel-1 · agua candidata', isNisar ? radarLayerAt(state.nisar.layers, state.selected, queryDate()) : radarAt(state.sar.observations, state.selected, queryDate()), isNisar ? 'Sin área derivada' : 'km²'],
     ['Superficie construida · GHSL', latestAt(state.urban.observations, 'monterrey', 'built_up_area', queryDate()), 'km²'],
     ['Lluvia · reanálisis ERA5', latestAt(state.weather.observations, state.selected, 'precipitation', queryDate()), 'mm/día'],
   ];
@@ -188,7 +238,7 @@ function renderCoverage(isNisar) {
     return `<div class="coverage-item ${coverage.status}"><span>${e(title)} · ${e(unit)}</span><strong>${e(row ? labelDate(row.date) : 'Sin datos')}</strong><p>${e(coverage.label)}${row ? ` · ${e(row.quality === 'visualization_only' ? 'Visualización oficial' : qualityLabel(row.quality))}` : ''}</p></div>`;
   }).join('');
   const row = records[state.mapView==='urban'?2:1][1], coverage = coverageState(row, state.date);
-  $('map-observation-status').innerHTML = `<b>Solicitado: ${e(labelDate(state.date))}</b><span>${state.mapView==='urban'?'GHSL · época':isNisar ? 'NISAR RGB' : 'Radar Sentinel-1'}: ${row ? e(labelDate(row.date)) : 'sin adquisición anterior'}</span>${coverage.status === 'held' ? '<span class="held-note">Se conserva la última imagen real. El volumen no deforma esta capa.</span>' : coverage.status === 'rejected' ? '<span class="held-note">Máscara rechazada · radar original disponible</span>' : ''}`;
+  $('map-observation-status').innerHTML = row ? `<span>${state.mapView==='urban'?'GHSL · época':isNisar ? 'NISAR RGB' : 'Radar Sentinel-1'} · ${e(labelDate(row.date))}</span>${coverage.status === 'held' ? `<span class="held-note">${state.mapView==='urban'?'Última época disponible; fecha real indicada.':'Última imagen real de este año.'}</span>` : coverage.status === 'rejected' ? '<span class="held-note">Sin medición fiable de agua</span>' : ''}` : `<span>${state.mapView==='urban'?'Sin época urbana disponible':'Sin observación radar'} · ${e(state.date.slice(0,4))}</span>`;
 }
 function renderSources() {
   const sources = [...state.storage.sources, ...state.sar.sources, ...state.urban.sources, ...state.nisar.sources];
@@ -207,6 +257,17 @@ function bind() {
     onLatest: () => chooseDate(todayUTC().slice(0, 4)), onCity: showUrban,
     onWater: () => { if (state.mapView === 'urban') chooseReservoir(state.selected); },
     onRetry: () => state.map?.retryLayer('urban'),
+  });
+  $('map-view-water')?.addEventListener('click', () => chooseReservoir(state.selected));
+  $('map-view-urban')?.addEventListener('click', () => {
+    stop(); state.mapView = 'urban'; state.compare = false; state.mode = 'years';
+    $('timeline-mode').value = 'years'; configureTimeline(state.date.slice(0,4));
+    $('layer-urban').checked = true; state.map?.focus('monterrey'); render();
+  });
+  $('available-radar-dates')?.addEventListener('click', () => {
+    const panel = $('radar-available-dates'); if (!panel) return;
+    panel.hidden = !panel.hidden; $('available-radar-dates').setAttribute('aria-expanded', String(!panel.hidden));
+    if (!panel.hidden) panel.querySelector('button')?.focus({preventScroll:true});
   });
   $('timeline-year').addEventListener('change', event => { stop(); state.year = event.target.value; state.mode = 'years'; $('timeline-mode').value = 'years'; configureTimeline(state.year); render(); });
   $('requested-date').max = todayUTC();

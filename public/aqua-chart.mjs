@@ -145,7 +145,7 @@ export function createStorageChart(container, { observations = [], sources = [],
     const left = width < 480 ? 44 : 54, right = 16, top = 26, bottom = 43;
     const pw = width - left - right, ph = height - top - bottom;
     const values = chartRows.filter(usable);
-    const domain = range === 'year' ? chartYearDomain(windowYear) : null;
+    const domain = range === 'year' && !values.length ? chartYearDomain(windowYear) : null;
     if (!values.length && !domain) {
       plot.innerHTML = `<div class="aq-chart-empty"><strong>${visible.size ? 'Sin registros en este período' : 'Elige una presa para explorar'}</strong><p>${visible.size ? 'Consulta el archivo para ver las fechas disponibles.' : 'Activa una serie en los controles superiores.'}</p></div>`;
       renderCursor();
@@ -153,7 +153,10 @@ export function createStorageChart(container, { observations = [], sources = [],
     }
     const times = values.map(timestamp);
     let min = domain?.min ?? Math.min(...times), max = domain?.max ?? Math.max(...times);
-    if (min === max) { min -= 15 * DAY; max += 15 * DAY; }
+    if (values.length) {
+      const padding = min === max ? DAY : (max - min) * 0.03;
+      min -= padding; max += padding;
+    }
     const largest = Math.max(1, ...values.map(row => row.value));
     const power = 10 ** Math.floor(Math.log10(largest));
     const step = power / 2;

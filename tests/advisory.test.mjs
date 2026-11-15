@@ -66,19 +66,46 @@ test('advisory DOM preserves profile across forecast updates and exposes real da
   const ui = createAdvisory(container, { forecastState: current, storage, reservoirs: RESERVOIRS });
   t.after(() => { ui.destroy(); dom.window.close(); if (previous) Object.defineProperty(globalThis, 'document', previous); else delete globalThis.document; assert.deepEqual(errors, []); });
   assert.equal(container.querySelectorAll('[data-advisory-card]').length, 3);
-  assert.match(container.querySelector('.aq-advisory-context').textContent, /La Boca.*34.25 hm³/);
+  assert.equal(container.querySelector('.aq-advisory-more').open, false);
+  assert.equal(container.querySelectorAll('.aq-advisory-actions li').length, 2);
+  assert.equal(container.querySelector('[data-advisory-profile="citizen"]').textContent, 'En casa');
+  assert.equal(container.querySelector('[data-advisory-profile="farmer"]').textContent, 'En el campo');
+  const citizenPrimary = container.querySelector('[data-advisory-primary]').textContent;
+  assert.ok(container.querySelector('.aq-advisory-cards').closest('.aq-advisory-more'));
+  assert.ok(container.querySelector('.aq-advisory-official').href.includes('conagua.gob.mx'));
+  assert.match(container.querySelector('.aq-advisory-context').textContent, /La Boca.*38.7 hm³/);
   assert.ok(container.querySelector('.aq-advisory-time').textContent.includes(forecast.weather.retrievedAt));
   assert.match(container.querySelector('.aq-advisory-time').textContent, /hora de emisión del modelo no se conoce/);
   const button = container.querySelector('[data-advisory-profile="farmer"]'); button.focus(); button.click();
   assert.equal(container.querySelector('[data-advisory-profile="farmer"]').getAttribute('aria-pressed'), 'true');
   assert.equal(document.activeElement, container.querySelector('[data-advisory-profile="farmer"]'));
-  ui.update({ ...current, reservoirId: 'cerro-prieto', projectedStorage: 200, baselineStorage: 244.474, scenario: 'historical_low', inputAgeDays: 34 });
+  assert.notEqual(container.querySelector('[data-advisory-primary]').textContent, citizenPrimary);
+  assert.equal(container.querySelectorAll('.aq-advisory-actions li').length, 2);
+  assert.ok(container.querySelector('.aq-advisory-official').href.includes('fao.org'));
+  container.querySelector('.aq-advisory-more').open = true;
+  ui.update({ ...current, reservoirId: 'cerro-prieto', projectedStorage: 200, baselineStorage: 248.947, scenario: 'historical_low', inputAgeDays: 12 });
   assert.equal(container.querySelector('[data-advisory-profile="farmer"]').getAttribute('aria-pressed'), 'true');
-  assert.match(container.querySelector('.aq-advisory-context').textContent, /Cerro Prieto.*244.47 hm³/);
+  assert.equal(container.querySelector('.aq-advisory-more').open, true);
+  assert.match(container.querySelector('[data-advisory-primary]').textContent, /balance de agua/);
+  assert.match(container.querySelector('.aq-advisory-context').textContent, /Cerro Prieto.*248.95 hm³/);
   assert.ok(container.querySelector('[data-advisory-card="irrigation-plan-review"]'));
   assert.match(container.querySelector('.aq-advisory-cards').textContent, /no determina una lámina ni un calendario/);
   assert.ok([...container.querySelectorAll('a')].every(link => link.protocol === 'https:' && link.rel.includes('noopener')));
   ui.update({});
   assert.match(container.querySelector('.aq-advisory-context').textContent, /Sin base de almacenamiento observada/);
   assert.ok(container.querySelector('[data-advisory-card="field-rain-unknown"]'));
+});
+
+test('the quick advice stays brief and changes with the scenario for both profiles', () => {
+  for (const profile of ['citizen', 'farmer']) {
+    const decline = advisoryRecommendations({ ...state, projectedStorage: 30 }, profile, asOf);
+    const rise = advisoryRecommendations({ ...state, projectedStorage: 40 }, profile, asOf);
+    assert.notEqual(decline.primary, rise.primary);
+    assert.notDeepEqual(decline.actions, rise.actions);
+    for (const advice of [decline, rise, advisoryRecommendations({}, profile, asOf)]) {
+      assert.equal(advice.actions.length, 2);
+      assert.ok(advice.actions.every(action => action.split(/\s+/).length <= 13));
+      assert.ok(advice.primary.split(/\s+/).length <= 14);
+    }
+  }
 });

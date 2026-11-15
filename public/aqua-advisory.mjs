@@ -8,7 +8,7 @@ export const ADVISORY_SOURCES = [
   { id: 'fao-effective-rain', title: 'FAO · lluvia efectiva y necesidades de riego', url: 'https://www.fao.org/4/x5560e/x5560e04.htm' },
   { id: 'open-meteo-context', title: 'Open-Meteo · alcance del pronóstico meteorológico', url: 'https://open-meteo.com/en/docs' },
 ];
-const PROFILES = { citizen: 'Ciudadanía', farmer: 'Agricultura' };
+const PROFILES = { citizen: 'En casa', farmer: 'En el campo' };
 const SCENARIOS = { persistence: 'persistencia', historical_low: 'cambio histórico bajo (P25)', historical_high: 'cambio histórico alto (P75)' };
 
 export function advisoryRecommendations(state = {}, profile = 'citizen', asOf = new Date().toISOString()) {
@@ -47,7 +47,17 @@ export function advisoryRecommendations(state = {}, profile = 'citizen', asOf = 
       body: 'Considera tipo de suelo, profundidad de raíces y etapa de desarrollo del cultivo. Un aumento del volumen hipotético no representa una asignación de agua ni reemplaza la planificación local.',
       reason: 'La disponibilidad en la zona radicular depende del suelo y del cultivo; este módulo no contiene esas mediciones.', sourceIds: ['fao-soil-balance'] },
   ];
-  return { profile, direction, delta, rainfallAvailable: rain !== null, weatherAgeDays, weatherNeedsRefresh, cards };
+  const primary = profile === 'citizen'
+    ? ({ decrease: 'Prioriza detectar y reparar fugas.', increase: 'Mantén el ahorro, aunque las reservas suban.', constant: 'Haz del ahorro una rutina diaria.', unavailable: 'Cuida el agua mientras consultas datos actualizados.' })[direction]
+    : ({ decrease: 'Revisa el balance de agua de tu parcela.', increase: 'Planea el riego con datos del suelo y cultivo.', constant: 'Revisa la humedad antes de decidir el riego.', unavailable: 'Consigue datos de tu parcela antes de ajustar el riego.' })[direction];
+  const actions = profile === 'citizen'
+    ? direction === 'decrease'
+      ? ['Busca fugas en llaves y tuberías.', 'Compara tu consumo con el recibo anterior.']
+      : ['Cierra la llave mientras te enjabonas.', rain > 0 ? 'Revisa la humedad del jardín después de la lluvia.' : 'Riega el jardín solo cuando lo necesite.']
+    : direction === 'decrease'
+      ? ['Registra la humedad del suelo y el riego aplicado.', 'Revisa las necesidades del cultivo con apoyo técnico local.']
+      : ['Registra lluvia, riego y humedad del suelo.', 'Consulta apoyo técnico antes de ajustar el riego.'];
+  return { profile, direction, delta, rainfallAvailable: rain !== null, weatherAgeDays, weatherNeedsRefresh, primary, actions, cards };
 }
 
 let instance = 0;
@@ -60,6 +70,7 @@ export function createAdvisory(container, { forecastState = {}, storage = { obse
   function render() {
     if (destroyed) return;
     const hadFocus = container.contains(document.activeElement) ? document.activeElement?.dataset.advisoryProfile : null;
+    const moreOpen = Boolean(container.querySelector('.aq-advisory-more')?.open);
     const advice = advisoryRecommendations(state, profile);
     const reservoir = reservoirs.find(area => area.id === state.reservoirId);
     const record = (storage.observations ?? []).find(row => row.areaId === state.reservoirId && row.date === state.storageDate && row.variable === 'storage');
@@ -67,11 +78,17 @@ export function createAdvisory(container, { forecastState = {}, storage = { obse
     const measured = Number.isFinite(state.baselineStorage);
     const dateLabel = state.storageDate ? `${labelDate(state.storageDate)}${state.storageGranularity === 'month' ? ' · día no especificado' : ''}` : 'sin registro';
     const age = Number.isFinite(state.inputAgeDays) ? `${number(state.inputAgeDays, 0)} días respecto al origen de exploración` : 'antigüedad no disponible';
-    container.innerHTML = `<section class="aq-advisory" aria-labelledby="${id}-title"><header><div><p class="aq-advisory-eyebrow">DE LOS DATOS A UNA DECISIÓN MEJOR</p><h3 id="${id}-title">Acciones que puedes evaluar</h3></div><span class="aq-advisory-kind">Orientación con fuentes públicas</span></header><p class="aq-advisory-intro">Selecciona tu perspectiva. Estas reglas orientan qué revisar; no son instrucciones emitidas por una autoridad para tu domicilio o parcela.</p><div class="aq-advisory-profiles" role="group" aria-label="Perspectiva de recomendaciones">${Object.entries(PROFILES).map(([key, label]) => `<button type="button" data-advisory-profile="${key}" aria-pressed="${key === profile}">${label}</button>`).join('')}</div>
-      <div class="aq-advisory-context" aria-live="polite"><b>${e(reservoir?.name ?? 'Presa seleccionada')}</b><span>${measured ? `${number(state.baselineStorage, 2)} hm³ · registro ${e(dateLabel)}` : 'Sin base de almacenamiento observada'}</span><p>${e(age)}. Origen: ${e(labelDate(state.forecastOrigin))}. ${state.storageGranularity === 'month' ? 'La edad se cuenta desde el cierre usado para ordenar el mes, no desde un día de medición conocido. ' : ''}Este registro no afirma el volumen de hoy ni un porcentaje de llenado.</p>${sourceLink(officialSource)}</div>
-      <div class="aq-advisory-cards">${advice.cards.map((card, i) => `<article data-advisory-card="${card.id}"><span class="aq-advisory-number">0${i + 1}</span><h4>${e(card.title)}</h4><p>${e(card.body)}</p><details><summary>Por qué aparece y cuál es su fundamento</summary><p>${e(card.reason)}</p><div class="aq-advisory-sources">${card.sourceIds.map(sourceId => sourceLink(sourceMap.get(sourceId))).join('')}</div></details></article>`).join('')}</div>
+    const mainSource = sourceMap.get(profile === 'citizen' ? 'conagua-saving' : 'fao-soil-balance');
+    container.innerHTML = `<section class="aq-advisory" aria-labelledby="${id}-title"><div class="aq-advisory-profiles" role="group" aria-label="Perspectiva de recomendaciones">${Object.entries(PROFILES).map(([key, label]) => `<button type="button" data-advisory-profile="${key}" aria-pressed="${key === profile}">${label}</button>`).join('')}</div>
+      <p class="aq-advisory-selection">${state.mode === 'historical' ? 'Según tu exploración histórica' : 'Según el escenario seleccionado'}${reservoir ? ` · ${e(reservoir.name)}` : ''}</p>
+      <div class="aq-advisory-quick" aria-live="polite"><h3 id="${id}-title" data-advisory-primary>${e(advice.primary)}</h3><ol class="aq-advisory-actions">${advice.actions.map(action => `<li>${e(action)}</li>`).join('')}</ol></div>
+      <p class="aq-advisory-notice">Orientación educativa; no anuncia restricciones ni cortes.</p>
+      <div class="aq-advisory-footer"><a class="aq-advisory-official" href="${e(mainSource.url)}" target="_blank" rel="noopener noreferrer">Fuentes oficiales · ${profile === 'citizen' ? 'CONAGUA' : 'FAO'} ↗</a></div>
+      <details class="aq-advisory-more" ${moreOpen ? 'open' : ''}><summary>Ver más consejos</summary>
+      <div class="aq-advisory-context"><b>${e(reservoir?.name ?? 'Presa seleccionada')}</b><span>${measured ? `${number(state.baselineStorage, 2)} hm³ · registro ${e(dateLabel)}` : 'Sin base de almacenamiento observada'}</span><p>${e(age)}. Origen: ${e(labelDate(state.forecastOrigin))}. ${state.storageGranularity === 'month' ? 'La edad se cuenta desde el cierre usado para ordenar el mes, no desde un día de medición conocido. ' : ''}Este registro no afirma el volumen de hoy ni un porcentaje de llenado.</p>${sourceLink(officialSource)}</div>
+      <div class="aq-advisory-cards">${advice.cards.map(card => `<article data-advisory-card="${card.id}"><h4>${e(card.title)}</h4><p>${e(card.body)}</p><details><summary>Fundamento y fuentes</summary><p>${e(card.reason)}</p><div class="aq-advisory-sources">${card.sourceIds.map(sourceId => sourceLink(sourceMap.get(sourceId))).join('')}</div></details></article>`).join('')}</div>
       <p class="aq-advisory-time">Contexto meteorológico independiente: ${e(labelDate(state.weatherPeriodStart))}–${e(labelDate(state.weatherPeriodEnd))}. Consulta guardada: ${e(state.weatherRetrievedAt ?? 'no disponible')}${advice.weatherAgeDays === null ? '' : ` · hace ${advice.weatherAgeDays} días`}. ${advice.weatherNeedsRefresh ? 'Actualiza este pronóstico antes de utilizarlo para una decisión; la orientación no usa su lluvia como vigente. ' : ''}La hora de emisión del modelo no se conoce; no se sustituye por la hora de consulta. Al explorar años pasados, este contexto sigue teniendo sus propias fechas.</p>
-      <p class="aq-advisory-limits">La selección de consejos es una regla del proyecto. Los percentiles históricos no son probabilidades de sequía. No anunciamos cortes, restricciones ni niveles críticos; faltan capacidad consistente, operación, demanda y validación del pronóstico.</p></section>`;
+      <p class="aq-advisory-limits">La selección de consejos es una regla del proyecto. Los percentiles históricos no son probabilidades de sequía. No anunciamos cortes, restricciones ni niveles críticos; faltan capacidad consistente, operación, demanda y validación del pronóstico.</p></details></section>`;
     if (hadFocus) container.querySelector(`[data-advisory-profile="${hadFocus}"]`)?.focus();
   }
   function click(event) {

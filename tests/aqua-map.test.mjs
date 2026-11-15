@@ -122,6 +122,27 @@ test('main map defaults to water geometry and focuses actual SAR bounds with tru
   assert.deepEqual(fittedBounds.at(-1).bounds, [[s, w], [n, e]]);
 });
 
+test('empty radar years clear masks and radar images while independent GHSL and optical context survive', async t => {
+  const { element, map, sar, urban, nisar, image, load, status, errors } = await fixture(t);
+  const state = { sar, urban, nisar, date:'2022', compare:false, layers:{water:true,radar:true,urban:true,satellite:true} };
+  await map.update(state);
+  assert.ok(element.querySelectorAll('.leaflet-afterWater-pane path').length > 0);
+  assert.equal(element.querySelectorAll('.leaflet-afterRadar-pane img').length,3);
+  const optical = element.querySelector('.leaflet-optical-pane img');
+  for (const year of ['1995','2016','2019','2023']) {
+    await map.update({...state,date:year});
+    assert.equal(element.querySelectorAll('.leaflet-afterWater-pane path, .leaflet-beforeWater-pane path').length,0, `${year} must not retain a mask from an earlier year`);
+    assert.equal(element.querySelectorAll('.leaflet-afterRadar-pane img').length,0);
+    assert.equal(element.querySelector('.leaflet-optical-pane img'),optical);
+    const actualEpoch = year < '2020' ? '1995' : '2020';
+    assert.ok(image().src.endsWith(`/ghsl-built-${actualEpoch}.webp`));
+    load(image()); assert.equal(status().status,'ready'); assert.equal(status().date,actualEpoch);
+  }
+  await map.update({...state,date:'2022'});
+  assert.equal(element.querySelectorAll('.leaflet-afterWater-pane path').length,3);
+  assert.deepEqual(errors,[]);
+});
+
 test('GHSL ignores obsolete loads across rapid epochs and reuses a loaded actual epoch', async t => {
   const { map, sar, urban, image, load, error, status, statuses } = await fixture(t);
   const state = { sar, urban, date: '1980', compare: false, layers: { urban: true } };

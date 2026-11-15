@@ -1,4 +1,20 @@
-import { timestamp, selectionEnd, labelDate, qualityLabel } from './aqua-data.mjs';
+import { timestamp, selectionEnd, labelDate, qualityLabel, latestAt, latestLayerAt } from './aqua-data.mjs';
+
+// A radar acquisition can be retained within the selected calendar year only.
+// An empty year must never inherit a water mask or acquisition from another year.
+// GHSL epochs and official storage keep their own, independent selection rules.
+export function radarAt(observations, areaId, date) {
+  const row = latestAt(observations, areaId, 'surface_water_area', date);
+  return row?.date.slice(0, 4) === date.slice(0, 4) ? row : null;
+}
+export function radarLayerAt(layers, areaId, date) {
+  const row = latestLayerAt(layers, areaId, date);
+  return row?.date.slice(0, 4) === date.slice(0, 4) ? row : null;
+}
+export function radarAbsenceMessage(rows, areaId, date) {
+  const hasYear = rows.some(row => row.areaId === areaId && row.date?.startsWith(date.slice(0, 4)));
+  return hasYear ? 'No tenemos una observación radar anterior a esta fecha en este año.' : 'No tenemos una observación radar para este año.';
+}
 
 export const FIRST_YEAR = 1975;
 export const todayUTC = () => new Date().toISOString().slice(0, 10);

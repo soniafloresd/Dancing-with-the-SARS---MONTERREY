@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { JSDOM, VirtualConsole } from 'jsdom';
-import { createForecast, projectStorage, historicalMonthlyChanges, persistenceBacktest, storageDiagnostics, quantile } from '../public/aqua-forecast.mjs';
+import { createForecast, projectStorage, historicalMonthlyChanges, persistenceBacktest, storageDiagnostics, quantile, latestOfficialSnapshot } from '../public/aqua-forecast.mjs';
 
 const read = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 const [storage, weather, artifact, rawWeather] = await Promise.all([
@@ -14,10 +14,10 @@ const record = (date, value, extra = {}) => ({ id: date, areaId: 'la-boca', date
 
 test('persistence preserves the observed volume with a dated stale input and exact horizon', () => {
   const state = projectStorage(storage.observations, { reservoirId: 'la-boca', forecastOrigin: '2026-11-15', horizon: 90 });
-  assert.equal(state.baselineStorage, 34.249);
-  assert.equal(state.projectedStorage, 34.249);
-  assert.equal(state.storageDate, '2026-10-12');
-  assert.equal(state.inputAgeDays, 34);
+  assert.equal(state.baselineStorage, 38.701);
+  assert.equal(state.projectedStorage, 38.701);
+  assert.equal(state.storageDate, '2026-11-03');
+  assert.equal(state.inputAgeDays, 12);
   assert.equal(state.targetDate, '2027-02-13');
   assert.equal(state.monthlyChange, 0);
   assert.match(state.uncertaintyLabel, /sin probabilidad.*no validado/);
@@ -50,10 +50,10 @@ test('missing and rejected inputs remain unavailable rather than becoming a zero
 
 test('real archive supports only retrospective nominal-month diagnostics, not exact daily validation', () => {
   const audit = storageDiagnostics(storage.observations);
-  assert.equal(audit.total, 123);
-  assert.equal(audit.observed, 111);
+  assert.equal(audit.total, 126);
+  assert.equal(audit.observed, 114);
   assert.equal(audit.estimated, 12);
-  assert.ok(audit.areas.every(area => area.dailyObserved === 5 && area.monthlyObserved === 32));
+  assert.ok(audit.areas.every(area => area.dailyObserved === 6 && area.monthlyObserved === 32));
   const score = persistenceBacktest(storage.observations);
   assert.ok(score.exactDaily.every(row => row.count === 0 && row.mae === null && row.rmse === null));
   assert.deepEqual(score.monthly.filter(row => row.areaId === 'la-boca').map(row => row.count), [29, 26, 23]);
@@ -90,10 +90,21 @@ function domFixture(t) {
     query: selector => dom.window.document.querySelector(selector), change(selector, value) { const element = dom.window.document.querySelector(selector); element.value = value; element.dispatchEvent(new dom.window.Event('change', { bubbles: true })); } };
 }
 
-test('forecast DOM controls preserve date and reservoir, and disclose independent future weather on historical selections', t => {
+test('forecast defaults to current official records and separates historical exploration from the map calendar', t => {
   const f = domFixture(t), changes = [];
-  const ui = f.mount({ storage, weather, forecastData: artifact, selectedDate: '2026-11-15', onChange: state => changes.push(state) });
-  assert.equal(ui.getState().baselineStorage, 34.249);
+  const ui = f.mount({ storage, weather, forecastData: artifact, selectedDate: '2022-06', currentDate: '2026-11-15', onChange: state => changes.push(state) });
+  assert.equal(ui.getState().baselineStorage, 38.701);
+  assert.equal(ui.getState().storageDate, '2026-11-03');
+  assert.equal(ui.getState().mode, 'current');
+  assert.equal(ui.getState().forecastOrigin, '2026-11-03');
+  assert.equal(ui.getState().targetDate, '2026-12-03');
+  assert.equal(ui.getState().observationAgeDays, 12);
+  assert.equal(ui.getState().targetHasPassed, false);
+  assert.equal(f.query('[data-forecast-stale]'), null);
+  assert.equal(f.query('.aq-forecast-method').open, false);
+  assert.match(f.query('[data-forecast-summary]').textContent, /1,001.9 hm³/);
+  assert.match(f.query('[data-forecast-summary]').textContent, /Faltan demanda, operación y otras fuentes/);
+  assert.equal(f.query('.aq-forecast-graphic').closest('details'), f.query('.aq-forecast-method'));
   assert.equal(ui.getState().weatherIssuedAt, null);
   assert.equal(ui.getState().weatherContextIsIndependent, true);
   assert.equal(ui.getState().weatherPeriodStart, artifact.weather.areas[1].daily[0].date);
@@ -110,7 +121,11 @@ test('forecast DOM controls preserve date and reservoir, and disclose independen
   assert.equal(ui.getState().reservoirId, 'cerro-prieto');
   assert.equal(f.query('[data-forecast-control="reservoir"]').value, 'cerro-prieto');
   ui.setDate('2022-06');
+  assert.equal(ui.getState().forecastOrigin, '2026-11-03', 'changing the map calendar never backdates current mode');
+  f.query('[data-forecast-mode="historical"]').click();
   assert.equal(ui.getState().forecastOrigin, '2022-06-30');
+  assert.equal(ui.getState().mode, 'historical');
+  assert.equal(f.query('[data-forecast-control="date"]').value, '2022-06-30');
   assert.match(f.query('[data-forecast-anchor]').textContent, /día no especificado/);
   assert.match(f.query('.aq-forecast-weather').textContent, /aunque explores otro año; no entra al cálculo/);
   assert.ok(f.query('.aq-forecast-weather').textContent.includes(artifact.weather.retrievedAt));
@@ -122,14 +137,62 @@ test('forecast DOM controls preserve date and reservoir, and disclose independen
   assert.equal(ui.getState().projectedStorage, null);
   assert.equal(f.query('.aq-forecast-graphic'), null);
   assert.match(f.query('[data-forecast-uncertainty]').textContent, /Sin registro observado previo/);
+  assert.doesNotMatch(f.query('.aq-forecast-main').textContent, /—\s*hm³/);
+  f.query('[data-forecast-mode="current"]').click();
+  assert.equal(ui.getState().forecastOrigin, '2026-11-03');
+  assert.equal(ui.getState().storageDate, '2026-11-03');
+  assert.equal(ui.getState().baselineStorage, 248.947);
 });
 
 test('unavailable rain never becomes zero or changes storage math', t => {
   const f = domFixture(t);
   const altered = structuredClone(artifact);
   altered.weather.areas.find(area => area.areaId === 'la-boca').daily[0].precipitation = null;
-  const ui = f.mount({ storage, forecastData: altered, selectedDate: '2026-11-15' });
+  const ui = f.mount({ storage, forecastData: altered, selectedDate: '2022-06', currentDate: '2026-11-15' });
   assert.equal(ui.getState().rainfallNext7Days, null);
-  assert.equal(ui.getState().projectedStorage, 34.249);
+  assert.equal(ui.getState().projectedStorage, 38.701);
   assert.match(f.query('.aq-weather-summary').textContent, /—/);
+});
+
+test('the latest official snapshot never adds different dates, missing areas, estimates or future records', () => {
+  const latest = latestOfficialSnapshot(storage.observations, '2026-11-15');
+  assert.equal(latest.date, '2026-11-03');
+  assert.ok(Math.abs(latest.total - 1001.876) < 1e-9);
+  const differentDates = [...storage.observations, record('2026-11-04', 36)];
+  const staggered = latestOfficialSnapshot(differentDates, '2026-11-15');
+  assert.equal(staggered.records.find(row => row.areaId === 'la-boca').value, 36);
+  assert.equal(staggered.total, null);
+  assert.equal(staggered.date, null);
+  assert.equal(latestOfficialSnapshot(storage.observations.filter(row => row.areaId !== 'la-boca'), '2026-11-15').total, null);
+  assert.deepEqual(latestOfficialSnapshot([...storage.observations, record('2026-11-14', 99, { quality: 'estimated' }), record('2026-11-16', 100)], '2026-11-15'), latest);
+});
+
+test('historical mode keeps its manual date and current records available when toggled', t => {
+  const f = domFixture(t);
+  const ui = f.mount({ storage, forecastData: artifact, selectedDate: '2022-06', currentDate: '2026-11-15' });
+  f.query('[data-forecast-mode="historical"]').click();
+  f.change('[data-forecast-control="date"]', '2024-06-20');
+  assert.equal(ui.getState().forecastOrigin, '2024-06-20');
+  assert.ok(ui.getState().storageDate <= '2024-06-20');
+  f.query('[data-forecast-mode="current"]').click();
+  assert.equal(ui.getState().storageDate, '2026-11-03');
+  f.query('[data-forecast-mode="historical"]').click();
+  assert.equal(ui.getState().forecastOrigin, '2024-06-20');
+});
+
+test('each current scenario starts at its own actual observation, not at another reservoir date or today', t => {
+  const f = domFixture(t);
+  const changed = { ...storage, observations: [...storage.observations.filter(row => row.date !== '2026-11-03'), record('2026-11-01', 36)] };
+  const ui = f.mount({ storage: changed, forecastData: artifact, selectedDate: '2022-06', currentDate: '2026-11-15' });
+  assert.equal(ui.getState().forecastOrigin, '2026-11-01');
+  assert.equal(ui.getState().storageDate, '2026-11-01');
+  assert.equal(ui.getState().targetDate, '2026-12-01');
+  assert.equal(ui.getState().targetHasPassed, false);
+  assert.equal(f.query('[data-forecast-stale]'), null);
+  assert.match(f.query('[data-forecast-summary]').textContent, /No hay un corte completo y de la misma fecha/);
+  ui.setReservoir('cerro-prieto');
+  assert.equal(ui.getState().forecastOrigin, '2026-10-12');
+  assert.equal(ui.getState().storageDate, '2026-10-12');
+  assert.equal(ui.getState().targetDate, '2026-11-11');
+  assert.equal(ui.getState().targetHasPassed, true);
 });

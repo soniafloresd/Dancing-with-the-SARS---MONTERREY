@@ -1,5 +1,25 @@
 import { timestamp, combinedStorage } from './aqua-data.mjs';
 const DAY = 86400000;
+export const usableObservation = row => Number.isFinite(row.value) && Number.isFinite(timestamp(row)) && !['failed_quality', 'unavailable'].includes(row.quality);
+
+// Padding is only display space: no values are generated at either endpoint.
+export function observedTimeDomain(rows) {
+  const times = rows.filter(usableObservation).map(timestamp);
+  if (!times.length) return null;
+  const observedMin = Math.min(...times), observedMax = Math.max(...times);
+  const padding = observedMin === observedMax ? DAY : (observedMax - observedMin) * 0.03;
+  return { observedMin, observedMax, min: observedMin - padding, max: observedMax + padding };
+}
+
+export function sharedTimeCoverage(series) {
+  if (series.length < 2) return { sufficient: true, reason: '' };
+  const rows = series.map(value => (value.rows ?? value).filter(usableObservation));
+  if (rows.some(value => !value.length)) return { sufficient: false, reason: 'Una de las variables seleccionadas no tiene datos en este período.' };
+  const start = Math.max(...rows.map(value => Math.min(...value.map(timestamp))));
+  const end = Math.min(...rows.map(value => Math.max(...value.map(timestamp))));
+  const sufficient = start < end && rows.every(value => new Set(value.filter(row => timestamp(row) >= start && timestamp(row) <= end).map(timestamp)).size >= 2);
+  return { start, end, sufficient, reason: sufficient ? '' : 'Las series no comparten suficiente cobertura temporal para comparar tendencias.' };
+}
 export const VARIABLES = {
   storage: { name:'Almacenamiento', unit:'hm³', color:'#52d6ed' },
   precipitation: { name:'Precipitación diaria', unit:'mm/día', color:'#66e5ac' },
@@ -29,7 +49,7 @@ export function timeSeriesSegments(rows) {
   for(const [precision,group] of groups) {
     let segment=[];
     for(const row of group.sort((a,b)=>timestamp(a)-timestamp(b))) {
-      const usable=Number.isFinite(row.value)&&!['failed_quality','unavailable'].includes(row.quality);
+      const usable=usableObservation(row);
       const gap=precision==='month'?45*DAY:precision==='year'?0:1.5*DAY;
       if(!usable||(segment.length&&timestamp(row)-timestamp(segment.at(-1))>gap)) {
         if(segment.length)segments.push(segment);

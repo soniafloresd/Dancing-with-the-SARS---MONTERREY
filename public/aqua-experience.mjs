@@ -1,4 +1,5 @@
 import { latestAt, labelDate, number, qualityLabel, timestamp, safeUrl } from './aqua-data.mjs';
+import { radarAt, radarLayerAt, radarAbsenceMessage } from './aqua-temporal.mjs';
 
 // Citizen-facing presentation only. Scientific observations remain immutable.
 export function createExperience({ getContext, onLatest, onCity, onWater, onRetry }) {
@@ -42,7 +43,7 @@ export function createExperience({ getContext, onLatest, onCity, onWater, onRetr
   function renderRadar() {
     if (!$('radar-preview-image')) return;
     const { sar, selected, currentDate, reservoirs } = getContext();
-    const row = latestAt(sar.observations, selected, 'surface_water_area', currentDate);
+    const row = radarAt(sar.observations, selected, currentDate);
     const reservoir = reservoirs.find(area => area.id === selected);
     const url = safeUrl(row?.assets?.radarImage);
     const shown = $('radar-details').open && $('layer-radar').checked;
@@ -54,7 +55,7 @@ export function createExperience({ getContext, onLatest, onCity, onWater, onRetr
       image.currentSrc === new URL(url, document.baseURI).href);
     image.hidden = !shown || !decoded;
     $('radar-preview-empty').hidden = shown && decoded;
-    $('radar-preview-empty').textContent = !row ? 'No hay imagen radar anterior a esta fecha.' : shown ? 'Cargando la imagen original de esta adquisición…' : 'Activa la imagen original para inspeccionar el radar.';
+    $('radar-preview-empty').textContent = !row ? radarAbsenceMessage(sar.observations, selected, currentDate) : shown ? 'Cargando la imagen original de esta adquisición…' : 'Activa la imagen original para inspeccionar el radar.';
     $('radar-preview-caption').textContent = row ? `${reservoir?.name} · ${labelDate(row.date)} UTC · ${qualityLabel(row.quality)}. La imagen original puede contener tierra y sombras. Esta vista no cubre el mapa.` : 'No se sustituye una adquisición ausente por una imagen futura.';
     const source = safeUrl(row?.assets?.metadata);
     $('radar-preview-link').hidden = !source;
@@ -82,10 +83,10 @@ export function createExperience({ getContext, onLatest, onCity, onWater, onRetr
   }
 
   function render() {
-    const { storage, selected, currentDate, reservoirs, mode, isNisar } = getContext();
+    const { storage, sar, nisar, selected, currentDate, reservoirs, mode, isNisar } = getContext();
     const advanced = document.body.dataset.experience === 'advanced';
     if ($('water-layer-control')) $('water-layer-control').hidden = mode === 'urban';
-    if ($('urban-layer-control')) $('urban-layer-control').hidden = mode !== 'urban' && !advanced;
+    if ($('urban-layer-control')) $('urban-layer-control').hidden = false;
     if ($('urban-note')) $('urban-note').hidden = mode !== 'urban' && !advanced;
     const appStatus = $('app-status');
     if (appStatus?.dataset.fullStatus && !appStatus.classList.contains('error')) {
@@ -95,12 +96,17 @@ export function createExperience({ getContext, onLatest, onCity, onWater, onRetr
     const row = latestAt(storage.observations, selected, 'storage', currentDate);
     const reservoir = reservoirs.find(area => area.id === selected);
     if ($('hero-storage-value')) {
-      $('hero-storage-value').textContent = number(row?.value, 1);
+      $('hero-storage-value').textContent = Number.isFinite(row?.value) ? number(row.value, 1) : 'Sin registro';
+      const unit = document.querySelector('.hero-storage-unit');
+      if (unit) unit.hidden = !Number.isFinite(row?.value);
       $('hero-storage-name').textContent = reservoir?.name ?? 'Presa seleccionada';
       $('hero-storage-date').textContent = row ? `Registro: ${labelDate(row.date)}${row.granularity === 'month' ? ' · día no especificado' : ''}` : 'Sin registro anterior a esta fecha';
       $('hero-storage-quality').textContent = row ? `${qualityLabel(row.quality)} · volumen reportado, no nivel en tiempo real` : 'La ausencia de datos no significa que la presa esté vacía.';
     }
-    if ($('map-quality-note')) $('map-quality-note').textContent = mode === 'urban' ? 'Superficie construida estimada · no es industria' : isNisar ? 'NISAR · vista previa, sin área derivada' : 'Agua candidata · clasificación experimental';
+    if ($('map-quality-note')) {
+      $('map-quality-note').textContent = mode === 'urban' ? 'Superficie construida estimada · no es industria' : isNisar ? 'NISAR · vista previa, sin área derivada' : 'Agua candidata · clasificación experimental';
+      $('map-quality-note').hidden = mode !== 'urban' && !(isNisar ? radarLayerAt(nisar.layers, selected, currentDate) : radarAt(sar.observations, selected, currentDate));
+    }
     renderRadar(); renderUrban();
   }
   return { render, setUrbanStatus(value) { urbanState = value; renderUrban(); } };

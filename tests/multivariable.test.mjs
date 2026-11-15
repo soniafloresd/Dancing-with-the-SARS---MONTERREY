@@ -164,3 +164,87 @@ test('advanced correlation replaces the main plot and global date updates preser
     assert.equal(f.dates.length,before);
   }finally{f.close();}
 });
+
+test('observed domain ignores missing, rejected and invalid records and adds only a small visual margin',()=>{
+  const observations=[{date:'2024-06-01',value:0},{date:'2024-07-01',value:3},{date:'2024-12-31',value:null},{date:'2024-01-01',value:90,quality:'failed_quality'},{date:'invalid',value:10}];
+  const domain=chartData.observedTimeDomain(observations);
+  assert.equal(domain.observedMin,Date.parse('2024-06-01'));
+  assert.equal(domain.observedMax,Date.parse('2024-07-01'));
+  assert.equal(domain.min,domain.observedMin-(domain.observedMax-domain.observedMin)*.03);
+  assert.equal(chartData.observedTimeDomain([{date:'2024',value:null}]),null);
+  assert.equal(observations[2].value,null,'display fitting must not fill absent values');
+});
+
+test('shared coverage warns for missing series, disjoint periods and an isolated shared point',()=>{
+  const series=[{date:'2024-06-01',value:1},{date:'2024-06-02',value:2}];
+  assert.equal(chartData.sharedTimeCoverage([series,[]]).sufficient,false);
+  assert.equal(chartData.sharedTimeCoverage([series,[{date:'2023',value:1}]]).sufficient,false);
+  assert.equal(chartData.sharedTimeCoverage([series,[series[0]]]).sufficient,false);
+  assert.equal(chartData.sharedTimeCoverage([series,series]).sufficient,true);
+});
+
+test('an incomplete year fits its actual data and manual dates remain bounded by real observations',()=>{
+  const dom=new JSDOM('<main></main>'),container=dom.window.document.querySelector('main');
+  const storage={sources:[],observations:[{date:'2024-06-01',value:100},{date:'2024-07-01',value:120}].map(row=>({...row,variable:'storage',areaId:'la-boca'}))};
+  const weather={sources:[],observations:[{date:'2024-06-05',value:3},{date:'2024-06-06',value:0}].map(row=>({...row,variable:'precipitation',areaId:'la-boca'}))};
+  const chart=createMultivariableChart(container,{storage,weather,urban:{sources:[],observations:[]},reservoirs:[{id:'la-boca',name:'La Boca'}],selectedDate:'2024'});
+  try {
+    let plot=container.querySelector('.multi-plot svg');
+    assert.equal(Number(plot.dataset.observedMin),Date.parse('2024-06-01'));
+    assert.equal(Number(plot.dataset.observedMax),Date.parse('2024-07-01'));
+    assert.ok(Number(plot.dataset.max)-Number(plot.dataset.min)<33*86400000,'does not leave a whole empty calendar year');
+    assert.equal(container.querySelector('.multi-coverage-note').hidden,false);
+    container.querySelector('[data-multi="start"]').value='2024-06-04';
+    container.querySelector('[data-multi="end"]').value='2024-06-07';
+    container.querySelector('[data-multi-apply]').click();
+    assert.equal(chart.getState().scope,'custom');
+    plot=container.querySelector('.multi-plot svg');
+    assert.equal(Number(plot.dataset.observedMin),Date.parse('2024-06-05'));
+    assert.equal(Number(plot.dataset.observedMax),Date.parse('2024-06-06'));
+    assert.equal(container.querySelectorAll('.multi-plot [data-multi-point]').length,2);
+    assert.equal(container.querySelector('[data-series="storage"]'),null);
+    container.querySelector('[data-multi="start"]').value='2025-01-01';
+    container.querySelector('[data-multi-apply]').click();
+    assert.match(container.querySelector('.multi-selection-status').textContent,/fecha inicial/);
+    assert.equal(chart.getState().customStart,'2024-06-04','invalid range must not change the displayed data');
+    chart.setPreset('water',false);
+    assert.equal(chart.getState().scope,'year');
+  } finally { chart.destroy();dom.window.close(); }
+});
+
+test('combined storage fits complete real dates and never turns an absent reservoir into zero',()=>{
+  const dom=new JSDOM('<main></main>'),container=dom.window.document.querySelector('main');
+  const reservoirs=[{id:'la-boca',name:'La Boca'},{id:'cerro-prieto',name:'Cerro Prieto'},{id:'el-cuchillo',name:'El Cuchillo'}];
+  const makeRows=(date,values)=>values.map((value,i)=>({date,value,variable:'storage',unit:'hm3',granularity:'day',areaId:reservoirs[i].id,quality:'observed'}));
+  const storage={sources:[],observations:[...makeRows('2024-01-01',[1,2]),...makeRows('2024-06-01',[10,20,30]),...makeRows('2024-06-03',[12,23,35]),...makeRows('2024-12-31',[10,null,20])]};
+  const datasets={storage,weather:{sources:[],observations:[]},urban:{sources:[],observations:[]}};
+  const combined=variableRows(datasets,'combined','storage');
+  assert.deepEqual(combined.map(row=>row.value),[null,60,70,null]);
+  const chart=createMultivariableChart(container,{...datasets,reservoirs,selectedDate:'2024'});
+  try {
+    const area=container.querySelector('[data-multi="area"]');area.value='combined';area.dispatchEvent(new dom.window.Event('change',{bubbles:true}));
+    const plot=container.querySelector('.multi-plot svg');
+    assert.equal(Number(plot.dataset.observedMin),Date.parse('2024-06-01'));
+    assert.equal(Number(plot.dataset.observedMax),Date.parse('2024-06-03'));
+    assert.equal(container.querySelectorAll('[data-series="storage"] [data-multi-point]').length,2);
+    assert.equal(container.querySelector('.multi-coverage-note').hidden,false);
+    assert.match(container.querySelector('.multi-coverage-note').textContent,/no tiene datos/);
+  } finally { chart.destroy();dom.window.close(); }
+});
+
+test('urban epochs and recent water remain visibly separate when their coverage does not overlap',()=>{
+  const dom=new JSDOM('<main></main>'),container=dom.window.document.querySelector('main');
+  const storage={sources:[],observations:[{date:'2022-06-01',value:10},{date:'2022-07-01',value:20}].map(row=>({...row,variable:'storage',areaId:'la-boca'}))};
+  const urban={sources:[],observations:[{date:'1975',value:40},{date:'2020',value:300}].map(row=>({...row,variable:'built_up_area',areaId:'monterrey'}))};
+  const chart=createMultivariableChart(container,{storage,weather:{sources:[],observations:[]},urban,reservoirs:[{id:'la-boca',name:'La Boca'}]});
+  try {
+    chart.setPreset('urban',false);
+    const plot=container.querySelector('.multi-plot svg');
+    assert.equal(Number(plot.dataset.observedMin),Date.parse('1975-12-31'));
+    assert.equal(Number(plot.dataset.observedMax),Date.parse('2022-07-01'));
+    assert.equal(container.querySelectorAll('[data-series="built_up_area"] .multi-line').length,0);
+    assert.equal(container.querySelector('.multi-coverage-note').hidden,false);
+    assert.match(container.querySelector('.multi-coverage-note').textContent,/no comparten suficiente cobertura/);
+    assert.equal(container.querySelectorAll('.multi-plot [data-multi-point]').length,4);
+  } finally { chart.destroy();dom.window.close(); }
+});

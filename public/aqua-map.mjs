@@ -1,4 +1,5 @@
-import { latestAt, latestLayerAt, escapeHtml, safeUrl } from './aqua-data.mjs';
+import { latestAt, escapeHtml, safeUrl } from './aqua-data.mjs';
+import { radarAt, radarLayerAt } from './aqua-temporal.mjs';
 
 const NASA_CONTEXT_DATE = '2026-11-04';
 const isSatellite = layer => layer.role === 'satellite_context' || layer.id.startsWith('satellite-');
@@ -208,7 +209,7 @@ export function createAquaMap(element, { reservoirs, onSelect, onError = () => {
     const urbanComparison = compare && comparisonMode === 'urban';
     const waterComparison = compare && comparisonMode === 'water';
     for (const area of reservoirs) {
-      const observation = latestAt(sar.observations, area.id, 'surface_water_area', date);
+      const observation = radarAt(sar.observations, area.id, date);
       const satellite = urban.layers.find(layer => isSatellite(layer) && layer.areaId === area.id);
       const bounds = [observation?.assets?.bounds, satellite?.bounds].find(validBounds);
       if (bounds) focusBounds.set(area.id, bounds); else focusBounds.delete(area.id);
@@ -227,7 +228,7 @@ export function createAquaMap(element, { reservoirs, onSelect, onError = () => {
     const beforeObservation = urbanComparison && layers.urban && beforeDate && latestAt(urban.observations, 'monterrey', 'built_up_area', beforeDate);
     const beforeBuilt = beforeObservation && urban.layers.find(item => isBuilt(item) && item.date === beforeObservation.date);
     syncUrban({ enabled: Boolean(layers.urban), date, beforeDate, compare: Boolean(urbanComparison), after: built || null, before: beforeBuilt || null });
-    const browse = layers.nisar && !urbanComparison ? reservoirs.map(area => latestLayerAt(nisar.layers, area.id, date)).filter(Boolean) : [];
+    const browse = layers.nisar && !urbanComparison ? reservoirs.map(area => radarLayerAt(nisar.layers, area.id, date)).filter(Boolean) : [];
     const nextNisarKey = browse.map(layer => layer.url).join('|');
     if (nextNisarKey !== nisarKey) {
       groups.nisar.clearLayers(); nisarKey = nextNisarKey;
@@ -240,8 +241,8 @@ export function createAquaMap(element, { reservoirs, onSelect, onError = () => {
     for (const name of ['beforeRadar', 'afterRadar', 'beforeWater', 'afterWater']) groups[name].clearLayers();
     const tasks = [];
     for (const reservoir of reservoirs) {
-      tasks.push(renderSar(latestAt(sar.observations, reservoir.id, 'surface_water_area', date), 'after', sarOptions, ticket));
-      if (waterComparison && beforeDate) tasks.push(renderSar(latestAt(sar.observations, reservoir.id, 'surface_water_area', beforeDate), 'before', sarOptions, ticket));
+      tasks.push(renderSar(radarAt(sar.observations, reservoir.id, date), 'after', sarOptions, ticket));
+      if (waterComparison && beforeDate) tasks.push(renderSar(radarAt(sar.observations, reservoir.id, beforeDate), 'before', sarOptions, ticket));
     }
     clip();
     const results = await Promise.allSettled(tasks);

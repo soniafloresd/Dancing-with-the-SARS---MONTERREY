@@ -140,3 +140,13 @@ test('the inspector and table display only reported percentages, with unavailabl
   f.chart.setDate('2025-02');
   assert.equal(f.query('.aq-chart-published-fill'), null);
 });
+
+test('a populated annual storage view fits the real interval instead of drawing twelve empty months', t => {
+  const f=chartFixture(t,[row('2024-06-16',17),row('2024-06-25',30),row('2024-12-01',null,{quality:'unavailable'})]);
+  f.chart.setWindow(2024);
+  const plot=f.query('.aq-chart-plot svg'),min=Number(plot.dataset.min),max=Number(plot.dataset.max);
+  assert.ok(min<Date.parse('2024-06-16') && min>Date.parse('2024-06-15'));
+  assert.ok(max>Date.parse('2024-06-25') && max<Date.parse('2024-06-26'));
+  assert.equal(f.all('.aq-chart-point').length,2);
+  assert.equal(f.all('.aq-chart-gap').length,0);
+});
