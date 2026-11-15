@@ -4,6 +4,16 @@
 
 Proyecto NASA Space Apps 2026. Repositorio original: **Dancing-with-the-SARS---MONTERREY**. Esta integración conserva tanto el commit inicial del repositorio como el historial de la demo local WaterPulse NL. La evolución hacia AQUA PULSE se realiza por hitos comprobables; no se presentan funciones pendientes como terminadas.
 
+## Rediseño de experiencia · 15 noviembre 2026
+
+Navegación **Explorar / Entender / Predecir / Actuar**; años sin radar sin fechas ni mediciones heredadas; mapas urbanos comparables y un indicador industrial oficial INEGI; comparación avanzada cerrada al final; escenarios desde el último registro oficial y consejos breves para casa/campo. Se conservan JavaScript, Leaflet y los datos científicos originales.
+
+El archivo oficial ahora incluye **126 registros**, con las tres observaciones SADM del **3 de noviembre de 2026** añadidas a las 123 anteriores. Los escenarios cuentan 30/60/90 días desde la fecha real del registro de cada presa, distinguen la exploración histórica y no garantizan el abastecimiento metropolitano.
+
+**Verificado:** 112/112 pruebas Node, 27/27 Python y compilación. **Pendiente:** capturas nuevas, comprobación visual móvil/escritorio y consola real. En esta sesión el entorno bloqueó el lanzamiento de Playwright y la captura nativa agotó su tiempo de espera. Las capturas y el informe de `artifacts/ux-rescue` corresponden a la versión anterior, no validan este rediseño. Consulta la [matriz de aceptación y límites](docs/ux-redesign-validation.md).
+
+El contenido de las secciones siguientes documenta la versión anterior y se conserva como historial. Para el comportamiento actual, prevalece este apartado y su matriz de aceptación.
+
 ## AQUA PULSE · versión 2 — 15 noviembre 2026
 
 Rescate de interfaz y mapa publicado en [`8d72cf3`](https://github.com/soniafloresd/Dancing-with-the-SARS---MONTERREY/commit/8d72cf3aedce66841854e98495bfec430eac1e03): revisión visual real, 94 pruebas Node, 27 Python y compilación aprobadas.
