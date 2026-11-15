@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
-import { chartRangeRows, chartSegments, chartYearDomain, chartGapIntervals, reportedFillPercentage, createStorageChart } from '../public/aqua-chart.mjs';
+import { chartRangeRows, chartSegments, chartYearDomain, chartGapIntervals, chartAvailability, reportedFillPercentage, createStorageChart } from '../public/aqua-chart.mjs';
 
 const row = (date, value = 10, extras = {}) => ({ date, value, areaId: 'cerro-prieto', variable: 'storage', unit: 'hm3', granularity: date.length === 7 ? 'month' : 'day', quality: 'observed', ...extras });
 
@@ -23,6 +23,20 @@ test('Alberto range compares exact daily records; unknown monthly dates stay in 
 test('2022 story preserves reported months and official estimates without inserting dates', () => {
   const rows = [row('2021-10'), row('2022-01-09'), row('2022-08'), row('2022-09', 43.8, { quality: 'estimated' }), row('2022-10')];
   assert.deepEqual(chartRangeRows(rows, '2022').map(x => x.date), ['2021-10', '2022-08', '2022-09']);
+});
+
+test('year and preset availability comes only from valid official records of visible series', () => {
+  const rows = [
+    row('1995-01-01', 99, { quality: 'failed_quality' }), row('2015-01-01', null),
+    row('2016-01-01', 12, { quality: 'processed_unvalidated' }), row('2017-01-01', 12, { quality: undefined }),
+    row('2018-01-01', 12, { unit: 'km2' }), row('2019-01-01', 12, { variable: 'rain' }),
+    row('2020-01-01', 0), row('2022-08', 7),
+    row('2024-06-16', 20, { quality: 'estimated', areaId: 'la-boca' }),
+    row('2025-01-01', NaN), row('invalid-date', 25),
+  ];
+  assert.deepEqual(chartAvailability(rows, ['cerro-prieto'], new Date('2026-11-15')), { years: [2022, 2020], ranges: ['2022', 'archive'] });
+  assert.deepEqual(chartAvailability(rows, ['la-boca'], new Date('2026-11-15')), { years: [2024], ranges: ['alberto', 'archive'] });
+  assert.deepEqual(chartAvailability(rows, [], new Date('2026-11-15')), { years: [], ranges: [] });
 });
 
 test('annual windows keep Jan-Dec boundaries and stop the current year at the consultation time', () => {
@@ -91,14 +105,16 @@ test('a date without an exact observation clears the prior inspector and its sou
   assert.match(f.query('.aq-chart-inspect').textContent, /Sin observación exacta/);
   f.chart.setWindow(2020);
   f.chart.setDate('2020');
-  assert.equal(f.all('.aq-chart-point').length, 0);
-  assert.equal(f.all('.aq-chart-grid').length, 0, 'an empty year must not manufacture a numeric volume axis');
-  assert.equal(Number(f.query('.aq-chart-plot svg').dataset.min), Date.parse('2020-01-01'));
-  assert.match(f.query('.aq-chart-empty-label').textContent, /Sin registros/);
+  assert.equal(f.all('.aq-chart-point').length, 2, 'an unavailable map year must retain the populated chart interval');
+  assert.equal(f.query('[data-chart-range="alberto"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(f.query('.aq-chart-inspect-value'), null);
+  assert.equal(f.all('[data-chart-year] option[value="2020"]').length, 0);
+  assert.ok(Number(f.query('.aq-chart-plot svg').dataset.min) > Date.parse('2024-06-15'));
   const currentYear = new Date().getUTCFullYear();
   f.chart.setWindow(currentYear);
   f.chart.setDate(String(currentYear));
-  assert.equal(f.query('.aq-chart-cursor').getAttribute('visibility'), 'visible', 'a current-year calendar selection must not point beyond today');
+  assert.equal(f.query('.aq-chart-cursor').getAttribute('visibility'), 'hidden', 'a map date outside the observed interval must not be presented as an observation');
+  assert.equal(f.all('.aq-chart-point').length, 2);
   assert.ok(Number(f.query('.aq-chart-plot svg').dataset.max) <= Date.now());
   assert.equal(f.selections.length, 0, 'programmatic APIs must not emit selection callbacks');
 });
@@ -117,9 +133,8 @@ test('preset buttons sync their last real date without losing the interval to a 
   f.chart.setRange('archive');
   assert.equal(f.selections.length, count);
   f.year(2020);
-  assert.equal(f.selections.at(-1), '2020');
-  assert.equal(f.all('.aq-chart-point').length, 0);
-  assert.equal(f.query('.aq-chart-inspect-value'), null);
+  assert.equal(f.selections.length, count, 'a missing option must never emit a synthetic year selection');
+  assert.equal(f.all('.aq-chart-point').length, 4);
   f.chart.setWindow(null);
   f.chart.setWindow(2024);
   assert.equal(f.query('[data-chart-year]').value, '2024');
@@ -149,4 +164,63 @@ test('a populated annual storage view fits the real interval instead of drawing 
   assert.ok(max>Date.parse('2024-06-25') && max<Date.parse('2024-06-26'));
   assert.equal(f.all('.aq-chart-point').length,2);
   assert.equal(f.all('.aq-chart-gap').length,0);
+});
+
+test('the year menu updates with visible series and preserves an available year when map dates have no records', t => {
+  const f = chartFixture(t, [row('2022-08', 7), row('2024-06-16', 20, { areaId: 'la-boca' }), row('1995-01-01', 99, { quality: 'failed_quality' }), row('2015-01-01', null)]);
+  const years = () => f.all('[data-chart-year] option').map(option => option.value).filter(Boolean);
+  assert.deepEqual(years(), ['2024', '2022']);
+  f.chart.setWindow(2024);
+  f.chart.setWindow(1995);
+  assert.equal(f.query('[data-chart-year]').value, '2024');
+  assert.equal(f.all('.aq-chart-point').length, 1);
+  f.click('[data-chart-series="la-boca"]');
+  assert.deepEqual(years(), ['2022']);
+  assert.equal(f.query('[data-chart-year]').value, '2022', 'hiding the only series with the active year selects a year that remains observed');
+  assert.equal(f.query('[data-chart-range="alberto"]').hidden, true);
+  assert.equal(f.query('[data-chart-range="alberto"]').disabled, true);
+  f.chart.setWindow(2015);
+  assert.equal(f.query('[data-chart-year]').value, '2022');
+  assert.equal(f.all('.aq-chart-point').length, 1);
+  f.click('[data-chart-series="cerro-prieto"]');
+  assert.deepEqual(years(), []);
+  assert.equal(f.all('.aq-chart-plot svg').length, 0, 'hiding all valid data must not restore an empty calendar plot');
+  f.click('[data-chart-series="cerro-prieto"]');
+  assert.equal(f.query('[data-chart-year]').value, '2022', 'restoring the series keeps the prior available year');
+  assert.equal(f.all('.aq-chart-point').length, 1);
+  assert.equal(f.selections.length, 0, 'programmatic window changes and legend toggles must not manufacture date callbacks');
+});
+
+test('unavailable presets cannot empty the chart and selections never use the latest hidden series date', t => {
+  const f = chartFixture(t, [row('2022-08', 7), row('2022-09', 99, { areaId: 'el-cuchillo' }), row('2024-06-16', 80, { areaId: 'el-cuchillo' })]);
+  f.click('[data-chart-series="el-cuchillo"]');
+  f.click('.aq-chart-ranges [data-chart-range="2022"]');
+  assert.deepEqual(f.selections, ['2022-08']);
+  f.chart.setRange('alberto');
+  f.click('.aq-chart-ranges [data-chart-range="alberto"]');
+  assert.deepEqual(f.selections, ['2022-08']);
+  assert.equal(f.all('.aq-chart-point').length, 1);
+  assert.equal(f.query('[data-chart-range="2022"]').getAttribute('aria-pressed'), 'true');
+  f.year(2022);
+  assert.equal(f.selections.at(-1), '2022-08');
+  assert.match(f.query('.aq-chart-inspect').textContent, /no especifica el día/);
+});
+
+test('no visible official data disables years and removes empty presets without inventing zeros', t => {
+  const f = chartFixture(t, [row('2022-08', 0), row('2024-06-16', 99, { areaId: 'la-boca', quality: 'failed_quality' })]);
+  assert.equal(f.all('.aq-chart-point').length, 1, 'a published zero is an observation');
+  f.click('[data-chart-series="cerro-prieto"]');
+  assert.equal(f.query('[data-chart-year]').disabled, true);
+  assert.deepEqual(f.all('[data-chart-year] option').map(option => option.value).filter(Boolean), []);
+  assert.ok(f.all('.aq-chart-ranges button').every(button => button.hidden && button.disabled));
+  assert.equal(f.all('.aq-chart-point').length, 0);
+  assert.equal(f.all('.aq-chart-grid').length, 0);
+  assert.equal(f.all('.aq-chart-plot svg').length, 0);
+  assert.equal(f.all('.aq-chart-date-status [data-chart-range="archive"]').length, 0);
+  f.chart.setWindow(2024);
+  assert.equal(f.all('.aq-chart-point').length, 0);
+  f.click('[data-chart-series="cerro-prieto"]');
+  assert.equal(f.query('[data-chart-year]').disabled, false);
+  assert.deepEqual(f.all('[data-chart-year] option').map(option => option.value).filter(Boolean), ['2022']);
+  assert.equal(f.all('.aq-chart-point').length, 1);
 });

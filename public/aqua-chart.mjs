@@ -3,7 +3,7 @@ import { COLORS, labelDate, number, timestamp, escapeHtml, qualityLabel, safeUrl
 const DAY = 86400000;
 const AREA_IDS = ['cerro-prieto', 'la-boca', 'el-cuchillo', 'combined'];
 const granularity = row => row.granularity ?? (row.date.length === 7 ? 'month' : 'day');
-const usable = row => Number.isFinite(row.value) && !['unavailable', 'failed_quality'].includes(row.quality);
+const usable = row => Number.isFinite(row.value) && ['observed', 'estimated'].includes(row.quality);
 
 export function reportedFillPercentage(row) {
   return row.areaId !== 'combined' && row.fillPercentageUnit === '%' &&
@@ -24,6 +24,16 @@ export function chartRangeRows(rows, range, year = null, now = new Date()) {
       : range === 'alberto' ? granularity(row) === 'day' && row.date >= '2024-06-01' && row.date <= '2024-07-31'
         : domain ? timestamp(row) >= domain.min && timestamp(row) <= domain.max : true)
     .sort((a, b) => timestamp(a) - timestamp(b));
+}
+
+export function chartAvailability(observations, visibleAreaIds = AREA_IDS, now = new Date()) {
+  const visible = new Set(visibleAreaIds);
+  const rows = chartRangeRows(observations, 'archive', null, now).filter(row => visible.has(row.areaId) && usable(row));
+  const years = [...new Set(rows.map(row => Number(row.date.slice(0, 4))))]
+    .filter(year => year >= 1975 && year <= now.getUTCFullYear() && chartRangeRows(rows, 'year', year, now).length > 0)
+    .sort((a, b) => b - a);
+  const ranges = ['2022', 'alberto', 'archive'].filter(value => chartRangeRows(rows, value, null, now).length > 0);
+  return { years, ranges };
 }
 
 export function chartGapIntervals(rows, min, max, maxGapDays = 45) {
@@ -65,6 +75,7 @@ export function createStorageChart(container, { observations = [], sources = [],
   const visible = new Set(AREA_IDS);
   let range = '2022', selectedDate = null, chartRows = [], destroyed = false;
   let windowYear = null, lastWindowYear = null;
+  let availability = { years: [], ranges: [] };
   let lastWidth = 0, resizeFrame = null;
 
   container.innerHTML = `<section class="aq-storage-chart" aria-labelledby="${prefix}-title">
@@ -75,7 +86,7 @@ export function createStorageChart(container, { observations = [], sources = [],
       <button type="button" data-chart-range="alberto" aria-pressed="false">Alberto 2024</button>
       <button type="button" data-chart-range="archive" aria-pressed="false">Archivo</button>
     </div>
-    <div class="aq-chart-window"><label for="${prefix}-year">Explorar un año</label><select id="${prefix}-year" data-chart-year><option value="">Elegir año</option>${Array.from({ length: new Date().getUTCFullYear() - 1975 + 1 }, (_, i) => 1975 + i).reverse().map(year => `<option value="${year}">${year}</option>`).join('')}</select><span>El año completo permanece visible, incluso sin registros.</span></div>
+    <div class="aq-chart-window"><label for="${prefix}-year">Explorar un año</label><select id="${prefix}-year" data-chart-year></select><span>Solo años con registros de las presas visibles.</span></div>
     <div class="aq-chart-series" role="group" aria-label="Mostrar u ocultar presas">${AREA_IDS.map(id => `<button type="button" data-chart-series="${id}" aria-pressed="true" style="--series-color:${COLORS[id]}"><span class="aq-chart-swatch" aria-hidden="true"></span>${escapeHtml(names[id])}</button>`).join('')}</div>
     <p class="aq-chart-story"></p>
     <div class="aq-chart-plot"></div>
@@ -95,13 +106,13 @@ export function createStorageChart(container, { observations = [], sources = [],
   const observationLabel = row => `${names[row.areaId]}; ${labelDate(row.date)}; ${number(row.value, 3)} hectómetros cúbicos; ${qualityLabel(row.quality)}`;
 
   function inspect(row) {
-    if (!row) return;
+    if (!row || !usable(row)) return;
     const fill = reportedFillPercentage(row);
     inspector.innerHTML = `<div class="aq-chart-inspect-value"><span class="aq-chart-inspect-name" style="--series-color:${COLORS[row.areaId]}">${escapeHtml(names[row.areaId])}</span><strong>${number(row.value, 3)} <small>hm³</small></strong><span>${escapeHtml(labelDate(row.date))}</span><span class="aq-chart-quality ${row.quality === 'estimated' ? 'is-estimate' : ''}">${escapeHtml(qualityLabel(row.quality))}</span>${fill !== null ? `<span class="aq-chart-published-fill">Llenado publicado: ${number(fill, 2)} %</span>` : ''}</div><div class="aq-chart-inspect-sources">${row.areaId === 'combined' ? '<span>Suma de las tres presas en el mismo período. Los porcentajes no se suman.</span>' : ''}${fill !== null ? '<span>Porcentaje transcrito del informe; no calculado con una capacidad supuesta.</span>' : ''}${granularity(row) === 'month' ? '<span>El informe identifica el mes; no especifica el día de medición.</span>' : ''}${row.flags?.includes('source_pdf_download_blocked') ? '<span>Tabla oficial consultada como texto indexado; descarga del PDF bloqueada.</span>' : ''}${sourceLinks(row)}</div>`;
   }
 
   function renderInspector() {
-    const row = chartRows.find(item => item.date === selectedDate && item.areaId === 'combined') ?? chartRows.find(item => item.date === selectedDate);
+    const row = chartRows.find(item => usable(item) && item.date === selectedDate && item.areaId === 'combined') ?? chartRows.find(item => usable(item) && item.date === selectedDate);
     if (row) inspect(row);
     else inspector.innerHTML = selectedDate
       ? `<p>Sin observación exacta para <strong>${escapeHtml(labelDate(selectedDate))}</strong> en este intervalo y las series visibles. Los registros mensuales conservan su precisión mensual; no se asignan a un día.</p>`
@@ -109,7 +120,7 @@ export function createStorageChart(container, { observations = [], sources = [],
   }
 
   function select(row) {
-    if (!row) return;
+    if (!row || !usable(row)) return;
     selectedDate = row.date;
     inspect(row);
     renderCursor();
@@ -118,7 +129,7 @@ export function createStorageChart(container, { observations = [], sources = [],
 
   function renderTable() {
     root.querySelector('.aq-chart-table-count').textContent = `(${chartRows.length})`;
-    root.querySelector('.aq-chart-table-scroll').innerHTML = chartRows.length ? `<table><caption>Almacenamiento publicado. hm³ equivale a un millón de metros cúbicos. Los porcentajes se muestran solo cuando están publicados en la fuente; — significa no disponible.</caption><thead><tr><th scope="col">Fecha</th><th scope="col">Presa</th><th scope="col">hm³</th><th scope="col">Tipo</th><th scope="col">% publicado</th><th scope="col">Fuente</th></tr></thead><tbody>${chartRows.map((row, index) => `<tr><th scope="row"><button type="button" data-chart-point="${index}" aria-label="Seleccionar ${escapeHtml(observationLabel(row))}">${escapeHtml(labelDate(row.date))}</button></th><td>${escapeHtml(names[row.areaId])}</td><td>${number(row.value, 3)}</td><td>${escapeHtml(qualityLabel(row.quality))}${granularity(row) === 'month' ? ' · mensual' : ''}</td><td>${number(reportedFillPercentage(row), 2)}</td><td>${sourceLinks(row)}</td></tr>`).join('')}</tbody></table>` : '<p>No hay registros para las series seleccionadas.</p>';
+    root.querySelector('.aq-chart-table-scroll').innerHTML = chartRows.length ? `<table><caption>Almacenamiento publicado. hm³ equivale a un millón de metros cúbicos. Los porcentajes se muestran solo cuando están publicados en la fuente; — significa no disponible.</caption><thead><tr><th scope="col">Fecha</th><th scope="col">Presa</th><th scope="col">hm³</th><th scope="col">Tipo</th><th scope="col">% publicado</th><th scope="col">Fuente</th></tr></thead><tbody>${chartRows.map((row, index) => `<tr><th scope="row"><button type="button" data-chart-point="${index}"${usable(row) ? '' : ' disabled'} aria-label="Seleccionar ${escapeHtml(observationLabel(row))}">${escapeHtml(labelDate(row.date))}</button></th><td>${escapeHtml(names[row.areaId])}</td><td>${number(row.value, 3)}</td><td>${escapeHtml(qualityLabel(row.quality))}${granularity(row) === 'month' ? ' · mensual' : ''}</td><td>${number(reportedFillPercentage(row), 2)}</td><td>${sourceLinks(row)}</td></tr>`).join('')}</tbody></table>` : '<p>No hay registros para las series seleccionadas.</p>';
   }
 
   function renderCursor() {
@@ -135,7 +146,7 @@ export function createStorageChart(container, { observations = [], sources = [],
       cursor.setAttribute('x1', x); cursor.setAttribute('x2', x);
     }
     plot.querySelectorAll('[data-chart-point]').forEach(point => point.classList.toggle('is-selected', chartRows[Number(point.dataset.chartPoint)]?.date === selectedDate));
-    status.innerHTML = selectedDate ? `Fecha del mapa: <strong>${escapeHtml(labelDate(selectedDate))}</strong>${inRange ? '' : ' <span>· Fuera de este período.</span> <button type="button" data-chart-range="archive">Ver archivo</button>'}` : 'Selecciona un registro para situarlo en la línea de tiempo.';
+    status.innerHTML = selectedDate ? `Fecha explorada: <strong>${escapeHtml(labelDate(selectedDate))}</strong>${inRange ? '' : ` <span>· Fuera de este período.</span>${availability.ranges.includes('archive') ? ' <button type="button" data-chart-range="archive">Ver archivo</button>' : ''}`}` : 'Selecciona un registro para situarlo en la línea de tiempo.';
   }
 
   function renderPlot() {
@@ -145,18 +156,15 @@ export function createStorageChart(container, { observations = [], sources = [],
     const left = width < 480 ? 44 : 54, right = 16, top = 26, bottom = 43;
     const pw = width - left - right, ph = height - top - bottom;
     const values = chartRows.filter(usable);
-    const domain = range === 'year' && !values.length ? chartYearDomain(windowYear) : null;
-    if (!values.length && !domain) {
+    if (!values.length) {
       plot.innerHTML = `<div class="aq-chart-empty"><strong>${visible.size ? 'Sin registros en este período' : 'Elige una presa para explorar'}</strong><p>${visible.size ? 'Consulta el archivo para ver las fechas disponibles.' : 'Activa una serie en los controles superiores.'}</p></div>`;
       renderCursor();
       return;
     }
     const times = values.map(timestamp);
-    let min = domain?.min ?? Math.min(...times), max = domain?.max ?? Math.max(...times);
-    if (values.length) {
-      const padding = min === max ? DAY : (max - min) * 0.03;
-      min -= padding; max += padding;
-    }
+    let min = Math.min(...times), max = Math.max(...times);
+    const padding = min === max ? DAY : (max - min) * 0.03;
+    min -= padding; max += padding;
     const largest = Math.max(1, ...values.map(row => row.value));
     const power = 10 ** Math.floor(Math.log10(largest));
     const step = power / 2;
@@ -169,13 +177,12 @@ export function createStorageChart(container, { observations = [], sources = [],
     }) : []).join('');
     const dates = [...new Map(values.map(row => [row.date, row])).values()];
     const tickCount = Math.max(3, Math.min(6, Math.floor(pw / 110)));
-    const ticks = domain ? [...new Set(Array.from({ length: tickCount }, (_, i) => Math.round(i * new Date(max).getUTCMonth() / (tickCount - 1))))].map((month, i, months) => ({ date: new Date(i === months.length - 1 ? max : Date.UTC(windowYear, month, 1)).toISOString() })) : [...new Set(Array.from({ length: tickCount }, (_, i) => {
+    const ticks = [...new Set(Array.from({ length: tickCount }, (_, i) => {
       const target = min + (max - min) * i / (tickCount - 1);
       return dates.reduce((best, row) => Math.abs(timestamp(row) - target) < Math.abs(timestamp(best) - target) ? row : best);
     }))];
-    const axis = ticks.map((row, i) => `<text x="${x(row)}" y="${height - 13}" text-anchor="${i === 0 ? 'start' : i === ticks.length - 1 ? 'end' : 'middle'}" class="aq-chart-axis">${escapeHtml(domain ? new Intl.DateTimeFormat('es-MX', { month: 'short', timeZone: 'UTC' }).format(new Date(row.date)) : labelDate(row.date))}</text>`).join('');
+    const axis = ticks.map((row, i) => `<text x="${x(row)}" y="${height - 13}" text-anchor="${i === 0 ? 'start' : i === ticks.length - 1 ? 'end' : 'middle'}" class="aq-chart-axis">${escapeHtml(labelDate(row.date))}</text>`).join('');
     const gaps = visible.size ? chartGapIntervals(chartRows, min, max).map(gap => `<rect class="aq-chart-gap" x="${left + (gap.start - min) / (max - min) * pw}" y="${top}" width="${(gap.end - gap.start) / (max - min) * pw}" height="${ph}"><title>Intervalo sin registros de las series visibles; no representa volumen cero.</title></rect>`).join('') : '';
-    const emptyLabel = !values.length ? `<text class="aq-chart-empty-label" x="${left + pw / 2}" y="${top + ph / 2}" text-anchor="middle">${visible.size ? 'Sin registros publicados en este año' : 'Activa una serie para explorar'}</text>` : '';
     const lines = AREA_IDS.filter(id => visible.has(id)).map(id => chartSegments(chartRows.filter(row => row.areaId === id)).map(segment => segment.slice(1).map((row, i) => {
       const before = segment[i], estimated = before.quality === 'estimated' || row.quality === 'estimated';
       return `<path d="M${x(before)},${y(before)} L${x(row)},${y(row)}" class="aq-chart-line ${id === 'combined' ? 'is-combined' : ''} ${estimated ? 'is-estimate' : ''}" stroke="${COLORS[id]}"/>`;
@@ -186,18 +193,32 @@ export function createStorageChart(container, { observations = [], sources = [],
       const marker = estimate ? `<path d="M0,-5.5 L5.5,0 L0,5.5 L-5.5,0 Z"/>` : granularity(row) === 'month' ? '<rect x="-3.7" y="-3.7" width="7.4" height="7.4" rx="1"/>' : '<circle r="4"/>';
       return `<g class="aq-chart-point ${estimate ? 'is-estimate' : ''}" data-chart-point="${index}" transform="translate(${px},${py})" tabindex="0" role="button" aria-label="${escapeHtml(observationLabel(row))}" style="--series-color:${COLORS[row.areaId]}"><title>${escapeHtml(observationLabel(row))}</title><circle r="12" class="aq-chart-hit"/><circle r="8" class="aq-chart-focus"/><g class="aq-chart-marker">${marker}</g></g>`;
     }).join('');
-    plot.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-labelledby="${prefix}-svg-title ${prefix}-svg-description" data-min="${min}" data-max="${max}" data-left="${left}" data-plot-width="${pw}"><title id="${prefix}-svg-title">Volumen almacenado de las presas en hectómetros cúbicos</title><desc id="${prefix}-svg-description">Registros publicados. Cuadrados: mes sin día especificado. Círculos: fecha diaria. Rombos: estimaciones. Los huecos de más de 45 días no se unen y se sombrean. Cada punto se puede seleccionar con Enter. Una tabla accesible aparece debajo.</desc>${gaps}${grid}${axis}${emptyLabel}<line class="aq-chart-cursor" x1="0" x2="0" y1="${top - 8}" y2="${top + ph}" visibility="hidden"/>${lines}${points}<text x="${left}" y="13" class="aq-chart-axis">hm³</text></svg>`;
+    plot.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="group" aria-labelledby="${prefix}-svg-title ${prefix}-svg-description" data-min="${min}" data-max="${max}" data-left="${left}" data-plot-width="${pw}"><title id="${prefix}-svg-title">Volumen almacenado de las presas en hectómetros cúbicos</title><desc id="${prefix}-svg-description">Registros publicados. Cuadrados: mes sin día especificado. Círculos: fecha diaria. Rombos: estimaciones. Los huecos de más de 45 días no se unen y se sombrean. Cada punto se puede seleccionar con Enter. Una tabla accesible aparece debajo.</desc>${gaps}${grid}${axis}<line class="aq-chart-cursor" x1="0" x2="0" y1="${top - 8}" y2="${top + ph}" visibility="hidden"/>${lines}${points}<text x="${left}" y="13" class="aq-chart-axis">hm³</text></svg>`;
     renderCursor();
   }
 
   function render() {
     if (destroyed) return;
+    availability = chartAvailability(observations, visible);
+    if (availability.ranges.length && (range === 'year' ? !availability.years.includes(windowYear) : !availability.ranges.includes(range))) {
+      windowYear = availability.years[0] ?? null;
+      range = windowYear === null ? 'archive' : 'year';
+    }
     chartRows = chartRangeRows(observations, range, windowYear).filter(row => visible.has(row.areaId));
-    root.querySelector('[data-chart-year]').value = range === 'year' ? String(windowYear) : '';
-    root.querySelectorAll('[data-chart-range]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.chartRange === range)));
+    const yearSelect = root.querySelector('[data-chart-year]');
+    yearSelect.innerHTML = `<option value="" disabled>${availability.years.length ? 'Elegir año' : 'Sin años disponibles'}</option>${availability.years.map(year => `<option value="${year}">${year}</option>`).join('')}`;
+    yearSelect.value = range === 'year' ? String(windowYear) : '';
+    yearSelect.disabled = !availability.years.length;
+    root.querySelectorAll('[data-chart-range]').forEach(button => {
+      const available = availability.ranges.includes(button.dataset.chartRange);
+      button.hidden = !available; button.disabled = !available;
+      button.setAttribute('aria-pressed', String(available && button.dataset.chartRange === range));
+    });
     root.querySelectorAll('[data-chart-series]').forEach(button => button.setAttribute('aria-pressed', String(visible.has(button.dataset.chartSeries))));
-    root.querySelector('.aq-chart-story').textContent = range === 'year'
-      ? `Vista anual ${windowYear}: ${labelDate(new Date(chartYearDomain(windowYear).min).toISOString())} a ${labelDate(new Date(chartYearDomain(windowYear).max).toISOString())}. Las fechas sin registros quedan vacías; el año actual termina en la fecha de consulta.`
+    root.querySelector('.aq-chart-story').textContent = !availability.ranges.length
+      ? 'Activa una presa con registros para explorar sus fechas disponibles.'
+      : range === 'year'
+      ? `Registros disponibles de ${windowYear}. El eje se ajusta a sus fechas; los huecos no se completan. Los registros mensuales no especifican el día de medición.`
       : range === '2022'
       ? 'La caída durante la sequía. Registros mensuales de octubre de 2021 a septiembre de 2022; septiembre es una estimación oficial.'
       : range === 'alberto'
@@ -208,9 +229,10 @@ export function createStorageChart(container, { observations = [], sources = [],
   }
 
   function selectRange(value, year = null) {
+    if (value === 'year' ? !availability.years.includes(year) : !availability.ranges.includes(value)) return;
     range = value; windowYear = year;
-    const latest = chartRangeRows(observations, range, windowYear).filter(usable).at(-1);
-    selectedDate = latest?.date ?? (year ? String(year) : null);
+    const latest = chartRangeRows(observations, range, windowYear).filter(row => visible.has(row.areaId) && usable(row)).at(-1);
+    selectedDate = latest?.date ?? null;
     if (selectedDate) lastWindowYear = Number(selectedDate.slice(0, 4));
     render();
     if (selectedDate) onSelectDate(selectedDate);
@@ -265,11 +287,16 @@ export function createStorageChart(container, { observations = [], sources = [],
       if (next === lastWindowYear) return;
       lastWindowYear = next;
       if (next === null) return;
+      if (!availability.years.includes(next)) { render(); return; }
       windowYear = next; range = 'year'; render();
     },
     setRange(value) {
       if (!['2022', 'alberto', 'all', 'archive'].includes(value)) throw Error(`Unknown storage chart range: ${value}`);
-      if (!destroyed) { range = value === 'all' ? 'archive' : value; windowYear = null; render(); }
+      if (!destroyed) {
+        const next = value === 'all' ? 'archive' : value;
+        if (availability.ranges.includes(next)) { range = next; windowYear = null; }
+        render();
+      }
     },
     destroy() { destroyed = true; cancelAnimationFrame(resizeFrame); observer?.disconnect(); window.removeEventListener('resize', resize); root.removeEventListener('click', click); root.removeEventListener('pointerover', preview); root.removeEventListener('focusin', preview); root.removeEventListener('keydown', keydown); root.removeEventListener('change', change); root.remove(); },
   };

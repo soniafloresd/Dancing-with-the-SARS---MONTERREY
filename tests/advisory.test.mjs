@@ -86,7 +86,7 @@ test('advisory DOM preserves profile across forecast updates and exposes real da
   ui.update({ ...current, reservoirId: 'cerro-prieto', projectedStorage: 200, baselineStorage: 248.947, scenario: 'historical_low', inputAgeDays: 12 });
   assert.equal(container.querySelector('[data-advisory-profile="farmer"]').getAttribute('aria-pressed'), 'true');
   assert.equal(container.querySelector('.aq-advisory-more').open, true);
-  assert.match(container.querySelector('[data-advisory-primary]').textContent, /balance de agua/);
+  assert.match(container.querySelector('[data-advisory-primary]').textContent, /Reduce pérdidas/);
   assert.match(container.querySelector('.aq-advisory-context').textContent, /Cerro Prieto.*248.95 hm³/);
   assert.ok(container.querySelector('[data-advisory-card="irrigation-plan-review"]'));
   assert.match(container.querySelector('.aq-advisory-cards').textContent, /no determina una lámina ni un calendario/);
@@ -107,5 +107,45 @@ test('the quick advice stays brief and changes with the scenario for both profil
       assert.ok(advice.actions.every(action => action.split(/\s+/).length <= 13));
       assert.ok(advice.primary.split(/\s+/).length <= 14);
     }
+  }
+});
+
+test('agricultural actions use practical maintenance and condition rainfall decisions on crop and irrigation system', () => {
+  const decline = advisoryRecommendations({ ...state, projectedStorage: 30 }, 'farmer', asOf);
+  assert.match(decline.primary, /Reduce pérdidas/);
+  assert.match(decline.actions[0], /Si usas tuberías.*fugas/);
+  assert.match(decline.actions[1], /Confirma lluvia y humedad.*cultivo y sistema/);
+  assert.ok(decline.cards.some(card => /emisores/.test(card.body) && /mismo tiempo/.test(card.body)));
+  assert.ok(decline.cards.some(card => /acolchado/.test(card.body) && /compatibles con tu cultivo/.test(card.body)));
+  assert.ok(decline.cards.some(card => /no justifica cancelar el riego automáticamente/.test(card.body)));
+  const stable = advisoryRecommendations(state, 'farmer', asOf);
+  assert.match(stable.actions[0], /Si usas goteo.*caudal de emisores/);
+  const noRain = advisoryRecommendations({ ...state, rainfallNext7Days: 0 }, 'farmer', asOf);
+  assert.equal(noRain.rainStatus, 'no_rain');
+  assert.match(noRain.actions[1], /En aspersión.*horas frescas.*permiten/);
+  assert.notEqual(noRain.actions[1], stable.actions[1]);
+  assert.ok(noRain.cards[1].sourceIds.includes('agricultura-water-care'));
+  assert.match(noRain.cards[1].body, /no demuestra sequía/);
+});
+
+test('saved rainfall never becomes upcoming weather after part of the window has passed', () => {
+  const localEvening = advisoryRecommendations(state, 'farmer', '2026-11-16T02:00:00Z');
+  assert.equal(localEvening.rainfallAvailable, true, 'the daily forecast is dated in Mexico City, where it is still November 15');
+  const followingDay = advisoryRecommendations(state, 'farmer', '2026-11-16T12:00:00Z');
+  assert.equal(followingDay.weatherAgeDays, 1);
+  assert.equal(followingDay.weatherWindowPartlyPast, true);
+  assert.equal(followingDay.rainfallAvailable, false);
+  assert.match(followingDay.actions[1], /Actualiza el pronóstico/);
+  assert.doesNotMatch(followingDay.weatherStatusLabel, /14.7|0 mm/);
+  const old = advisoryRecommendations({ ...state, mode: 'historical', forecastOrigin: '2022-06-30' }, 'farmer', '2026-12-01T12:00:00Z');
+  assert.equal(old.rainfallAvailable, false, 'recency is evaluated against today, never against the historical map date');
+  for (const weatherState of [
+    { weatherPeriodStart: null }, { weatherPeriodStart: '2026-11-22', weatherPeriodEnd: '2026-11-21' },
+    { weatherPeriodStart: '2026-02-30' }, { weatherPeriodEnd: 'unknown' },
+    { weatherRetrievedAt: '2026-11-16T00:00:00Z' }, { rainfallNext7Days: -1 },
+  ]) {
+    const advice = advisoryRecommendations({ ...state, ...weatherState }, 'farmer', asOf);
+    assert.equal(advice.rainfallAvailable, false);
+    assert.match(advice.actions[1], /Actualiza el pronóstico/);
   }
 });

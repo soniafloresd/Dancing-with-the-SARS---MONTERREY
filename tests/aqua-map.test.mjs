@@ -50,7 +50,7 @@ test('real Leaflet isolates water, NISAR and genuine GHSL comparisons while reus
     layers: { water: true, radar: true, urban: true, satellite: true, nisar: false } };
   map.setBase('local'); await map.update(state);
   assert.deepEqual(errors, []);
-  assert.equal(element.querySelectorAll('.leaflet-afterRadar-pane img').length, 3);
+  assert.equal(element.querySelectorAll('.leaflet-afterRadar-pane img').length, 1);
   assert.equal(element.querySelectorAll('.leaflet-afterWater-pane path').length, 1);
   assert.equal(requested.some(url => /cerro-prieto.*07-20.*water|el-cuchillo.*07-20.*water/.test(url)), false);
   const opticalImage = element.querySelector('.leaflet-optical-pane img'); assert.ok(opticalImage);
@@ -64,17 +64,17 @@ test('real Leaflet isolates water, NISAR and genuine GHSL comparisons while reus
   assert.equal(element.querySelectorAll('.leaflet-afterWater-pane svg').length, 1);
   assert.match(element.querySelector('.leaflet-afterWater-pane').style.clipPath, /^polygon\(/);
   await map.update({ ...state, date: '2026-11-06', layers: { ...state.layers, water: false, radar: false, nisar: true } });
-  assert.equal(element.querySelectorAll('.leaflet-nisar-pane img').length, 3);
+  assert.equal(element.querySelectorAll('.leaflet-nisar-pane img').length, 1);
   assert.equal(element.querySelectorAll('.leaflet-afterWater-pane path').length, 0);
   assert.equal(element.querySelectorAll('.leaflet-afterRadar-pane img').length, 0);
   assert.equal(element.querySelector('.leaflet-afterWater-pane').style.clipPath, '');
-  const urbanState = { ...state, date: '2026', beforeDate: '1975', compare: true, comparisonKind: 'urban',
+  const urbanState = { ...state, date: '2020', beforeDate: '1975', compare: true, comparisonKind: 'urban',
     layers: { ...state.layers, water: true, radar: true, nisar: true } };
   await map.update(urbanState);
   const beforeUrban = element.querySelector('.leaflet-beforeUrban-pane img');
   const afterUrban = element.querySelector('.leaflet-urban-pane img');
   assert.ok(beforeUrban.src.endsWith('/data/urban/ghsl-built-1975.webp'));
-  assert.ok(afterUrban.src.endsWith('/data/urban/ghsl-built-2020.webp'), 'a 2026 request retains the actual latest 2020 epoch; no invented 2026 layer');
+  assert.ok(afterUrban.src.endsWith('/data/urban/ghsl-built-2020.webp'), 'the selected 2020 epoch uses its actual raster');
   assert.equal(beforeUrban.style.width, afterUrban.style.width, 'the actual GHSL layers share their fixed study bounds');
   assert.equal(beforeUrban.style.height, afterUrban.style.height);
   for (const name of ['beforeUrban', 'urban']) assert.match(element.querySelector(`.leaflet-${name}-pane`).style.clipPath, /^polygon\(/);
@@ -110,7 +110,7 @@ test('main map defaults to water geometry and focuses actual SAR bounds with tru
   const state = { sar, urban, nisar, date: '2022-11-17', compare: false, layers: { water: true, satellite: true } };
   await map.update(state);
   assert.equal(element.querySelectorAll('.leaflet-afterRadar-pane img').length, 0, 'raw crop requires explicit opt-in');
-  assert.equal(element.querySelectorAll('.leaflet-afterWater-pane path').length, 3);
+  assert.equal(element.querySelectorAll('.leaflet-afterWater-pane path').length, 1);
   map.focus('la-boca');
   const actual = sar.observations.find(o => o.areaId === 'la-boca' && o.date.startsWith('2022-11-17')).assets.bounds;
   assert.deepEqual(fittedBounds.at(-1).bounds, actual);
@@ -122,24 +122,44 @@ test('main map defaults to water geometry and focuses actual SAR bounds with tru
   assert.deepEqual(fittedBounds.at(-1).bounds, [[s, w], [n, e]]);
 });
 
-test('empty radar years clear masks and radar images while independent GHSL and optical context survive', async t => {
+test('quality-rejected acquisitions show their authentic radar, including each comparison side',async t=>{
+  const {element,map,sar,urban,nisar,errors}=await fixture(t);
+  map.select('cerro-prieto');
+  const state={sar,urban,nisar,date:'2022-07-20',beforeDate:'2022-01-09',compare:false,layers:{water:true,satellite:true}};
+  await map.update(state);
+  const failed=sar.observations.find(row=>row.areaId==='cerro-prieto'&&row.date.startsWith('2022-07-20'));
+  assert.equal(element.querySelectorAll('.leaflet-afterWater-pane path').length,0);
+  assert.ok(element.querySelector('.leaflet-afterRadar-pane img').src.endsWith(failed.assets.radarImage));
+  await map.update({...state,compare:true});
+  assert.equal(element.querySelectorAll('.leaflet-beforeWater-pane path').length,1);
+  assert.equal(element.querySelectorAll('.leaflet-afterRadar-pane img').length,1);
+  assert.match(element.querySelector('.leaflet-afterRadar-pane').style.clipPath,/^polygon/);
+  await map.update({...state,date:'2022-11-17',beforeDate:'2022-07-20',compare:true});
+  assert.equal(element.querySelectorAll('.leaflet-beforeRadar-pane img').length,1);
+  assert.equal(element.querySelectorAll('.leaflet-afterWater-pane path').length,1);
+  assert.equal(element.querySelectorAll('.leaflet-afterRadar-pane img').length,0);
+  await map.update({...state,layers:{satellite:true}});
+  assert.equal(element.querySelectorAll('.leaflet-afterRadar-pane img, .leaflet-beforeRadar-pane img, .leaflet-afterWater-pane path, .leaflet-beforeWater-pane path').length,0,'storage/location mode clears every radar visual');
+  assert.deepEqual(errors,[]);
+});
+
+test('unknown dates clear observation layers while real optical context survives', async t => {
   const { element, map, sar, urban, nisar, image, load, status, errors } = await fixture(t);
-  const state = { sar, urban, nisar, date:'2022', compare:false, layers:{water:true,radar:true,urban:true,satellite:true} };
+  const state = { sar, urban, nisar, date:'2022-11-17', compare:false, layers:{water:true,radar:true,urban:true,satellite:true} };
   await map.update(state);
   assert.ok(element.querySelectorAll('.leaflet-afterWater-pane path').length > 0);
-  assert.equal(element.querySelectorAll('.leaflet-afterRadar-pane img').length,3);
+  assert.equal(element.querySelectorAll('.leaflet-afterRadar-pane img').length,1);
   const optical = element.querySelector('.leaflet-optical-pane img');
   for (const year of ['1995','2016','2019','2023']) {
     await map.update({...state,date:year});
     assert.equal(element.querySelectorAll('.leaflet-afterWater-pane path, .leaflet-beforeWater-pane path').length,0, `${year} must not retain a mask from an earlier year`);
     assert.equal(element.querySelectorAll('.leaflet-afterRadar-pane img').length,0);
     assert.equal(element.querySelector('.leaflet-optical-pane img'),optical);
-    const actualEpoch = year < '2020' ? '1995' : '2020';
-    assert.ok(image().src.endsWith(`/ghsl-built-${actualEpoch}.webp`));
-    load(image()); assert.equal(status().status,'ready'); assert.equal(status().date,actualEpoch);
+    if(year==='1995') {assert.ok(image().src.endsWith('/ghsl-built-1995.webp'));load(image());assert.equal(status().status,'ready');}
+    else {assert.equal(image(),null);assert.equal(status().status,'unavailable');}
   }
-  await map.update({...state,date:'2022'});
-  assert.equal(element.querySelectorAll('.leaflet-afterWater-pane path').length,3);
+  await map.update({...state,date:'2022-11-17'});
+  assert.equal(element.querySelectorAll('.leaflet-afterWater-pane path').length,1);
   assert.deepEqual(errors,[]);
 });
 
@@ -155,10 +175,10 @@ test('GHSL ignores obsolete loads across rapid epochs and reuses a loaded actual
   assert.equal(status().status, 'loading', 'late loads from removed epochs cannot mark the current epoch ready');
   load(current);
   assert.equal(status().status, 'ready'); assert.equal(status().date, '1980');
-  assert.equal(current.style.opacity, '0.88');
+  assert.equal(current.style.opacity, '0.65');
   await map.update({ ...state, date: '1982' });
-  assert.equal(image(), current, 'a query between epochs retains the authentic loaded image');
-  assert.equal(status().requestedDate, '1982'); assert.equal(status().date, '1980');
+  assert.equal(image(), null, 'a query between epochs cannot retain a different epoch as its own');
+  assert.equal(status().requestedDate, '1982'); assert.equal(status().status, 'unavailable');
   await map.update({ ...state, layers: { urban: false } });
   assert.equal(status().status, 'disabled'); assert.equal(image(), null);
   const count = statuses.length; error(current); assert.equal(statuses.length, count);

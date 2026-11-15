@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-11-15T15:52:17Z",
+  "storageSnapshot": {
+    "observedAt": "2026-11-03",
+    "sourceId": "sadm-levels-2026-11-03",
+    "sourceTitle": "SADM · Dirección de Operaciones · Niveles de presas",
+    "sourceUrl": "https://ayd.sadm.gob.mx/SADM/index.jsp?id_html=niveles",
+    "unit": "hm3",
+    "publishedUnit": "Mm³",
+    "unitExplanation": "La fuente expresa millones de metros cúbicos; 1 millón de m³ equivale a 1 hm³.",
+    "records": [
+      { "areaId": "la-boca", "value": 38.701 },
+      { "areaId": "cerro-prieto", "value": 248.947 },
+      { "areaId": "el-cuchillo", "value": 714.228 }
+    ],
+    "totalComputedHm3": 1001.876,
+    "verificationMethod": "Lectura del contenido de la página oficial mediante lector web; misma fecha y valores ya incluidos en storage.json.",
+    "limitations": [
+      "Es el corte más reciente que pudimos verificar directamente en SADM en esta consulta, no una garantía de que no existan reportes posteriores.",
+      "La página es mutable y no constituye una consulta de almacenamiento en tiempo real.",
+      "El total se calculó sumando los tres volúmenes individuales de la misma fecha. No se usó el total publicado de 1,001.8 Mm³ ni las capacidades inconsistentes entre páginas."
+    ]
+  },
+  "operationalEvents": [
+    {
+      "id": "conagua-announced-transfer-2026-11-10",
+      "type": "announced_transfer",
+      "publishedAt": "2026-11-10",
+      "startDateAnnounced": "2026-11-10",
+      "areaId": "el-cuchillo",
+      "destination": "Presa Marte R. Gómez, Tamaulipas",
+      "announcedVolumeHm3": 160,
+      "executedVolumeHm3": null,
+      "incorporatedInForecast": false,
+      "updatesStorageObservation": false,
+      "sourceTitle": "CONAGUA · Comunicado de Prensa 155-26",
+      "sourceUrl": "https://www.gob.mx/conagua/prensa/la-comision-nacional-del-agua-informa-sobre-el-trasvase-de-la-presa-el-cuchillo-a-la-presa-marte-r-gomez",
+      "summary": "CONAGUA anunció un trasvase autorizado de 160 millones de m³ desde El Cuchillo hacia Marte R. Gómez, previsto a partir del 10 de noviembre de 2026.",
+      "verificationMethod": "Contenido indexado de la página oficial de CONAGUA, contrastado con su archivo oficial de prensa. La apertura directa del comunicado devolvió HTTP 403; no se descargó ni verificó visualmente un PDF.",
+      "limitations": [
+        "El comunicado no proporciona un nuevo volumen almacenado en las tres presas.",
+        "El volumen autorizado no confirma cuánto se ejecutó ni su distribución diaria.",
+        "No se resta automáticamente del almacenamiento ni se incorpora a la predicción de persistencia o los escenarios históricos."
+      ]
+    }
+  ],
+  "searchLimitations": [
+    "El monitor SINA/CONAGUA no pudo consultarse con esta herramienta; el acceso falló o agotó el tiempo de respuesta.",
+    "Se encontraron noticias con cifras atribuidas a CONAGUA posteriores al 3 de noviembre, pero no se pudo verificar su reporte primario. No se incorporaron como observaciones oficiales."
+  ]
+}

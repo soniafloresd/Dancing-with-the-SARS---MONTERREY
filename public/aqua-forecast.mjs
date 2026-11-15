@@ -3,7 +3,7 @@ import { labelDate, number, timestamp, selectionEnd, safeUrl, escapeHtml as e } 
 const DAY = 86400000;
 export const FORECAST_AREAS = [{ id: 'cerro-prieto', name: 'Cerro Prieto' }, { id: 'la-boca', name: 'La Boca' }, { id: 'el-cuchillo', name: 'El Cuchillo' }];
 const HORIZONS = [30, 60, 90];
-const SCENARIOS = { persistence: 'Sin cambio', historical_low: 'Cambio histórico menor', historical_high: 'Cambio histórico mayor' };
+const SCENARIOS = { persistence: 'Predicción base', historical_low: 'Cambio histórico menor', historical_high: 'Cambio histórico mayor' };
 const observed = row => row.variable === 'storage' && row.unit === 'hm3' && row.quality === 'observed' && Number.isFinite(row.value) && row.value >= 0;
 const monthIndex = date => Number(date.slice(0, 4)) * 12 + Number(date.slice(5, 7)) - 1;
 const mean = values => values.length ? values.reduce((a, b) => a + b, 0) / values.length : null;
@@ -108,7 +108,7 @@ export function latestOfficialSnapshot(rows, cutoffDate) {
   return { records, date: samePeriod ? records[0].date : null, total: samePeriod ? records.reduce((sum, row) => sum + row.value, 0) : null };
 }
 
-export function createForecast(container, { storage = { observations: [], sources: [] }, weather = null, forecastData = {}, selectedDate, currentDate = new Date().toISOString().slice(0, 10), onChange = () => {} } = {}) {
+export function createForecast(container, { storage = { observations: [], sources: [] }, weather = null, forecastData = {}, officialContext = {}, selectedDate, currentDate = new Date().toISOString().slice(0, 10), onChange = () => {} } = {}) {
   if (!container) throw new Error('Forecast requires a container');
   const id = `aq-forecast-${++instance}`;
   const currentOrigin = forecastDay(currentDate) ?? new Date().toISOString().slice(0, 10);
@@ -133,8 +133,13 @@ export function createForecast(container, { storage = { observations: [], source
     const daily = forecastData.weather?.areas?.find(area => area.areaId === selected.reservoirId)?.daily ?? [];
     const week = daily.slice(0, 7);
     const rainfall = week.length === 7 && week.every(row => Number.isFinite(row.precipitation)) ? week.reduce((sum, row) => sum + row.precipitation, 0) : null;
-    const projection = projectStorage(rows, selected);
-    state = { ...projection, mode, consultationDate: currentOrigin,
+    let projection = projectStorage(rows, selected);
+    const usedReferenceFallback = Number.isFinite(projection.baselineStorage) && !Number.isFinite(projection.projectedStorage);
+    if (usedReferenceFallback) {
+      selected.scenario = 'persistence';
+      projection = projectStorage(rows, selected);
+    }
+    state = { ...projection, mode, usedReferenceFallback, consultationDate: currentOrigin,
       observationAgeDays: projection.storageDate ? Math.floor((timestamp(currentOrigin) - timestamp(projection.storageDate)) / DAY) : null,
       targetHasPassed: mode === 'current' && Boolean(projection.targetDate && projection.targetDate < currentOrigin),
       weatherIssuedAt: forecastData.weather?.modelRunAt ?? null,
@@ -147,6 +152,10 @@ export function createForecast(container, { storage = { observations: [], source
     const exactScore = forecastData.backtest?.exactDaily?.find(row => row.areaId === selected.reservoirId && row.horizonDays === selected.horizon);
     const anchorText = state.storageDate ? `${labelDate(state.storageDate)}${state.storageGranularity === 'month' ? ' · día no especificado' : ''}` : 'Sin registro observado anterior';
     const selectedName = FORECAST_AREAS.find(area => area.id === selected.reservoirId)?.name ?? '';
+    const anchorRecord = rows.find(row => observed(row) && row.areaId === selected.reservoirId && row.date === state.storageDate);
+    const anchorSource = sources.find(source => source.id === anchorRecord?.sourceId);
+    const availableScenarios = Object.entries(SCENARIOS).filter(([key]) => key === 'persistence' || Number.isFinite(projectStorage(rows, { ...selected, scenario: key }).projectedStorage));
+    const operationalEvents = mode === 'current' ? (officialContext.operationalEvents ?? []).filter(event => event.areaId === selected.reservoirId && event.type === 'announced_transfer' && event.publishedAt?.slice(0, 10) <= currentOrigin && event.publishedAt?.slice(0, 10) >= (state.storageDate ?? '') && Number.isFinite(event.announcedVolumeHm3) && safeUrl(event.sourceUrl)) : [];
     const hasBase = Number.isFinite(state.baselineStorage), hasProjection = Number.isFinite(state.projectedStorage);
     const delta = hasBase && hasProjection ? state.projectedStorage - state.baselineStorage : null;
     const trend = delta === null ? 'Información insuficiente' : delta < 0 ? 'Bajarían en este escenario' : delta > 0 ? 'Subirían en este escenario' : 'Se mantendrían sin cambio';
@@ -155,15 +164,18 @@ export function createForecast(container, { storage = { observations: [], source
       ? `Al ${e(labelDate(snapshot.date))}, las tres presas registraban <b>${number(snapshot.total, 1)} hm³</b>${snapshotSources.length ? ` según ${snapshotSources.map(shortLink).filter(Boolean).join(' y ')}` : ''}.`
       : 'No hay un corte completo y de la misma fecha de las tres presas para sumar sus reservas.';
     const scenarioText = hasProjection
-      ? `Para ${e(selectedName)}, ${selected.scenario === 'persistence' ? 'mantener ese volumen daría' : 'aplicar cambios mensuales históricos daría'} <b>${number(state.projectedStorage, 1)} hm³ a ${selected.horizon} días de su registro</b>.`
+      ? `Para ${e(selectedName)}, ${selected.scenario === 'persistence' ? 'la predicción base es' : 'aplicar cambios mensuales históricos daría'} <b>${number(state.projectedStorage, 1)} hm³ a ${selected.horizon} días ${mode === 'current' ? 'de su registro' : 'del corte histórico'}</b>.${selected.scenario === 'persistence' ? ' Es una referencia que mantiene el volumen observado; no incorpora operación ni lluvia.' : ''}`
       : `No hay información suficiente para cuantificar este escenario de ${e(selectedName)} a ${selected.horizon} días.`;
-    const controls = `<div class="aq-forecast-controls"><label>Presa<select data-forecast-control="reservoir">${FORECAST_AREAS.map(area => `<option value="${area.id}" ${area.id === selected.reservoirId ? 'selected' : ''}>${area.name}</option>`).join('')}</select></label><label>Horizonte<select data-forecast-control="horizon">${HORIZONS.map(days => `<option value="${days}" ${days === selected.horizon ? 'selected' : ''}>${days} días</option>`).join('')}</select></label><label>Escenario<select data-forecast-control="scenario">${Object.entries(SCENARIOS).map(([key, label]) => `<option value="${key}" ${key === selected.scenario ? 'selected' : ''}>${label}</option>`).join('')}</select></label></div>`;
-    container.innerHTML = `<section class="aq-forecast" aria-labelledby="${id}-title"><header><h3 id="${id}-title">Reservas superficiales</h3><span class="aq-forecast-badge">Análisis exploratorio</span></header>
+    const controls = `<div class="aq-forecast-controls"><label>Presa<select data-forecast-control="reservoir">${FORECAST_AREAS.map(area => `<option value="${area.id}" ${area.id === selected.reservoirId ? 'selected' : ''}>${area.name}</option>`).join('')}</select></label><label>Horizonte<select data-forecast-control="horizon">${HORIZONS.map(days => `<option value="${days}" ${days === selected.horizon ? 'selected' : ''}>${days} días</option>`).join('')}</select></label><label>Modelo o escenario<select data-forecast-control="scenario">${availableScenarios.map(([key, label]) => `<option value="${key}" ${key === selected.scenario ? 'selected' : ''}>${label}</option>`).join('')}</select></label></div>`;
+    container.innerHTML = `<section class="aq-forecast" aria-labelledby="${id}-title"><header><h3 id="${id}-title">Predicción de almacenamiento</h3><span class="aq-forecast-badge">Modelo exploratorio</span></header>
       <div class="aq-forecast-modes" role="group" aria-label="Tipo de exploración">${[['current', 'Pronóstico actual'], ['historical', 'Exploración histórica']].map(([key, label]) => `<button type="button" data-forecast-mode="${key}" aria-pressed="${mode === key}">${label}</button>`).join('')}</div>
       <p class="aq-forecast-mode-note">${mode === 'current' ? 'Partimos del último registro oficial incluido de cada presa. El horizonte cuenta desde su fecha, aunque cambies el año del mapa.' : 'Exploración del pasado: usamos solo los registros anteriores al corte elegido.'}</p>
       ${mode === 'historical' ? `<label class="aq-forecast-date">Fecha de corte histórica<input type="date" data-forecast-control="date" value="${e(historicalOrigin)}" max="${currentOrigin}"></label>` : ''}${controls}
-      <div class="aq-forecast-main" aria-live="polite"><div class="aq-forecast-results"><article><span>Último registro · ${e(selectedName)}</span><strong>${hasBase ? `${number(state.baselineStorage, 1)} <small>hm³</small>` : 'Sin registro'}</strong><p data-forecast-anchor>${e(anchorText)}</p></article><article class="aq-forecast-result"><span>${e(trend)}</span><strong data-forecast-value>${hasProjection ? `${number(state.projectedStorage, 1)} <small>hm³</small>` : 'Sin estimación'}</strong><p>A ${selected.horizon} días ${mode === 'current' ? 'del registro' : 'del corte'} · ${e(labelDate(state.targetDate))}</p></article></div>
+      <div class="aq-forecast-main" aria-live="polite"><div class="aq-forecast-results"><article><span>Último registro · ${e(selectedName)}</span><strong>${hasBase ? `${number(state.baselineStorage, 1)} <small>hm³</small>` : 'Sin registro'}</strong><p data-forecast-anchor>${e(anchorText)}</p>${anchorSource ? `<p class="aq-forecast-record-source" data-forecast-record-source>Dato oficial · ${shortLink(anchorSource)}</p>` : ''}</article><article class="aq-forecast-result"><span data-forecast-prediction-label>${selected.scenario === 'persistence' ? `Predicción base a ${selected.horizon} días` : e(trend)}</span><strong data-forecast-value>${hasProjection ? `${number(state.projectedStorage, 1)} <small>hm³</small>` : 'Sin estimación'}</strong><p>A ${selected.horizon} días ${mode === 'current' ? 'del registro' : 'del corte'} · ${e(labelDate(state.targetDate))}</p></article></div>
       <p class="aq-forecast-confidence" data-forecast-uncertainty>${!hasBase ? 'Sin registro observado previo.' : !hasProjection ? 'Datos históricos insuficientes para este escenario.' : 'Confianza no estimada · no es un pronóstico validado.'}</p></div>
+      ${usedReferenceFallback ? '<p class="aq-forecast-stale" data-forecast-fallback>Este período no tiene suficientes cambios mensuales. Usamos la predicción base con el último registro oficial disponible para ese corte.</p>' : ''}
+      ${mode === 'historical' && !hasBase && latestSnapshot.records.some(row => row?.areaId === selected.reservoirId) ? '<button class="aq-forecast-recover" type="button" data-forecast-mode="current" data-forecast-current-recovery>Ver predicción con datos oficiales recientes</button>' : ''}
+      ${operationalEvents.map(event => `<p class="aq-forecast-stale" data-forecast-operation>CONAGUA anunció un trasvase de ${number(event.announcedVolumeHm3, 0)} hm³ desde El Cuchillo el ${e(labelDate(event.publishedAt.slice(0, 10)))}. Esta predicción no incorpora ese cambio operativo; no conocemos aquí el volumen ejecutado. <a href="${e(safeUrl(event.sourceUrl))}" target="_blank" rel="noopener noreferrer">Comunicado oficial ↗</a></p>`).join('')}
       <p class="aq-forecast-answer" data-forecast-summary>${reservesText} ${scenarioText} Faltan demanda, operación y otras fuentes para saber si alcanzará para toda Monterrey. Consulta avisos oficiales y cuida el agua.</p>
       ${state.targetHasPassed ? '<p class="aq-forecast-stale" data-forecast-stale>Esta fecha objetivo ya pasó. Necesitamos registros más recientes para explorar el futuro desde hoy.</p>' : ''}
       <p class="aq-forecast-origin">${mode === 'current' ? `Consulta: ${e(labelDate(currentOrigin))}. ${state.observationAgeDays === null ? 'No hay registro observado disponible.' : `Registro de hace ${state.observationAgeDays} días; no es una medición en tiempo real.`}` : `Origen histórico: ${e(labelDate(state.forecastOrigin))}. ${state.inputAgeDays === null ? '' : `La base es de ${state.inputAgeDays} días antes.`}`}${state.storageGranularity === 'month' ? ' Días contados desde el cierre usado para ordenar el mes; el día de medición es desconocido.' : ''}</p>

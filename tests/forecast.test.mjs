@@ -196,3 +196,54 @@ test('each current scenario starts at its own actual observation, not at another
   assert.equal(ui.getState().targetDate, '2026-11-11');
   assert.equal(ui.getState().targetHasPassed, true);
 });
+
+test('each reservoir has a numeric reference prediction at all horizons from its latest government record', t => {
+  const f = domFixture(t);
+  const ui = f.mount({ storage, forecastData: artifact, selectedDate: '1995', currentDate: '2026-11-15' });
+  for (const [areaId, value] of [['la-boca',38.701],['cerro-prieto',248.947],['el-cuchillo',714.228]]) {
+    ui.setReservoir(areaId);
+    for (const horizon of [30,60,90]) {
+      f.change('[data-forecast-control="horizon"]', String(horizon));
+      assert.equal(ui.getState().projectedStorage, value);
+      assert.equal(ui.getState().storageDate, '2026-11-03');
+      assert.equal(ui.getState().scenario, 'persistence');
+      assert.match(f.query('[data-forecast-prediction-label]').textContent, new RegExp(`Predicción base a ${horizon} días`));
+      assert.match(f.query('[data-forecast-record-source] a').href, /^https:\/\/ayd\.sadm\.gob\.mx\//);
+      assert.doesNotMatch(f.query('[data-forecast-value]').textContent, /Sin estimación|—/);
+      assert.match(f.query('[data-forecast-summary]').textContent, /mantiene el volumen observado/);
+    }
+  }
+});
+
+test('a historical period with too few changes keeps an explicit baseline prediction and can recover from an absent record', t => {
+  const f = domFixture(t);
+  const ui = f.mount({ storage, forecastData: artifact, selectedDate: '2021-11', currentDate: '2026-11-15' });
+  f.change('[data-forecast-control="scenario"]', 'historical_high');
+  f.query('[data-forecast-mode="historical"]').click();
+  assert.equal(ui.getState().scenario, 'persistence');
+  assert.equal(ui.getState().projectedStorage, ui.getState().baselineStorage);
+  assert.equal(ui.getState().usedReferenceFallback, true);
+  assert.ok(f.query('[data-forecast-fallback]'));
+  assert.equal(f.query('[data-forecast-control="scenario"]').options.length, 1);
+  assert.match(f.query('[data-forecast-summary]').textContent, /del corte histórico/);
+  ui.setDate('1995-01-01');
+  assert.equal(ui.getState().projectedStorage, null, 'No current government observation is relabeled as historical');
+  f.query('[data-forecast-current-recovery]').click();
+  assert.equal(ui.getState().mode, 'current');
+  assert.equal(ui.getState().projectedStorage, 38.701);
+  assert.equal(ui.getState().storageDate, '2026-11-03');
+});
+
+test('the official transfer announcement is disclosed without subtracting an unverified executed volume', async t => {
+  const officialContext = await read('../public/data/forecast/official-context.json');
+  const f = domFixture(t);
+  const ui = f.mount({ storage, forecastData: artifact, officialContext, selectedDate: '2022-06', currentDate: '2026-11-15' });
+  assert.equal(f.query('[data-forecast-operation]'), null);
+  ui.setReservoir('el-cuchillo');
+  assert.equal(ui.getState().projectedStorage, 714.228);
+  assert.match(f.query('[data-forecast-operation]').textContent, /160 hm³.*no conocemos aquí el volumen ejecutado/);
+  assert.match(f.query('[data-forecast-operation] a').href, /gob\.mx\/conagua\/prensa\//);
+  assert.equal(officialContext.operationalEvents[0].executedVolumeHm3, null);
+  f.query('[data-forecast-mode="historical"]').click();
+  assert.equal(f.query('[data-forecast-operation]'), null, 'The future announcement must not influence a 2022 exploration');
+});

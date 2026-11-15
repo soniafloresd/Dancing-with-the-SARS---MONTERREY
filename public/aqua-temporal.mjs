@@ -1,35 +1,39 @@
-import { timestamp, selectionEnd, labelDate, qualityLabel, latestAt, latestLayerAt } from './aqua-data.mjs';
+import { timestamp, selectionEnd, labelDate, qualityLabel, safeUrl } from './aqua-data.mjs';
 
-// A radar acquisition can be retained within the selected calendar year only.
-// An empty year must never inherit a water mask or acquisition from another year.
-// GHSL epochs and official storage keep their own, independent selection rules.
+// Maps display acquisitions only at their published date. Daily callers can
+// address a real UTC acquisition day; arbitrary years/months never inherit it.
+const matchesAcquisition = (published, requested) => published === requested || (/^\d{4}-\d{2}-\d{2}$/.test(requested) && published.slice(0,10) === requested);
 export function radarAt(observations, areaId, date) {
-  const row = latestAt(observations, areaId, 'surface_water_area', date);
-  return row?.date.slice(0, 4) === date.slice(0, 4) ? row : null;
+  return observations.find(row => row.areaId === areaId && row.variable === 'surface_water_area' && matchesAcquisition(row.date,date)) ?? null;
 }
 export function radarLayerAt(layers, areaId, date) {
-  const row = latestLayerAt(layers, areaId, date);
-  return row?.date.slice(0, 4) === date.slice(0, 4) ? row : null;
+  return layers.find(row => row.areaId === areaId && matchesAcquisition(row.date,date)) ?? null;
 }
 export function radarAbsenceMessage(rows, areaId, date) {
   const hasYear = rows.some(row => row.areaId === areaId && row.date?.startsWith(date.slice(0, 4)));
-  return hasYear ? 'No tenemos una observación radar anterior a esta fecha en este año.' : 'No tenemos una observación radar para este año.';
+  return hasYear ? 'No tenemos una observación radar para esta fecha.' : 'No tenemos una observación radar para este año.';
 }
 
-export const FIRST_YEAR = 1975;
 export const todayUTC = () => new Date().toISOString().slice(0, 10);
-export function calendarYears(today = todayUTC()) {
-  return Array.from({ length: Number(today.slice(0, 4)) - FIRST_YEAR + 1 }, (_, i) => String(FIRST_YEAR + i));
+export function observationCatalog({mode, areaId, sar, nisar, urban, storage}) {
+  let rows;
+  if (mode === 'radar') rows = (sar?.observations ?? []).filter(row => row.areaId === areaId && row.variable === 'surface_water_area' && safeUrl(row.assets?.radarImage));
+  else if (mode === 'nisar') rows = (nisar?.layers ?? []).filter(row => row.areaId === areaId && safeUrl(row.url));
+  else if (mode === 'urban') rows = (urban?.observations ?? []).filter(row => row.areaId === 'monterrey' && row.variable === 'built_up_area' && Number.isFinite(row.value) && (urban.layers ?? []).some(layer => layer.date === row.date && (layer.role === 'built_up_surface' || layer.id?.startsWith('ghsl-built-')) && safeUrl(layer.url)));
+  else if (mode === 'storage') rows = (storage?.observations ?? []).filter(row => row.areaId === areaId && row.variable === 'storage' && Number.isFinite(row.value) && ['observed','estimated'].includes(row.quality));
+  else rows = [];
+  rows = rows.filter(row => Number.isFinite(timestamp(row))).sort((a,b)=>timestamp(a)-timestamp(b));
+  const dates = [...new Set(rows.map(row=>row.date))];
+  return {rows,dates,years:[...new Set(dates.map(date=>date.slice(0,4)))]};
 }
-export function calendarMonths(year, today = todayUTC()) {
-  const count = Number(year) === Number(today.slice(0, 4)) ? Number(today.slice(5, 7)) : 12;
-  return Array.from({ length: count }, (_, i) => `${year}-${String(i + 1).padStart(2, '0')}`);
+export function availableSelection(dates, preferred) {
+  if (dates.includes(preferred)) return preferred;
+  // Layer changes may retain an available epoch/year, never invent a new date.
+  const inYear = dates.filter(date=>date.slice(0,4) === preferred?.slice(0,4));
+  return inYear.at(-1) ?? dates.at(-1) ?? '';
 }
 export function effectiveDate(requested, today = todayUTC()) {
   return selectionEnd(requested) > selectionEnd(today) ? today : requested;
-}
-export function availableDays(rows, year) {
-  return [...new Set(rows.filter(row => row.date?.startsWith(String(year)) && row.date.length >= 10).map(row => row.date.slice(0, 10)))].sort();
 }
 export function coverageState(row, requested, today = todayUTC()) {
   if (!row) return { status: 'unavailable', label: 'Sin observación anterior', date: null, ageDays: null };

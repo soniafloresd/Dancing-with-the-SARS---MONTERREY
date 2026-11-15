@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "verifiedOn": "2026-11-15",
+  "title": "Población censal del municipio de Monterrey",
+  "geography": {
+    "id": "19039",
+    "name": "Municipio de Monterrey",
+    "state": "Nuevo León",
+    "level": "municipality",
+    "scopeNote": "Municipio de Monterrey según cada censo. No es la zona metropolitana ni el rectángulo GHSL; no se ha realizado una armonización cartográfica entre censos."
+  },
+  "scenario": {
+    "defaultLitresPerPersonPerDay": 100,
+    "defaultBasis": "Punto de partida ilustrativo elegido por el proyecto, editable; no es consumo medido, dotación oficial ni recomendación de salud.",
+    "yearLengthDays": 365,
+    "litresPerCubicHectometre": 1000000000,
+    "annualFormula": "population * litresPerPersonPerDay * 365 / 1000000000"
+  },
+  "sources": [
+    {
+      "id": "inegi-census-1990-nl",
+      "provider": "INEGI",
+      "title": "Nuevo León: perfil sociodemográfico. XI Censo General de Población y Vivienda 1990",
+      "url": "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/historicos/1290/702825416706/702825416706_1.pdf#page=18",
+      "locator": "Cuadro 1.2, Distribución de la población total por municipio, 1970–1990; fila 039 Monterrey, columna 1990.",
+      "publication": "Primera edición julio de 1991; reimpresión septiembre de 1992.",
+      "verification": "Tabla indexada del PDF oficial, contrastada con la tabla de población municipal de DATA Nuevo León. No se atribuye verificación visual del PDF."
+    },
+    {
+      "id": "inegi-census-2000-nl",
+      "provider": "INEGI",
+      "title": "XII Censo General de Población y Vivienda 2000. Tabulados básicos de Nuevo León",
+      "url": "https://www.inegi.org.mx/contenidos/programas/ccpv/2000/tabulados/CPyV2000_NL_Poblacion.pdf#page=78",
+      "locator": "Página 78 del PDF, Población 3, Parte 1; fila 039 Monterrey, población total municipal.",
+      "verification": "Texto de la tabla oficial. El total municipal 1,110,997 se distingue del subtotal de la localidad de un millón o más, 1,110,909."
+    },
+    {
+      "id": "inegi-census-2010-nl",
+      "provider": "INEGI",
+      "title": "Principales resultados del Censo de Población y Vivienda 2010. Nuevo León",
+      "url": "https://www.inegi.org.mx/contenidos/productos/prod_serv/contenidos/espanol/bvinegi/productos/censos/poblacion/2010/princi_result/nl/19_principales_resultados_cpv2010.pdf#page=11",
+      "locator": "Página 11 del PDF, página impresa 3; Municipios con mayor y menor población: Monterrey.",
+      "verification": "Valor y municipio contrastados en el texto del PDF oficial y en DATA Nuevo León."
+    },
+    {
+      "id": "inegi-census-2020-nl",
+      "provider": "INEGI",
+      "title": "Resultados del Censo de Población y Vivienda 2020, Nuevo León. Comunicado 40/21",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2021/EstSociodemo/ResultCenso2020_NL.pdf#page=2",
+      "publishedOn": "2021-01-26",
+      "locator": "Página 2: población del municipio de Monterrey.",
+      "verification": "Total municipal explícito en el texto del comunicado oficial."
+    },
+    {
+      "id": "data-nl-census-crosscheck",
+      "provider": "Gobierno de Nuevo León, Secretaría de Economía; datos de INEGI",
+      "title": "Población total y por municipio · contraste de transcripción",
+      "url": "https://datos.nl.gob.mx/n-l-poblacion-total-y-por-municipio/",
+      "locator": "Columna Monterrey; filas 1990, 2000, 2010 y 2020."
+    }
+  ],
+  "observations": [
+    { "year": 1990, "population": 1069238, "unit": "persons", "geographyId": "19039", "kind": "census_published_total", "sourceId": "inegi-census-1990-nl" },
+    { "year": 2000, "population": 1110997, "unit": "persons", "geographyId": "19039", "kind": "census_published_total", "sourceId": "inegi-census-2000-nl" },
+    { "year": 2010, "population": 1135550, "unit": "persons", "geographyId": "19039", "kind": "census_published_total", "sourceId": "inegi-census-2010-nl" },
+    { "year": 2020, "population": 1142994, "unit": "persons", "geographyId": "19039", "kind": "census_published_total", "sourceId": "inegi-census-2020-nl" }
+  ],
+  "limitations": [
+    "Solo se incluyen cuatro censos decenales verificados; no es una serie anual ni una estimación de la población actual.",
+    "Los totales conservan los tratamientos oficiales de cada censo. No se interpolan años ni se armonizan límites históricos.",
+    "El consumo por persona es un supuesto uniforme editable aplicado a todos los años; no se dispone aquí de una serie histórica de consumo doméstico medido.",
+    "La demanda calculada es un escenario doméstico de 365 días, no una medición del consumo total ni de las extracciones de la red.",
+    "No incluye industria, comercio, agricultura, pérdidas de distribución, población flotante ni variación estacional.",
+    "No se compara este flujo anual con el volumen puntual de las presas para afirmar suficiencia o días de abasto. Faltan aportaciones, operación, demanda total y otras fuentes."
+  ]
+}

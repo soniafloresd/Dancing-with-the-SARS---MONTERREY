@@ -1,4 +1,4 @@
-import { latestAt, escapeHtml, safeUrl } from './aqua-data.mjs';
+import { escapeHtml, safeUrl } from './aqua-data.mjs';
 import { radarAt, radarLayerAt } from './aqua-temporal.mjs';
 
 const NASA_CONTEXT_DATE = '2026-11-04';
@@ -81,7 +81,7 @@ export function createAquaMap(element, { reservoirs, onSelect, onError = () => {
   function addImage(url, bounds, pane, opacity = 1) {
     if (!url || !bounds) return;
     const image = L.imageOverlay(url, bounds, { pane, opacity, interactive: false, crossOrigin: true });
-    image.on('error', () => onError('No se pudo cargar una imagen local. Recarga la página o consulta el registro de evidencia.'));
+    image.on('error', () => { image.setOpacity(0); onError('No se pudo cargar una imagen local. Recarga la página o consulta el registro de evidencia.'); });
     image.addTo(groups[pane]);
   }
 
@@ -152,7 +152,7 @@ export function createAquaMap(element, { reservoirs, onSelect, onError = () => {
       if (!isCurrentImage()) return;
       const element = image.getElement();
       if (!element?.naturalWidth || !element?.naturalHeight) { failUrban(record, 'empty_image'); return; }
-      clearUrbanTimers(record); record.status = 'ready'; image.setOpacity(.88); clip(); reportUrban();
+      clearUrbanTimers(record); record.status = 'ready'; image.setOpacity(.65); clip(); reportUrban();
     };
     image.on('load', loaded);
     image.on('error', () => { if (isCurrentImage()) failUrban(record, 'image_error'); });
@@ -194,8 +194,9 @@ export function createAquaMap(element, { reservoirs, onSelect, onError = () => {
   async function renderSar(observation, side, options, ticket) {
     if (!observation) return;
     const assets = observation.assets ?? {};
-    if (options.radar) addImage(assets.radarImage, assets.bounds, `${side}Radar`, .95);
-    if (!options.water || !Number.isFinite(observation.value) || ['failed_quality', 'unavailable'].includes(observation.quality) || !assets.maskGeojson) return;
+    const hasMask=Number.isFinite(observation.value) && !['failed_quality','unavailable'].includes(observation.quality) && assets.maskGeojson;
+    if (options.radar || (options.water && !hasMask)) addImage(assets.radarImage, assets.bounds, `${side}Radar`, .95);
+    if (!options.water || !hasMask) return;
     const geojson = await geometry(assets.maskGeojson);
     if (ticket !== generation) return;
     const pane = `${side}Water`;
@@ -223,24 +224,24 @@ export function createAquaMap(element, { reservoirs, onSelect, onError = () => {
       groups.optical.clearLayers(); opticalKey = nextOpticalKey;
       for (const layer of optical) addImage(layer.url, layer.bounds, 'optical');
     }
-    const observation = layers.urban && latestAt(urban.observations, 'monterrey', 'built_up_area', date);
+    const observation = layers.urban && urban.observations.find(row=>row.areaId==='monterrey' && row.variable==='built_up_area' && row.date===date);
     const built = observation && urban.layers.find(item => isBuilt(item) && item.date === observation.date);
-    const beforeObservation = urbanComparison && layers.urban && beforeDate && latestAt(urban.observations, 'monterrey', 'built_up_area', beforeDate);
+    const beforeObservation = urbanComparison && layers.urban && beforeDate && urban.observations.find(row=>row.areaId==='monterrey' && row.variable==='built_up_area' && row.date===beforeDate);
     const beforeBuilt = beforeObservation && urban.layers.find(item => isBuilt(item) && item.date === beforeObservation.date);
     syncUrban({ enabled: Boolean(layers.urban), date, beforeDate, compare: Boolean(urbanComparison), after: built || null, before: beforeBuilt || null });
-    const browse = layers.nisar && !urbanComparison ? reservoirs.map(area => radarLayerAt(nisar.layers, area.id, date)).filter(Boolean) : [];
+    const browse = layers.nisar && !urbanComparison ? [radarLayerAt(nisar.layers, selected, date)].filter(Boolean) : [];
     const nextNisarKey = browse.map(layer => layer.url).join('|');
     if (nextNisarKey !== nisarKey) {
       groups.nisar.clearLayers(); nisarKey = nextNisarKey;
       for (const layer of browse) addImage(layer.url, layer.bounds, 'nisar');
     }
-    const nextSarKey = [sar.generatedAt, date, beforeDate, waterComparison, sarOptions.water, sarOptions.radar].join('|');
+    const nextSarKey = [sar.generatedAt, selected, date, beforeDate, waterComparison, sarOptions.water, sarOptions.radar].join('|');
     if (nextSarKey === sarKey) { clip(); return; }
     sarKey = nextSarKey;
     const ticket = ++generation;
     for (const name of ['beforeRadar', 'afterRadar', 'beforeWater', 'afterWater']) groups[name].clearLayers();
     const tasks = [];
-    for (const reservoir of reservoirs) {
+    for (const reservoir of reservoirs.filter(area=>area.id===selected)) {
       tasks.push(renderSar(radarAt(sar.observations, reservoir.id, date), 'after', sarOptions, ticket));
       if (waterComparison && beforeDate) tasks.push(renderSar(radarAt(sar.observations, reservoir.id, beforeDate), 'before', sarOptions, ticket));
     }

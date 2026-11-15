@@ -49,6 +49,33 @@
       "verifiedOn": "2026-11-15",
       "evidence": "Weather Forecast API documents numerical forecasts up to 16 days, daily precipitation, temperature and relative humidity. Actual request URL, response and retrieval timestamp are preserved under /data/forecast/.",
       "scope": "A point-model forecast is context, not observed rainfall or basin inflow. Model issuance time is not supplied by the stored response."
+    },
+    {
+      "id": "fao-irrigation-maintenance",
+      "title": "FAO · mantenimiento y uniformidad del riego por goteo",
+      "url": "https://www.fao.org/4/W3094E/w3094e05.htm",
+      "provider": "Food and Agriculture Organization of the United Nations",
+      "verifiedOn": "2026-11-15",
+      "evidence": "Official Chapter 4, Small-scale irrigation for arid zones, full-system drip and simplified drip sections: inspect damaged lines and blocked emitters; compare discharge over time and application uniformity; match applications to crop stage and weather. Sprinkling and dripping differ in their sensitivity to wind.",
+      "scope": "General inspection and monitoring for relevant irrigation systems; no farm-specific pressure, chemical maintenance, dose or irrigation schedule is prescribed."
+    },
+    {
+      "id": "fao-mulch",
+      "title": "FAO 56 · acolchado y evaporación del suelo",
+      "url": "https://www.fao.org/4/x0490e/x0490e0g.htm",
+      "provider": "Food and Agriculture Organization of the United Nations",
+      "verifiedOn": "2026-11-15",
+      "evidence": "Official FAO 56 Chapter 10, Effects of surface mulches and Organic mulches: soil evaporation changes with cover, material and crop practices; precise effects require local measurements.",
+      "scope": "Conditional consideration of compatible mulch or crop residue; no universal saving percentage or reduction in crop water demand is promised."
+    },
+    {
+      "id": "agricultura-water-care",
+      "title": "Agricultura · fugas y horarios de riego",
+      "url": "https://www.gob.mx/agricultura/articulos/agua-que-alimenta-cuidar-el-recurso-es-cuidar-nuestras-cosechas?idiom=es",
+      "provider": "Secretaría de Agricultura y Desarrollo Rural, Gobierno de México",
+      "verifiedOn": "2026-11-15",
+      "evidence": "Indexed text of the official Agricultura article, Cada gota cuenta: check and repair leaks, prefer cooler irrigation hours, and consider crop needs. Direct page retrieval returned HTTP 403; no full-page or visual inspection is claimed.",
+      "scope": "General educational maintenance and evaporative-loss guidance, conditioned in the app on crop and irrigation system. No quantified savings, restrictions or allocation claim is adopted."
     }
   ]
 }
