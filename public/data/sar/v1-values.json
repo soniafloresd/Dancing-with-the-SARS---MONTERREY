@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-15T11:15:32.669679Z",
+  "algorithm": "constrained-edge-otsu-v1",
+  "purpose": "Audit preservation of first experimental candidate masks before dominant-component filtering.",
+  "preservationMethod": "Reconstructed exactly from unchanged cached RTC windows using the unchanged recorded v1/v2 threshold and prefilter parameters; original numeric candidate counts verified against v2 before-filter counts.",
+  "observations": [
+    {
+      "id": "cerro-prieto-s1-2022-01-09",
+      "date": "2022-01-09T00:42:22.434662Z",
+      "sourceId": "pc-S1A_IW_GRDH_1SDV_20220109T004209_20220109T004234_041377_04EB61_rtc",
+      "quality": "processed_unvalidated",
+      "value": 7.9682,
+      "unit": "km2",
+      "candidateAreaKm2": 7.9682,
+      "thresholdDb": -14.046883583068848,
+      "histogramSeparation": 0.6788272857666016,
+      "medianFilterPixels": 3,
+      "initialThresholdDb": -16,
+      "edgeBufferMeters": 150,
+      "minimumComponentPixels": 9,
+      "sourceProductId": "S1A_IW_GRDH_1SDV_20220109T004209_20220109T004234_041377_04EB61_rtc",
+      "unsignedAssetUrls": {
+        "vv": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2022/1/9/IW/DV/S1A_IW_GRDH_1SDV_20220109T004209_20220109T004234_041377_04EB61_3929/measurement/iw-vv.rtc.tiff",
+        "vh": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2022/1/9/IW/DV/S1A_IW_GRDH_1SDV_20220109T004209_20220109T004234_041377_04EB61_3929/measurement/iw-vh.rtc.tiff"
+      },
+      "archivedMaskPath": "cache/v1-original-masks/cerro-prieto-s1-2022-01-09-v1-mask.tif",
+      "archivedMaskSha256": "f89544eaa9e7d14c9a2e339ebe05f8f5cd00474844809c3cda1b9a2a2bbc8749"
+    },
+    {
+      "id": "el-cuchillo-s1-2022-01-09",
+      "date": "2022-01-09T00:42:22.434662Z",
+      "sourceId": "pc-S1A_IW_GRDH_1SDV_20220109T004209_20220109T004234_041377_04EB61_rtc",
+      "quality": "processed_unvalidated",
+      "value": 83.7457,
+      "unit": "km2",
+      "candidateAreaKm2": 83.7457,
+      "thresholdDb": -16.711116790771484,
+      "histogramSeparation": 0.7503432631492615,
+      "medianFilterPixels": 3,
+      "initialThresholdDb": -16,
+      "edgeBufferMeters": 150,
+      "minimumComponentPixels": 9,
+      "sourceProductId": "S1A_IW_GRDH_1SDV_20220109T004209_20220109T004234_041377_04EB61_rtc",
+      "unsignedAssetUrls": {
+        "vv": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2022/1/9/IW/DV/S1A_IW_GRDH_1SDV_20220109T004209_20220109T004234_041377_04EB61_3929/measurement/iw-vv.rtc.tiff",
+        "vh": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2022/1/9/IW/DV/S1A_IW_GRDH_1SDV_20220109T004209_20220109T004234_041377_04EB61_3929/measurement/iw-vh.rtc.tiff"
+      },
+      "archivedMaskPath": "cache/v1-original-masks/el-cuchillo-s1-2022-01-09-v1-mask.tif",
+      "archivedMaskSha256": "47d23a91ec0e1ac980e0819702703284d919aa505ecee991092ae2c8675a739d"
+    },
+    {
+      "id": "la-boca-s1-2022-01-09",
+      "date": "2022-01-09T00:42:22.434662Z",
+      "sourceId": "pc-S1A_IW_GRDH_1SDV_20220109T004209_20220109T004234_041377_04EB61_rtc",
+      "quality": "processed_unvalidated",
+      "value": 2.4985,
+      "unit": "km2",
+      "candidateAreaKm2": 2.4985,
+      "thresholdDb": -13.972745895385742,
+      "histogramSeparation": 0.7925023436546326,
+      "medianFilterPixels": 3,
+      "initialThresholdDb": -16,
+      "edgeBufferMeters": 150,
+      "minimumComponentPixels": 9,
+      "sourceProductId": "S1A_IW_GRDH_1SDV_20220109T004209_20220109T004234_041377_04EB61_rtc",
+      "unsignedAssetUrls": {
+        "vv": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2022/1/9/IW/DV/S1A_IW_GRDH_1SDV_20220109T004209_20220109T004234_041377_04EB61_3929/measurement/iw-vv.rtc.tiff",
+        "vh": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2022/1/9/IW/DV/S1A_IW_GRDH_1SDV_20220109T004209_20220109T004234_041377_04EB61_3929/measurement/iw-vh.rtc.tiff"
+      },
+      "archivedMaskPath": "cache/v1-original-masks/la-boca-s1-2022-01-09-v1-mask.tif",
+      "archivedMaskSha256": "3ede387e2ba8b40ccfcfef0197548c8e214bed94ffe6a394d052de999f0bee7c"
+    },
+    {
+      "id": "cerro-prieto-s1-2022-07-20",
+      "date": "2022-07-20T00:42:27.809937Z",
+      "sourceId": "pc-S1A_IW_GRDH_1SDV_20220720T004215_20220720T004240_044177_0545E1_rtc",
+      "quality": "failed_quality",
+      "value": null,
+      "unit": "km2",
+      "candidateAreaKm2": 9.9933,
+      "thresholdDb": -12.546390533447266,
+      "histogramSeparation": 0.6332163214683533,
+      "medianFilterPixels": 3,
+      "initialThresholdDb": -16,
+      "edgeBufferMeters": 150,
+      "minimumComponentPixels": 9,
+      "sourceProductId": "S1A_IW_GRDH_1SDV_20220720T004215_20220720T004240_044177_0545E1_rtc",
+      "unsignedAssetUrls": {
+        "vv": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2022/7/20/IW/DV/S1A_IW_GRDH_1SDV_20220720T004215_20220720T004240_044177_0545E1_EE81/measurement/iw-vv.rtc.tiff",
+        "vh": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2022/7/20/IW/DV/S1A_IW_GRDH_1SDV_20220720T004215_20220720T004240_044177_0545E1_EE81/measurement/iw-vh.rtc.tiff"
+      },
+      "archivedMaskPath": "cache/v1-original-masks/cerro-prieto-s1-2022-07-20-v1-mask.tif",
+      "archivedMaskSha256": "7015d4bc0f62971cf1d0be14bd7d6f778419ddf828829ed79f20a8e27d637d94"
+    },
+    {
+      "id": "el-cuchillo-s1-2022-07-20",
+      "date": "2022-07-20T00:42:27.809937Z",
+      "sourceId": "pc-S1A_IW_GRDH_1SDV_20220720T004215_20220720T004240_044177_0545E1_rtc",
+      "quality": "failed_quality",
+      "value": null,
+      "unit": "km2",
+      "candidateAreaKm2": 84.6202,
+      "thresholdDb": -13.018118858337402,
+      "histogramSeparation": 0.6106483340263367,
+      "medianFilterPixels": 3,
+      "initialThresholdDb": -16,
+      "edgeBufferMeters": 150,
+      "minimumComponentPixels": 9,
+      "sourceProductId": "S1A_IW_GRDH_1SDV_20220720T004215_20220720T004240_044177_0545E1_rtc",
+      "unsignedAssetUrls": {
+        "vv": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2022/7/20/IW/DV/S1A_IW_GRDH_1SDV_20220720T004215_20220720T004240_044177_0545E1_EE81/measurement/iw-vv.rtc.tiff",
+        "vh": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2022/7/20/IW/DV/S1A_IW_GRDH_1SDV_20220720T004215_20220720T004240_044177_0545E1_EE81/measurement/iw-vh.rtc.tiff"
+      },
+      "archivedMaskPath": "cache/v1-original-masks/el-cuchillo-s1-2022-07-20-v1-mask.tif",
+      "archivedMaskSha256": "c4f82eef09edda693386f53107bcc81ff9a541f7ada1ff455a2fd550ffedbf43"
+    },
+    {
+      "id": "la-boca-s1-2022-07-20",
+      "date": "2022-07-20T00:42:27.809937Z",
+      "sourceId": "pc-S1A_IW_GRDH_1SDV_20220720T004215_20220720T004240_044177_0545E1_rtc",
+      "quality": "processed_unvalidated",
+      "value": 1.6441,
+      "unit": "km2",
+      "candidateAreaKm2": 1.6441,
+      "thresholdDb": -12.23240852355957,
+      "histogramSeparation": 0.6539432406425476,
+      "medianFilterPixels": 3,
+      "initialThresholdDb": -16,
+      "edgeBufferMeters": 150,
+      "minimumComponentPixels": 9,
+      "sourceProductId": "S1A_IW_GRDH_1SDV_20220720T004215_20220720T004240_044177_0545E1_rtc",
+      "unsignedAssetUrls": {
+        "vv": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2022/7/20/IW/DV/S1A_IW_GRDH_1SDV_20220720T004215_20220720T004240_044177_0545E1_EE81/measurement/iw-vv.rtc.tiff",
+        "vh": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2022/7/20/IW/DV/S1A_IW_GRDH_1SDV_20220720T004215_20220720T004240_044177_0545E1_EE81/measurement/iw-vh.rtc.tiff"
+      },
+      "archivedMaskPath": "cache/v1-original-masks/la-boca-s1-2022-07-20-v1-mask.tif",
+      "archivedMaskSha256": "ac761be9a66c88b4a3b991192376f7d621f48e78180e70ee76e9b57a9b0472f6"
+    },
+    {
+      "id": "cerro-prieto-s1-2022-11-17",
+      "date": "2022-11-17T00:42:30.457629Z",
+      "sourceId": "pc-S1A_IW_GRDH_1SDV_20221117T004217_20221117T004242_045927_057ED0_rtc",
+      "quality": "processed_unvalidated",
+      "value": 11.8834,
+      "unit": "km2",
+      "candidateAreaKm2": 11.8834,
+      "thresholdDb": -13.350865364074707,
+      "histogramSeparation": 0.7186575531959534,
+      "medianFilterPixels": 3,
+      "initialThresholdDb": -16,
+      "edgeBufferMeters": 150,
+      "minimumComponentPixels": 9,
+      "sourceProductId": "S1A_IW_GRDH_1SDV_20221117T004217_20221117T004242_045927_057ED0_rtc",
+      "unsignedAssetUrls": {
+        "vv": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2022/11/17/IW/DV/S1A_IW_GRDH_1SDV_20221117T004217_20221117T004242_045927_057ED0_8C18/measurement/iw-vv.rtc.tiff",
+        "vh": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2022/11/17/IW/DV/S1A_IW_GRDH_1SDV_20221117T004217_20221117T004242_045927_057ED0_8C18/measurement/iw-vh.rtc.tiff"
+      },
+      "archivedMaskPath": "cache/v1-original-masks/cerro-prieto-s1-2022-11-17-v1-mask.tif",
+      "archivedMaskSha256": "79a5925af51d54ba933bf8c97a893e18582d3a0a9237eb7246771cbb1b8531df"
+    },
+    {
+      "id": "el-cuchillo-s1-2022-11-17",
+      "date": "2022-11-17T00:42:30.457629Z",
+      "sourceId": "pc-S1A_IW_GRDH_1SDV_20221117T004217_20221117T004242_045927_057ED0_rtc",
+      "quality": "processed_unvalidated",
+      "value": 101.8455,
+      "unit": "km2",
+      "candidateAreaKm2": 101.8455,
+      "thresholdDb": -14.681303024291992,
+      "histogramSeparation": 0.7423269152641296,
+      "medianFilterPixels": 3,
+      "initialThresholdDb": -16,
+      "edgeBufferMeters": 150,
+      "minimumComponentPixels": 9,
+      "sourceProductId": "S1A_IW_GRDH_1SDV_20221117T004217_20221117T004242_045927_057ED0_rtc",
+      "unsignedAssetUrls": {
+        "vv": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2022/11/17/IW/DV/S1A_IW_GRDH_1SDV_20221117T004217_20221117T004242_045927_057ED0_8C18/measurement/iw-vv.rtc.tiff",
+        "vh": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2022/11/17/IW/DV/S1A_IW_GRDH_1SDV_20221117T004217_20221117T004242_045927_057ED0_8C18/measurement/iw-vh.rtc.tiff"
+      },
+      "archivedMaskPath": "cache/v1-original-masks/el-cuchillo-s1-2022-11-17-v1-mask.tif",
+      "archivedMaskSha256": "c272511d7a9f1c84534f412ce0d3f0a21ad7598ff884350f1c402b4bbd629b97"
+    },
+    {
+      "id": "la-boca-s1-2022-11-17",
+      "date": "2022-11-17T00:42:30.457629Z",
+      "sourceId": "pc-S1A_IW_GRDH_1SDV_20221117T004217_20221117T004242_045927_057ED0_rtc",
+      "quality": "processed_unvalidated",
+      "value": 3.7011,
+      "unit": "km2",
+      "candidateAreaKm2": 3.7011,
+      "thresholdDb": -12.479995727539062,
+      "histogramSeparation": 0.7359544634819031,
+      "medianFilterPixels": 3,
+      "initialThresholdDb": -16,
+      "edgeBufferMeters": 150,
+      "minimumComponentPixels": 9,
+      "sourceProductId": "S1A_IW_GRDH_1SDV_20221117T004217_20221117T004242_045927_057ED0_rtc",
+      "unsignedAssetUrls": {
+        "vv": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2022/11/17/IW/DV/S1A_IW_GRDH_1SDV_20221117T004217_20221117T004242_045927_057ED0_8C18/measurement/iw-vv.rtc.tiff",
+        "vh": "https://sentinel1euwestrtc.blob.core.windows.net/sentinel1-grd-rtc/GRD/2022/11/17/IW/DV/S1A_IW_GRDH_1SDV_20221117T004217_20221117T004242_045927_057ED0_8C18/measurement/iw-vh.rtc.tiff"
+      },
+      "archivedMaskPath": "cache/v1-original-masks/la-boca-s1-2022-11-17-v1-mask.tif",
+      "archivedMaskSha256": "9f4a5f48b675bad466daf886f893bcc6cfbd7cb98cc76c157c60048a7c45554d"
+    }
+  ]
+}

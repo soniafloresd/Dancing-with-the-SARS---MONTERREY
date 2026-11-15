@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-15T11:20:29.030058+00:00",
+  "kind": "evidence_walkthrough_not_ui_recording",
+  "audio": "none",
+  "durationSeconds": 114,
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "bytes": 2320235,
+  "url": "/media/aqua-pulse-evidence-backup.mp4",
+  "scenes": [
+    {
+      "id": "01-intro",
+      "start": 0,
+      "duration": 10,
+      "poster": "/media/01-intro.jpg"
+    },
+    {
+      "id": "02-contexto-satelital",
+      "start": 10,
+      "duration": 12,
+      "poster": "/media/02-contexto-satelital.jpg"
+    },
+    {
+      "id": "03-sar-enero",
+      "start": 22,
+      "duration": 16,
+      "poster": "/media/03-sar-enero.jpg"
+    },
+    {
+      "id": "04-sar-julio",
+      "start": 38,
+      "duration": 16,
+      "poster": "/media/04-sar-julio.jpg"
+    },
+    {
+      "id": "05-sar-noviembre",
+      "start": 54,
+      "duration": 16,
+      "poster": "/media/05-sar-noviembre.jpg"
+    },
+    {
+      "id": "06-almacenamiento-oficial",
+      "start": 70,
+      "duration": 16,
+      "poster": "/media/06-almacenamiento-oficial.jpg"
+    },
+    {
+      "id": "07-superficie-construida",
+      "start": 86,
+      "duration": 16,
+      "poster": "/media/07-superficie-construida.jpg"
+    },
+    {
+      "id": "08-limites-y-siguiente-paso",
+      "start": 102,
+      "duration": 12,
+      "poster": "/media/08-limites-y-siguiente-paso.jpg"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "public/data/sar/index.json",
+      "sha256": "d713673c5175d9ff78674f61260223f4914a7082e3c23d014e2f59cb01db9c17"
+    },
+    {
+      "path": "public/data/hydrology/storage.json",
+      "sha256": "4219e855973d10f454ef8e6e97a0fff72bf64e42f8a2b1374daa0f1032ba3bf5"
+    },
+    {
+      "path": "public/data/urban/index.json",
+      "sha256": "4ed15d54a47816bc69840d434b16a427737c9e8febb0600db2fdabb11e2edf50"
+    }
+  ],
+  "sarQualityCounts": {
+    "processed_unvalidated": 7,
+    "failed_quality": 2
+  },
+  "warnings": [
+    "No UI recording is implied. Scientific imagery and derived graphics are rendered directly from project artifacts.",
+    "Masks are shown at their actual acquisitions; no intermediate mask interpolation.",
+    "Experimental areas are not validated reservoir measurements; failed areas are withheld.",
+    "Regenerate this video if an input manifest changes after quality review."
+  ]
+}

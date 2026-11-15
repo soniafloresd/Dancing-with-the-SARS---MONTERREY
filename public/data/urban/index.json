@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-15T11:12:48.826028Z",
+  "status": "partial",
+  "sources": [
+    {
+      "id": "s2-context-monterrey-2026-11-04",
+      "title": "Sentinel-2 RGB · Rectángulo de estudio Monterrey · 2026-11-04",
+      "provider": "Copernicus / ESA; COG delivery Element 84",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T14RLP_20261104T172543_L2A",
+      "retrievedAt": "2026-11-15T11:06:30.407635Z",
+      "license": "Copernicus Sentinel Data Legal Notice; Contains modified Copernicus Sentinel data 2026",
+      "version": "sentinel-2-c1-l2a",
+      "sensor": "Sentinel-2 MSI",
+      "spatialCoverage": {
+        "name": "Rectángulo de estudio Monterrey",
+        "bbox": [
+          -100.6,
+          25.5,
+          -100.0,
+          26.0
+        ]
+      },
+      "temporalResolution": "single dated acquisition",
+      "units": "RGB display intensity",
+      "resolutionMeters": 10,
+      "method": "WarpedVRT bilinear true-colour resampling; SCL nearest neighbour; native image mask controls alpha. Context only, no water classification."
+    },
+    {
+      "id": "s2-context-cerro-prieto-2026-11-04",
+      "title": "Sentinel-2 RGB · Entorno de Cerro Prieto · 2026-11-04",
+      "provider": "Copernicus / ESA; COG delivery Element 84",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T14RMN_20261104T172543_L2A",
+      "retrievedAt": "2026-11-15T11:06:44.897010Z",
+      "license": "Copernicus Sentinel Data Legal Notice; Contains modified Copernicus Sentinel data 2026",
+      "version": "sentinel-2-c1-l2a",
+      "sensor": "Sentinel-2 MSI",
+      "spatialCoverage": {
+        "name": "Entorno de Cerro Prieto",
+        "bbox": [
+          -99.52,
+          24.82,
+          -99.34,
+          24.98
+        ]
+      },
+      "temporalResolution": "single dated acquisition",
+      "units": "RGB display intensity",
+      "resolutionMeters": 10,
+      "method": "WarpedVRT bilinear true-colour resampling; SCL nearest neighbour; native image mask controls alpha. Context only, no water classification."
+    },
+    {
+      "id": "s2-context-la-boca-2026-11-04",
+      "title": "Sentinel-2 RGB · Entorno de La Boca · 2026-11-04",
+      "provider": "Copernicus / ESA; COG delivery Element 84",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T14RLP_20261104T172543_L2A",
+      "retrievedAt": "2026-11-15T11:06:57.090198Z",
+      "license": "Copernicus Sentinel Data Legal Notice; Contains modified Copernicus Sentinel data 2026",
+      "version": "sentinel-2-c1-l2a",
+      "sensor": "Sentinel-2 MSI",
+      "spatialCoverage": {
+        "name": "Entorno de La Boca",
+        "bbox": [
+          -100.18,
+          25.39,
+          -100.11,
+          25.46
+        ]
+      },
+      "temporalResolution": "single dated acquisition",
+      "units": "RGB display intensity",
+      "resolutionMeters": 10,
+      "method": "WarpedVRT bilinear true-colour resampling; SCL nearest neighbour; native image mask controls alpha. Context only, no water classification."
+    },
+    {
+      "id": "s2-context-el-cuchillo-2026-09-20",
+      "title": "Sentinel-2 RGB · Entorno de El Cuchillo · 2026-09-20",
+      "provider": "Copernicus / ESA; COG delivery Element 84",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2C_T14RMP_20260920T171743_L2A",
+      "retrievedAt": "2026-11-15T11:11:19.738680Z",
+      "license": "Copernicus Sentinel Data Legal Notice; Contains modified Copernicus Sentinel data 2026",
+      "version": "sentinel-2-c1-l2a",
+      "sensor": "Sentinel-2 MSI",
+      "spatialCoverage": {
+        "name": "Entorno de El Cuchillo",
+        "bbox": [
+          -99.45,
+          25.59,
+          -99.2,
+          25.78
+        ]
+      },
+      "temporalResolution": "single dated acquisition",
+      "units": "RGB display intensity",
+      "resolutionMeters": 10,
+      "method": "WarpedVRT bilinear true-colour resampling; SCL nearest neighbour; native image mask controls alpha. Context only, no water classification."
+    },
+    {
+      "id": "ghsl-r2023a-1975",
+      "title": "GHS-BUILT-S R2023A · 1975",
+      "provider": "European Commission Joint Research Centre",
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E1975_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E1975_GLOBE_R2023A_54009_100_V1_0_R6_C9.zip",
+      "retrievedAt": "2026-11-15T11:04:48.593Z",
+      "license": "CC BY 4.0; © European Union; derived crop and aggregation by AQUA PULSE",
+      "version": "R2023A V1.0",
+      "sensor": "Landsat and Sentinel-2 derived",
+      "spatialCoverage": {
+        "name": "Rectángulo de estudio Monterrey",
+        "bbox": [
+          -100.6,
+          25.5,
+          -100.0,
+          26.0
+        ]
+      },
+      "temporalResolution": "five-year modelled epoch",
+      "units": "m² built-up surface per 100 m grid cell",
+      "resolutionMeters": 100,
+      "method": "Sum built-up surface values (already m²) within a fixed centre-selected raster AOI, divided by 1e6. No extra pixel-area multiplication. Epochs are modelled estimates.",
+      "citation": "Pesaresi & Politis (2023), doi:10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA; Pesaresi et al. (2024), doi:10.1080/17538947.2024.2390454"
+    },
+    {
+      "id": "ghsl-r2023a-2020",
+      "title": "GHS-BUILT-S R2023A · 2020",
+      "provider": "European Commission Joint Research Centre",
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0_R6_C9.zip",
+      "retrievedAt": "2026-11-15T11:04:50.535Z",
+      "license": "CC BY 4.0; © European Union; derived crop and aggregation by AQUA PULSE",
+      "version": "R2023A V1.0",
+      "sensor": "Landsat and Sentinel-2 derived",
+      "spatialCoverage": {
+        "name": "Rectángulo de estudio Monterrey",
+        "bbox": [
+          -100.6,
+          25.5,
+          -100.0,
+          26.0
+        ]
+      },
+      "temporalResolution": "five-year modelled epoch",
+      "units": "m² built-up surface per 100 m grid cell",
+      "resolutionMeters": 100,
+      "method": "Sum built-up surface values (already m²) within a fixed centre-selected raster AOI, divided by 1e6. No extra pixel-area multiplication. Epochs are modelled estimates.",
+      "citation": "Pesaresi & Politis (2023), doi:10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA; Pesaresi et al. (2024), doi:10.1080/17538947.2024.2390454"
+    }
+  ],
+  "observations": [
+    {
+      "id": "built-up-monterrey-1975",
+      "areaId": "monterrey",
+      "variable": "built_up_area",
+      "date": "1975",
+      "value": 95.959403,
+      "unit": "km2",
+      "sourceId": "ghsl-r2023a-1975",
+      "quality": "estimated",
+      "coverageFraction": 1.0,
+      "assets": {
+        "image": "/data/urban/ghsl-built-1975.webp",
+        "bounds": [
+          [
+            25.5,
+            -100.6
+          ],
+          [
+            26.0,
+            -100.0
+          ]
+        ],
+        "metadata": "/data/urban/ghsl-built-1975-metadata.json"
+      },
+      "flags": [
+        "nominal_modelled_epoch",
+        "fixed_rectangle_not_official_metro_boundary"
+      ],
+      "granularity": "year",
+      "periodStart": "1975-01-01",
+      "periodEnd": "1975-12-31"
+    },
+    {
+      "id": "built-up-monterrey-2020",
+      "areaId": "monterrey",
+      "variable": "built_up_area",
+      "date": "2020",
+      "value": 263.569946,
+      "unit": "km2",
+      "sourceId": "ghsl-r2023a-2020",
+      "quality": "estimated",
+      "coverageFraction": 1.0,
+      "assets": {
+        "image": "/data/urban/ghsl-built-2020.webp",
+        "bounds": [
+          [
+            25.5,
+            -100.6
+          ],
+          [
+            26.0,
+            -100.0
+          ]
+        ],
+        "metadata": "/data/urban/ghsl-built-2020-metadata.json"
+      },
+      "flags": [
+        "nominal_modelled_epoch",
+        "fixed_rectangle_not_official_metro_boundary"
+      ],
+      "granularity": "year",
+      "periodStart": "2020-01-01",
+      "periodEnd": "2020-12-31"
+    }
+  ],
+  "layers": [
+    {
+      "id": "satellite-monterrey",
+      "areaId": "monterrey",
+      "title": "Satélite · Rectángulo de estudio Monterrey · 2026-11-04",
+      "kind": "image",
+      "date": "2026-11-04T17:26:47.436000Z",
+      "sourceId": "s2-context-monterrey-2026-11-04",
+      "url": "/data/urban/satellite-monterrey.webp",
+      "bounds": [
+        [
+          25.5,
+          -100.6
+        ],
+        [
+          26.0,
+          -100.0
+        ]
+      ],
+      "metadata": "/data/urban/satellite-monterrey-metadata.json",
+      "units": "RGB",
+      "quality": "processed_unvalidated",
+      "warnings": [
+        "Imagen óptica de contexto con fecha propia; no representa la fecha seleccionada del radar ni una medición de agua."
+      ],
+      "role": "satellite_context"
+    },
+    {
+      "id": "satellite-cerro-prieto",
+      "areaId": "cerro-prieto",
+      "title": "Satélite · Entorno de Cerro Prieto · 2026-11-04",
+      "kind": "image",
+      "date": "2026-11-04T17:26:58.218000Z",
+      "sourceId": "s2-context-cerro-prieto-2026-11-04",
+      "url": "/data/urban/satellite-cerro-prieto.webp",
+      "bounds": [
+        [
+          24.82,
+          -99.52
+        ],
+        [
+          24.98,
+          -99.34
+        ]
+      ],
+      "metadata": "/data/urban/satellite-cerro-prieto-metadata.json",
+      "units": "RGB",
+      "quality": "processed_unvalidated",
+      "warnings": [
+        "Imagen óptica de contexto con fecha propia; no representa la fecha seleccionada del radar ni una medición de agua."
+      ],
+      "role": "satellite_context"
+    },
+    {
+      "id": "satellite-la-boca",
+      "areaId": "la-boca",
+      "title": "Satélite · Entorno de La Boca · 2026-11-04",
+      "kind": "image",
+      "date": "2026-11-04T17:26:47.436000Z",
+      "sourceId": "s2-context-la-boca-2026-11-04",
+      "url": "/data/urban/satellite-la-boca.webp",
+      "bounds": [
+        [
+          25.39,
+          -100.18
+        ],
+        [
+          25.46,
+          -100.11
+        ]
+      ],
+      "metadata": "/data/urban/satellite-la-boca-metadata.json",
+      "units": "RGB",
+      "quality": "processed_unvalidated",
+      "warnings": [
+        "Imagen óptica de contexto con fecha propia; no representa la fecha seleccionada del radar ni una medición de agua."
+      ],
+      "role": "satellite_context"
+    },
+    {
+      "id": "satellite-el-cuchillo",
+      "areaId": "el-cuchillo",
+      "role": "satellite_context",
+      "title": "Satélite · Entorno de El Cuchillo · 2026-09-20",
+      "kind": "image",
+      "date": "2026-09-20T17:26:43.151000Z",
+      "sourceId": "s2-context-el-cuchillo-2026-09-20",
+      "url": "/data/urban/satellite-el-cuchillo.webp",
+      "bounds": [
+        [
+          25.59,
+          -99.45
+        ],
+        [
+          25.78,
+          -99.2
+        ]
+      ],
+      "metadata": "/data/urban/satellite-el-cuchillo-metadata.json",
+      "units": "RGB",
+      "quality": "processed_unvalidated",
+      "warnings": [
+        "Imagen óptica de contexto con fecha propia; no representa la fecha seleccionada del radar ni una medición de agua."
+      ]
+    },
+    {
+      "id": "ghsl-built-1975",
+      "areaId": "monterrey",
+      "title": "Superficie construida estimada · 1975",
+      "kind": "image",
+      "date": "1975",
+      "sourceId": "ghsl-r2023a-1975",
+      "url": "/data/urban/ghsl-built-1975.webp",
+      "bounds": [
+        [
+          25.5,
+          -100.6
+        ],
+        [
+          26.0,
+          -100.0
+        ]
+      ],
+      "units": "m² built per 100 m cell",
+      "quality": "estimated",
+      "legend": {
+        "color": "#32e0a6",
+        "label": "Más opaco = mayor fracción construida estimada",
+        "range": [
+          0,
+          10000
+        ]
+      },
+      "warnings": [
+        "Estimación GHSL; no mide consumo de agua ni identifica fábricas. Transparencia puede indicar cero construido o NoData: consulte cobertura."
+      ],
+      "granularity": "year",
+      "periodStart": "1975-01-01",
+      "periodEnd": "1975-12-31",
+      "role": "built_up_surface"
+    },
+    {
+      "id": "ghsl-built-2020",
+      "areaId": "monterrey",
+      "title": "Superficie construida estimada · 2020",
+      "kind": "image",
+      "date": "2020",
+      "sourceId": "ghsl-r2023a-2020",
+      "url": "/data/urban/ghsl-built-2020.webp",
+      "bounds": [
+        [
+          25.5,
+          -100.6
+        ],
+        [
+          26.0,
+          -100.0
+        ]
+      ],
+      "units": "m² built per 100 m cell",
+      "quality": "estimated",
+      "legend": {
+        "color": "#32e0a6",
+        "label": "Más opaco = mayor fracción construida estimada",
+        "range": [
+          0,
+          10000
+        ]
+      },
+      "warnings": [
+        "Estimación GHSL; no mide consumo de agua ni identifica fábricas. Transparencia puede indicar cero construido o NoData: consulte cobertura."
+      ],
+      "granularity": "year",
+      "periodStart": "2020-01-01",
+      "periodEnd": "2020-12-31",
+      "role": "built_up_surface"
+    }
+  ],
+  "warnings": [
+    "Todos los valores usan el mismo rectángulo de estudio; no son totales oficiales del Área Metropolitana de Monterrey.",
+    "Los años GHSL son épocas nominales estimadas; no se incluyen proyecciones de 2025 o 2030.",
+    "Pendiente de preparación: denue",
+    "GHSL representa estimaciones de superficie construida. DENUE muestra establecimientos, no consumo de agua. Dynamic World no se incluye sin una exportación real verificada."
+  ]
+}

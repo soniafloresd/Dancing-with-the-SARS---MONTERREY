@@ -1,0 +1,79 @@
+{
+  "areaId": "cerro-prieto",
+  "area": {
+    "name": "Entorno de Cerro Prieto",
+    "bbox": [
+      -99.52,
+      24.82,
+      -99.34,
+      24.98
+    ]
+  },
+  "stacId": "S2B_T14RMN_20261104T172543_L2A",
+  "query": {
+    "collections": "sentinel-2-c1-l2a",
+    "bbox": "-99.52,24.82,-99.34,24.98",
+    "datetime": "2026-08-01T00:00:00Z/2026-11-15T23:59:59Z",
+    "limit": 100,
+    "query": "{\"eo:cloud_cover\": {\"lt\": 20}}"
+  },
+  "acquiredAt": "2026-11-04T17:26:58.218000Z",
+  "retrievedAt": "2026-11-15T11:06:44.897010Z",
+  "assetUrl": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/14/R/MN/2026/11/S2B_T14RMN_20261104T172543_L2A/TCI.tif",
+  "sclUrl": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/14/R/MN/2026/11/S2B_T14RMN_20261104T172543_L2A/SCL.tif",
+  "sceneCloudPercent": 5.99153,
+  "clearFraction": 0.9984601757369614,
+  "validFraction": 1.0,
+  "native": {
+    "crs": "EPSG:32614",
+    "transform": [
+      10.0,
+      0.0,
+      399960.0,
+      0.0,
+      -10.0,
+      2800020.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "resolution": [
+      10.0,
+      10.0
+    ],
+    "sourceDimensions": [
+      10980,
+      10980
+    ]
+  },
+  "output": {
+    "crs": "EPSG:4326",
+    "northUp": true,
+    "transform": [
+      0.00014999999999999383,
+      0.0,
+      -99.52,
+      0.0,
+      -0.00013605442176870761,
+      24.98,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "width": 1200,
+    "height": 1176,
+    "bounds": [
+      [
+        24.82,
+        -99.52
+      ],
+      [
+        24.98,
+        -99.34
+      ]
+    ],
+    "bytes": 238298
+  },
+  "method": "WarpedVRT bilinear true-colour resampling; SCL nearest neighbour; native image mask controls alpha. Context only, no water classification.",
+  "rejectedCandidates": []
+}

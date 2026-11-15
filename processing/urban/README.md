@@ -1,0 +1,30 @@
+# Urban and satellite preparation
+
+Run from the repository root with the shared Python environment (rasterio, numpy, Pillow, requests, pyproj). No API keys are needed. Raw inputs remain in ignored `processing/urban/cache/`; only compact derived assets and source metadata go into `public/data/urban/`.
+
+```powershell
+.venv/Scripts/python processing/urban/build.py --stage satellite --since 2026-08-01 --until 2026-11-15
+.venv/Scripts/python processing/urban/build.py --stage ghsl --epochs 1975,2020
+.venv/Scripts/python processing/urban/build.py --stage denue
+.venv/Scripts/python tests/urban_test.py
+```
+
+Additional historical GHSL epochs can be prepared with `--epochs 1980,1985,1990,1995,2000,2005,2010,2015`. The processor rejects projected epochs 2025/2030. An index is published after each completed image/epoch, allowing the UI to consume real outputs incrementally.
+
+## Interpretation and geometry
+
+- Satellite images are genuine dated Sentinel-2 L2A RGB crops. Public Earth Search COGs are read using range requests. A scene must have at least 90% clear SCL pixels and 98% valid image pixels in the crop. These are display selection thresholds, not validation of a hydrological measurement. No water metrics are derived from these backgrounds.
+- All image overlays are explicitly reprojected to north-up EPSG:4326 and include Leaflet bounds, affine transform, dimensions, provenance and source acquisition date. Raw UTM images must never be placed directly in a Leaflet rectangle.
+- GHSL values already contain square metres of built-up surface per 100 m grid cell. Sum the values and divide by 1e6; do not multiply by pixel area. Raster cells are selected by centre against a densified projected boundary. The same fixed rectangle is used for every epoch.
+- The fixed rectangle `[-100.60, 25.50, -100.00, 26.00]` is labelled **Rectángulo de estudio Monterrey**. It is not an official metropolitan boundary. Compare epochs within this rectangle only.
+- GHSL is estimated historical built surface, not a measurement of industry or water use. The nominal epoch date does not describe an individual acquisition.
+- DENUE selects actual establishments in SCIAN sectors 31–33. It does not measure water withdrawal. Its 05/2026 inventory publication date is 2026-05-20; no history is inferred from establishment registration dates.
+- Dynamic World requires an authenticated export and is not included in these artifacts unless a separately verified export is prepared.
+
+## Sources and reuse
+
+1. [Sentinel-2 COG registry](https://registry.opendata.aws/sentinel-2-l2a-cogs/) and [Copernicus legal notice](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice). Display `Contains modified Copernicus Sentinel data 2026` and credit ESA/Copernicus and Element 84 delivery.
+2. [GHSL use conditions](https://human-settlement.emergency.copernicus.eu/GHSLWeGenerateData.php): CC BY 4.0. Cite Pesaresi & Politis (2023), DOI 10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA, and Pesaresi et al. (2024), DOI 10.1080/17538947.2024.2390454. Derived crops/aggregations are project transformations.
+3. [DENUE Nuevo León bulk download](https://www.inegi.org.mx/contenidos/masiva/denue/denue_19_csv.zip), [05/2026 release](https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/denue/DENUE2026_05.pdf) and [INEGI terms](https://www.inegi.org.mx/contenidos/inegi/doc/terminos_info.pdf). Credit INEGI and disclose filtering/aggregation.
+
+The local fallback uses our attributed derived imagery; it never bundles tiles scraped from OpenStreetMap, Apple, Google or Esri.

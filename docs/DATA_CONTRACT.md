@@ -12,9 +12,13 @@ Each dataset index is `{schemaVersion:1, generatedAt, status:'ready'|'partial'|'
 
 `observations[]`: `{id,areaId,variable,date,value,unit,sourceId,quality,coverageFraction?,periodStart?,periodEnd?,assets?,flags?:[]}`. areaId is `cerro-prieto`, `la-boca`, `el-cuchillo`, or `monterrey`. date is actual ISO acquisition/observation date, not invented timeline position. value is number or null. quality is `observed`, `estimated`, `processed_unvalidated`, `validated`, `failed_quality`, or `unavailable`. Source maturity is separate from project quality.
 
+Monthly-only sources use reduced ISO `YYYY-MM` and `granularity:'month'` with periodStart/periodEnd. Never invent a daily measurement. Source metadata states monthly resolution. The UI labels the month and uses the end of its reported interval only for temporal ordering, not as a claimed acquisition date. Year-only urban epochs use `YYYY` and `granularity:'year'` with the same distinction.
+
 `assets`: `{maskGeojson?,radarImage?,image?,bounds?,metadata?}`. URL strings start `/data/...`; `bounds` are Leaflet `[[south,west],[north,east]]` EPSG:4326. GeoJSON coordinates are longitude/latitude. PNG/WebP overlays must be reprojected north-up to EPSG:4326 before using those bounds. Image opacity must never imply no-data is water.
 
 `layers[]`: `{id,title,kind:'geojson'|'image',date,sourceId,url,bounds?,units,quality,legend?,warnings?:[]}` for independent background/industry/urban layers. Include units and native spatial resolution in source descriptors.
+
+NISAR browse uses a separate `/data/sar/nisar-browse.json` envelope with no numeric observations. Its layers have `role:'nisar_browse'`, `quality:'visualization_only'`, actual UMM acquisition timestamp, GIBS mosaic date and independently checked `Layer-Time-Actual`. A validated source collection does not validate an RGB-derived measurement. GIBS visualization spacing and exported PNG spacing are separate from native scientific resolution. The timeline groups this daily visualization by real UTC acquisition day; it never inserts NISAR into the 2022 series.
 
 ## Metrics
 - SAR: variable `surface_water_area`, unit `km2`. Store real mask + radar overview, validity coverage, algorithm/parameters in sidecar metadata. Independent S1 and NISAR series. No area when quality fails; source JRC max extent is an AOI, never current water.

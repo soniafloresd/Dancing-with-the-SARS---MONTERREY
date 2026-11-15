@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-15T11:06:10.924041Z",
+  "status": "ready",
+  "sources": [
+    {
+      "id": "ghsl-r2023a-1975",
+      "title": "GHS-BUILT-S R2023A · 1975",
+      "provider": "European Commission Joint Research Centre",
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E1975_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E1975_GLOBE_R2023A_54009_100_V1_0_R6_C9.zip",
+      "retrievedAt": "2026-11-15T11:04:48.593Z",
+      "license": "CC BY 4.0; © European Union; derived crop and aggregation by AQUA PULSE",
+      "version": "R2023A V1.0",
+      "sensor": "Landsat and Sentinel-2 derived",
+      "spatialCoverage": {
+        "name": "Rectángulo de estudio Monterrey",
+        "bbox": [
+          -100.6,
+          25.5,
+          -100.0,
+          26.0
+        ]
+      },
+      "temporalResolution": "five-year modelled epoch",
+      "units": "m² built-up surface per 100 m grid cell",
+      "resolutionMeters": 100,
+      "method": "Sum built-up surface values (already m²) within a fixed centre-selected raster AOI, divided by 1e6. No extra pixel-area multiplication. Epochs are modelled estimates.",
+      "citation": "Pesaresi & Politis (2023), doi:10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA; Pesaresi et al. (2024), doi:10.1080/17538947.2024.2390454"
+    },
+    {
+      "id": "ghsl-r2023a-2020",
+      "title": "GHS-BUILT-S R2023A · 2020",
+      "provider": "European Commission Joint Research Centre",
+      "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0_R6_C9.zip",
+      "retrievedAt": "2026-11-15T11:04:50.535Z",
+      "license": "CC BY 4.0; © European Union; derived crop and aggregation by AQUA PULSE",
+      "version": "R2023A V1.0",
+      "sensor": "Landsat and Sentinel-2 derived",
+      "spatialCoverage": {
+        "name": "Rectángulo de estudio Monterrey",
+        "bbox": [
+          -100.6,
+          25.5,
+          -100.0,
+          26.0
+        ]
+      },
+      "temporalResolution": "five-year modelled epoch",
+      "units": "m² built-up surface per 100 m grid cell",
+      "resolutionMeters": 100,
+      "method": "Sum built-up surface values (already m²) within a fixed centre-selected raster AOI, divided by 1e6. No extra pixel-area multiplication. Epochs are modelled estimates.",
+      "citation": "Pesaresi & Politis (2023), doi:10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA; Pesaresi et al. (2024), doi:10.1080/17538947.2024.2390454"
+    }
+  ],
+  "observations": [
+    {
+      "id": "built-up-monterrey-1975",
+      "areaId": "monterrey",
+      "variable": "built_up_area",
+      "date": "1975",
+      "value": 95.959403,
+      "unit": "km2",
+      "sourceId": "ghsl-r2023a-1975",
+      "quality": "estimated",
+      "coverageFraction": 1.0,
+      "assets": {
+        "image": "/data/urban/ghsl-built-1975.webp",
+        "bounds": [
+          [
+            25.5,
+            -100.6
+          ],
+          [
+            26.0,
+            -100.0
+          ]
+        ],
+        "metadata": "/data/urban/ghsl-built-1975-metadata.json"
+      },
+      "flags": [
+        "nominal_modelled_epoch",
+        "fixed_rectangle_not_official_metro_boundary"
+      ],
+      "granularity": "year",
+      "periodStart": "1975-01-01",
+      "periodEnd": "1975-12-31"
+    },
+    {
+      "id": "built-up-monterrey-2020",
+      "areaId": "monterrey",
+      "variable": "built_up_area",
+      "date": "2020",
+      "value": 263.569946,
+      "unit": "km2",
+      "sourceId": "ghsl-r2023a-2020",
+      "quality": "estimated",
+      "coverageFraction": 1.0,
+      "assets": {
+        "image": "/data/urban/ghsl-built-2020.webp",
+        "bounds": [
+          [
+            25.5,
+            -100.6
+          ],
+          [
+            26.0,
+            -100.0
+          ]
+        ],
+        "metadata": "/data/urban/ghsl-built-2020-metadata.json"
+      },
+      "flags": [
+        "nominal_modelled_epoch",
+        "fixed_rectangle_not_official_metro_boundary"
+      ],
+      "granularity": "year",
+      "periodStart": "2020-01-01",
+      "periodEnd": "2020-12-31"
+    }
+  ],
+  "layers": [
+    {
+      "id": "ghsl-built-1975",
+      "areaId": "monterrey",
+      "title": "Superficie construida estimada · 1975",
+      "kind": "image",
+      "date": "1975",
+      "sourceId": "ghsl-r2023a-1975",
+      "url": "/data/urban/ghsl-built-1975.webp",
+      "bounds": [
+        [
+          25.5,
+          -100.6
+        ],
+        [
+          26.0,
+          -100.0
+        ]
+      ],
+      "units": "m² built per 100 m cell",
+      "quality": "estimated",
+      "legend": {
+        "color": "#32e0a6",
+        "label": "Más opaco = mayor fracción construida estimada",
+        "range": [
+          0,
+          10000
+        ]
+      },
+      "warnings": [
+        "Estimación GHSL; no mide consumo de agua ni identifica fábricas. Transparencia puede indicar cero construido o NoData: consulte cobertura."
+      ],
+      "granularity": "year",
+      "periodStart": "1975-01-01",
+      "periodEnd": "1975-12-31",
+      "role": "built_up_surface"
+    },
+    {
+      "id": "ghsl-built-2020",
+      "areaId": "monterrey",
+      "title": "Superficie construida estimada · 2020",
+      "kind": "image",
+      "date": "2020",
+      "sourceId": "ghsl-r2023a-2020",
+      "url": "/data/urban/ghsl-built-2020.webp",
+      "bounds": [
+        [
+          25.5,
+          -100.6
+        ],
+        [
+          26.0,
+          -100.0
+        ]
+      ],
+      "units": "m² built per 100 m cell",
+      "quality": "estimated",
+      "legend": {
+        "color": "#32e0a6",
+        "label": "Más opaco = mayor fracción construida estimada",
+        "range": [
+          0,
+          10000
+        ]
+      },
+      "warnings": [
+        "Estimación GHSL; no mide consumo de agua ni identifica fábricas. Transparencia puede indicar cero construido o NoData: consulte cobertura."
+      ],
+      "granularity": "year",
+      "periodStart": "2020-01-01",
+      "periodEnd": "2020-12-31",
+      "role": "built_up_surface"
+    }
+  ],
+  "warnings": [
+    "Todos los valores usan el mismo rectángulo de estudio; no son totales oficiales del Área Metropolitana de Monterrey.",
+    "Los años GHSL son épocas nominales estimadas; no se incluyen proyecciones de 2025 o 2030."
+  ]
+}

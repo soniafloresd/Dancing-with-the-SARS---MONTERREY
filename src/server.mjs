@@ -9,12 +9,14 @@ export const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const inFlight = new Map();
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.png': 'image/png',
-  '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.md': 'text/plain; charset=utf-8' };
+  '.svg': 'image/svg+xml', '.webp': 'image/webp', '.mjs': 'text/javascript; charset=utf-8',
+  '.geojson': 'application/geo+json', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.vtt': 'text/vtt; charset=utf-8',
+  '.mp4': 'video/mp4', '.ico': 'image/x-icon', '.md': 'text/plain; charset=utf-8' };
 
-export async function refreshSnapshot(reservoir, { dataDir = path.join(ROOT, 'data'), fetchImpl } = {}) {
+export async function refreshSnapshot(reservoir, { dataDir = path.join(ROOT, 'data'), fetchImpl, persist = true } = {}) {
   const catalog = await fetchCatalog(reservoir, { fetchImpl });
   // Do not replace a known complete snapshot with a failed or partial refresh.
-  if (catalog.collections.every(collection => collection.complete)) {
+  if (persist && catalog.collections.every(collection => collection.complete)) {
     await mkdir(dataDir, { recursive: true });
     const destination = path.join(dataDir, `${reservoir.id}.json`);
     const temporary = `${destination}.${process.pid}.${crypto.randomUUID()}.tmp`;
@@ -66,7 +68,7 @@ export function createServer(options = {}) {
       }
       if (url.pathname.startsWith('/api/')) return json(response, 404, { error: 'Ruta desconocida.' });
       let base = path.join(ROOT, 'public');
-      let relative = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
+      let relative = decodeURIComponent(url.pathname === '/' ? '/aqua.html' : url.pathname);
       if (relative.startsWith('/vendor/leaflet/')) {
         base = path.join(ROOT, 'node_modules', 'leaflet', 'dist');
         relative = relative.slice('/vendor/leaflet'.length);

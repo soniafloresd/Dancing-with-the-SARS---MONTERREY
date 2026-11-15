@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-15T11:10:01.109693Z",
+  "status": "ready",
+  "sources": [
+    {
+      "id": "s2-context-monterrey-2026-11-04",
+      "title": "Sentinel-2 RGB · Rectángulo de estudio Monterrey · 2026-11-04",
+      "provider": "Copernicus / ESA; COG delivery Element 84",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T14RLP_20261104T172543_L2A",
+      "retrievedAt": "2026-11-15T11:06:30.407635Z",
+      "license": "Copernicus Sentinel Data Legal Notice; Contains modified Copernicus Sentinel data 2026",
+      "version": "sentinel-2-c1-l2a",
+      "sensor": "Sentinel-2 MSI",
+      "spatialCoverage": {
+        "name": "Rectángulo de estudio Monterrey",
+        "bbox": [
+          -100.6,
+          25.5,
+          -100.0,
+          26.0
+        ]
+      },
+      "temporalResolution": "single dated acquisition",
+      "units": "RGB display intensity",
+      "resolutionMeters": 10,
+      "method": "WarpedVRT bilinear true-colour resampling; SCL nearest neighbour; native image mask controls alpha. Context only, no water classification."
+    },
+    {
+      "id": "s2-context-cerro-prieto-2026-11-04",
+      "title": "Sentinel-2 RGB · Entorno de Cerro Prieto · 2026-11-04",
+      "provider": "Copernicus / ESA; COG delivery Element 84",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T14RMN_20261104T172543_L2A",
+      "retrievedAt": "2026-11-15T11:06:44.897010Z",
+      "license": "Copernicus Sentinel Data Legal Notice; Contains modified Copernicus Sentinel data 2026",
+      "version": "sentinel-2-c1-l2a",
+      "sensor": "Sentinel-2 MSI",
+      "spatialCoverage": {
+        "name": "Entorno de Cerro Prieto",
+        "bbox": [
+          -99.52,
+          24.82,
+          -99.34,
+          24.98
+        ]
+      },
+      "temporalResolution": "single dated acquisition",
+      "units": "RGB display intensity",
+      "resolutionMeters": 10,
+      "method": "WarpedVRT bilinear true-colour resampling; SCL nearest neighbour; native image mask controls alpha. Context only, no water classification."
+    },
+    {
+      "id": "s2-context-la-boca-2026-11-04",
+      "title": "Sentinel-2 RGB · Entorno de La Boca · 2026-11-04",
+      "provider": "Copernicus / ESA; COG delivery Element 84",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2B_T14RLP_20261104T172543_L2A",
+      "retrievedAt": "2026-11-15T11:06:57.090198Z",
+      "license": "Copernicus Sentinel Data Legal Notice; Contains modified Copernicus Sentinel data 2026",
+      "version": "sentinel-2-c1-l2a",
+      "sensor": "Sentinel-2 MSI",
+      "spatialCoverage": {
+        "name": "Entorno de La Boca",
+        "bbox": [
+          -100.18,
+          25.39,
+          -100.11,
+          25.46
+        ]
+      },
+      "temporalResolution": "single dated acquisition",
+      "units": "RGB display intensity",
+      "resolutionMeters": 10,
+      "method": "WarpedVRT bilinear true-colour resampling; SCL nearest neighbour; native image mask controls alpha. Context only, no water classification."
+    },
+    {
+      "id": "s2-context-el-cuchillo-2026-09-20",
+      "title": "Sentinel-2 RGB · Entorno de El Cuchillo · 2026-09-20",
+      "provider": "Copernicus / ESA; COG delivery Element 84",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2C_T14RMP_20260920T171743_L2A",
+      "retrievedAt": "2026-11-15T11:11:19.738680Z",
+      "license": "Copernicus Sentinel Data Legal Notice; Contains modified Copernicus Sentinel data 2026",
+      "version": "sentinel-2-c1-l2a",
+      "sensor": "Sentinel-2 MSI",
+      "spatialCoverage": {
+        "name": "Entorno de El Cuchillo",
+        "bbox": [
+          -99.45,
+          25.59,
+          -99.2,
+          25.78
+        ]
+      },
+      "temporalResolution": "single dated acquisition",
+      "units": "RGB display intensity",
+      "resolutionMeters": 10,
+      "method": "WarpedVRT bilinear true-colour resampling; SCL nearest neighbour; native image mask controls alpha. Context only, no water classification."
+    }
+  ],
+  "observations": [],
+  "layers": [
+    {
+      "id": "satellite-monterrey",
+      "areaId": "monterrey",
+      "title": "Satélite · Rectángulo de estudio Monterrey · 2026-11-04",
+      "kind": "image",
+      "date": "2026-11-04T17:26:47.436000Z",
+      "sourceId": "s2-context-monterrey-2026-11-04",
+      "url": "/data/urban/satellite-monterrey.webp",
+      "bounds": [
+        [
+          25.5,
+          -100.6
+        ],
+        [
+          26.0,
+          -100.0
+        ]
+      ],
+      "metadata": "/data/urban/satellite-monterrey-metadata.json",
+      "units": "RGB",
+      "quality": "processed_unvalidated",
+      "warnings": [
+        "Imagen óptica de contexto con fecha propia; no representa la fecha seleccionada del radar ni una medición de agua."
+      ]
+    },
+    {
+      "id": "satellite-cerro-prieto",
+      "areaId": "cerro-prieto",
+      "title": "Satélite · Entorno de Cerro Prieto · 2026-11-04",
+      "kind": "image",
+      "date": "2026-11-04T17:26:58.218000Z",
+      "sourceId": "s2-context-cerro-prieto-2026-11-04",
+      "url": "/data/urban/satellite-cerro-prieto.webp",
+      "bounds": [
+        [
+          24.82,
+          -99.52
+        ],
+        [
+          24.98,
+          -99.34
+        ]
+      ],
+      "metadata": "/data/urban/satellite-cerro-prieto-metadata.json",
+      "units": "RGB",
+      "quality": "processed_unvalidated",
+      "warnings": [
+        "Imagen óptica de contexto con fecha propia; no representa la fecha seleccionada del radar ni una medición de agua."
+      ]
+    },
+    {
+      "id": "satellite-la-boca",
+      "areaId": "la-boca",
+      "title": "Satélite · Entorno de La Boca · 2026-11-04",
+      "kind": "image",
+      "date": "2026-11-04T17:26:47.436000Z",
+      "sourceId": "s2-context-la-boca-2026-11-04",
+      "url": "/data/urban/satellite-la-boca.webp",
+      "bounds": [
+        [
+          25.39,
+          -100.18
+        ],
+        [
+          25.46,
+          -100.11
+        ]
+      ],
+      "metadata": "/data/urban/satellite-la-boca-metadata.json",
+      "units": "RGB",
+      "quality": "processed_unvalidated",
+      "warnings": [
+        "Imagen óptica de contexto con fecha propia; no representa la fecha seleccionada del radar ni una medición de agua."
+      ]
+    },
+    {
+      "id": "satellite-el-cuchillo",
+      "areaId": "el-cuchillo",
+      "role": "satellite_context",
+      "title": "Satélite · Entorno de El Cuchillo · 2026-09-20",
+      "kind": "image",
+      "date": "2026-09-20T17:26:43.151000Z",
+      "sourceId": "s2-context-el-cuchillo-2026-09-20",
+      "url": "/data/urban/satellite-el-cuchillo.webp",
+      "bounds": [
+        [
+          25.59,
+          -99.45
+        ],
+        [
+          25.78,
+          -99.2
+        ]
+      ],
+      "metadata": "/data/urban/satellite-el-cuchillo-metadata.json",
+      "units": "RGB",
+      "quality": "processed_unvalidated",
+      "warnings": [
+        "Imagen óptica de contexto con fecha propia; no representa la fecha seleccionada del radar ni una medición de agua."
+      ]
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-15T11:22:44.753326Z",
+  "status": "ready",
+  "sources": [
+    {
+      "id": "gibs-nisar-cerro-prieto-2026-10-30",
+      "title": "NISAR GCOV false-color browse · Cerro Prieto · 2026-10-30",
+      "provider": "NASA GIBS / ASF",
+      "url": "https://nisar-docs.asf.alaska.edu/worldview/",
+      "retrievedAt": "2026-11-15T11:22:40.983286Z",
+      "license": "NASA Earthdata open access; credit NASA/JPL-Caltech and ASF",
+      "version": "NISAR_L2_Geocoded_Polarimetric_Covariance_v1_STD",
+      "sensor": "NISAR L-band SAR",
+      "maturity": "validated",
+      "spatialCoverage": [
+        -99.55,
+        24.8,
+        -99.3,
+        25.05
+      ],
+      "temporalResolution": "daily mosaic with actual acquisition times in metadata",
+      "units": "RGB display intensity",
+      "pixelSpacingMeters": 15.625,
+      "method": "Unmodified NASA daily RGB GCOV false-color visualization, downloaded via public WMS; actual day independently verified from a high-resolution WMTS response and CMR UMM acquisition metadata.",
+      "maturityNote": "Derived from UMM source collection; browse quality is visualization_only.",
+      "visualizationPixelSpacingMeters": 15.625,
+      "nativeResolutionMeters": null,
+      "resolutionNote": "15.625m is the provider visualization grid; native source resolution is not determined from RGB. Exported PNG pixel spacing is in sidecar metadata."
+    },
+    {
+      "id": "gibs-nisar-la-boca-2026-11-06",
+      "title": "NISAR GCOV false-color browse · La Boca · 2026-11-06",
+      "provider": "NASA GIBS / ASF",
+      "url": "https://nisar-docs.asf.alaska.edu/worldview/",
+      "retrievedAt": "2026-11-15T11:22:42.557387Z",
+      "license": "NASA Earthdata open access; credit NASA/JPL-Caltech and ASF",
+      "version": "NISAR_L2_Geocoded_Polarimetric_Covariance_v1_STD",
+      "sensor": "NISAR L-band SAR",
+      "maturity": "validated",
+      "spatialCoverage": [
+        -100.19,
+        25.38,
+        -100.1,
+        25.48
+      ],
+      "temporalResolution": "daily mosaic with actual acquisition times in metadata",
+      "units": "RGB display intensity",
+      "pixelSpacingMeters": 15.625,
+      "method": "Unmodified NASA daily RGB GCOV false-color visualization, downloaded via public WMS; actual day independently verified from a high-resolution WMTS response and CMR UMM acquisition metadata.",
+      "maturityNote": "Derived from UMM source collection; browse quality is visualization_only.",
+      "visualizationPixelSpacingMeters": 15.625,
+      "nativeResolutionMeters": null,
+      "resolutionNote": "15.625m is the provider visualization grid; native source resolution is not determined from RGB. Exported PNG pixel spacing is in sidecar metadata."
+    },
+    {
+      "id": "gibs-nisar-el-cuchillo-2026-10-30",
+      "title": "NISAR GCOV false-color browse · El Cuchillo · 2026-10-30",
+      "provider": "NASA GIBS / ASF",
+      "url": "https://nisar-docs.asf.alaska.edu/worldview/",
+      "retrievedAt": "2026-11-15T11:22:44.740584Z",
+      "license": "NASA Earthdata open access; credit NASA/JPL-Caltech and ASF",
+      "version": "NISAR_L2_Geocoded_Polarimetric_Covariance_v1_STD",
+      "sensor": "NISAR L-band SAR",
+      "maturity": "validated",
+      "spatialCoverage": [
+        -99.5,
+        25.45,
+        -99.15,
+        25.85
+      ],
+      "temporalResolution": "daily mosaic with actual acquisition times in metadata",
+      "units": "RGB display intensity",
+      "pixelSpacingMeters": 15.625,
+      "method": "Unmodified NASA daily RGB GCOV false-color visualization, downloaded via public WMS; actual day independently verified from a high-resolution WMTS response and CMR UMM acquisition metadata.",
+      "maturityNote": "Derived from UMM source collection; browse quality is visualization_only.",
+      "visualizationPixelSpacingMeters": 15.625,
+      "nativeResolutionMeters": null,
+      "resolutionNote": "15.625m is the provider visualization grid; native source resolution is not determined from RGB. Exported PNG pixel spacing is in sidecar metadata."
+    }
+  ],
+  "observations": [],
+  "layers": [
+    {
+      "id": "nisar-browse-cerro-prieto-2026-10-30",
+      "areaId": "cerro-prieto",
+      "role": "nisar_browse",
+      "title": "NISAR · vista previa, sin área derivada · Cerro Prieto",
+      "kind": "image",
+      "date": "2026-10-30T11:58:59.000Z",
+      "mosaicDate": "2026-10-30",
+      "actualLayerTime": "2026-10-30T00:00:00Z",
+      "sourceId": "gibs-nisar-cerro-prieto-2026-10-30",
+      "catalogSourceIds": [
+        "G4411850071-ASF"
+      ],
+      "sourceMaturity": "validated",
+      "url": "/data/sar/nisar-browse/cerro-prieto-2026-10-30.png",
+      "bounds": [
+        [
+          24.8,
+          -99.55
+        ],
+        [
+          25.05,
+          -99.3
+        ]
+      ],
+      "units": "RGB display intensity",
+      "quality": "visualization_only",
+      "metadata": "/data/sar/nisar-browse/cerro-prieto-2026-10-30-metadata.json",
+      "warnings": [
+        "Vista previa oficial en falso color; no contiene un área de agua derivada.",
+        "Azul no significa necesariamente agua. La fecha NISAR es independiente de la serie Sentinel-1 de 2022."
+      ]
+    },
+    {
+      "id": "nisar-browse-la-boca-2026-11-06",
+      "areaId": "la-boca",
+      "role": "nisar_browse",
+      "title": "NISAR · vista previa, sin área derivada · La Boca",
+      "kind": "image",
+      "date": "2026-11-06T12:07:19.000Z",
+      "mosaicDate": "2026-11-06",
+      "actualLayerTime": "2026-11-06T00:00:00Z",
+      "sourceId": "gibs-nisar-la-boca-2026-11-06",
+      "catalogSourceIds": [
+        "G4405883944-ASF"
+      ],
+      "sourceMaturity": "validated",
+      "url": "/data/sar/nisar-browse/la-boca-2026-11-06.png",
+      "bounds": [
+        [
+          25.38,
+          -100.19
+        ],
+        [
+          25.48,
+          -100.1
+        ]
+      ],
+      "units": "RGB display intensity",
+      "quality": "visualization_only",
+      "metadata": "/data/sar/nisar-browse/la-boca-2026-11-06-metadata.json",
+      "warnings": [
+        "Vista previa oficial en falso color; no contiene un área de agua derivada.",
+        "Azul no significa necesariamente agua. La fecha NISAR es independiente de la serie Sentinel-1 de 2022."
+      ]
+    },
+    {
+      "id": "nisar-browse-el-cuchillo-2026-10-30",
+      "areaId": "el-cuchillo",
+      "role": "nisar_browse",
+      "title": "NISAR · vista previa, sin área derivada · El Cuchillo",
+      "kind": "image",
+      "date": "2026-10-30T11:59:33.000Z",
+      "mosaicDate": "2026-10-30",
+      "actualLayerTime": "2026-10-30T00:00:00Z",
+      "sourceId": "gibs-nisar-el-cuchillo-2026-10-30",
+      "catalogSourceIds": [
+        "G4411850071-ASF",
+        "G4411845069-ASF"
+      ],
+      "sourceMaturity": "validated",
+      "url": "/data/sar/nisar-browse/el-cuchillo-2026-10-30.png",
+      "bounds": [
+        [
+          25.45,
+          -99.5
+        ],
+        [
+          25.85,
+          -99.15
+        ]
+      ],
+      "units": "RGB display intensity",
+      "quality": "visualization_only",
+      "metadata": "/data/sar/nisar-browse/el-cuchillo-2026-10-30-metadata.json",
+      "warnings": [
+        "Vista previa oficial en falso color; no contiene un área de agua derivada.",
+        "Azul no significa necesariamente agua. La fecha NISAR es independiente de la serie Sentinel-1 de 2022."
+      ]
+    }
+  ],
+  "warnings": [
+    "Official NISAR RGB browse only. No scientific backscatter or water-area measurement is derived.",
+    "Scientific GCOV subsets still require an authorized Earthdata session."
+  ]
+}

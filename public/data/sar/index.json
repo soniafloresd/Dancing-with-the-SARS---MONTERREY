@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-15T11:16:20.949760Z",
+  "status": "partial",
+  "sources": [
+    {
+      "id": "jrc-gsw-extent-v1.5",
+      "title": "JRC Global Surface Water maximum observed extent",
+      "provider": "European Commission Joint Research Centre",
+      "url": "https://global-surface-water.appspot.com/download",
+      "retrievedAt": "2026-11-15T11:14:31.844512Z",
+      "license": "Copernicus free and open access",
+      "version": "1.5 (1984–2024)",
+      "sensor": "Landsat optical archive",
+      "spatialCoverage": "reservoir search areas",
+      "temporalResolution": "1984–2024 aggregate",
+      "units": "water occurrence class",
+      "method": "Historical water envelope used only as processing AOI",
+      "resolutionMeters": 30,
+      "pixelSpacingMeters": 30
+    },
+    {
+      "id": "pc-S1A_IW_GRDH_1SDV_20220720T004215_20220720T004240_044177_0545E1_rtc",
+      "title": "Sentinel-1 RTC 2022-07-20",
+      "provider": "ESA / Microsoft Planetary Computer",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-1-rtc/items/S1A_IW_GRDH_1SDV_20220720T004215_20220720T004240_044177_0545E1_rtc",
+      "retrievedAt": "2026-11-15T11:14:53.438098Z",
+      "license": "proprietary (Copernicus Sentinel data terms)",
+      "version": "sentinel-1-rtc; source product ID and checksum in metadata",
+      "sensor": "Sentinel-1 C-band SAR",
+      "maturity": "Provider RTC product; project classifier unvalidated",
+      "spatialCoverage": [
+        -100.56768376,
+        24.32174767,
+        -97.81621458,
+        26.2369398
+      ],
+      "temporalResolution": "single acquisition",
+      "units": "gamma0 linear; derived water area km2",
+      "method": "Radiometric terrain correction by provider; local constrained Edge-Otsu baseline",
+      "resolutionMeters": [
+        20,
+        22
+      ],
+      "pixelSpacingMeters": 10
+    },
+    {
+      "id": "pc-S1A_IW_GRDH_1SDV_20220109T004209_20220109T004234_041377_04EB61_rtc",
+      "title": "Sentinel-1 RTC 2022-01-09",
+      "provider": "ESA / Microsoft Planetary Computer",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-1-rtc/items/S1A_IW_GRDH_1SDV_20220109T004209_20220109T004234_041377_04EB61_rtc",
+      "retrievedAt": "2026-11-15T11:14:40.614658Z",
+      "license": "proprietary (Copernicus Sentinel data terms)",
+      "version": "sentinel-1-rtc; source product ID and checksum in metadata",
+      "sensor": "Sentinel-1 C-band SAR",
+      "maturity": "Provider RTC product; project classifier unvalidated",
+      "spatialCoverage": [
+        -100.5684793,
+        24.32169574,
+        -97.81670975,
+        26.23680717
+      ],
+      "temporalResolution": "single acquisition",
+      "units": "gamma0 linear; derived water area km2",
+      "method": "Radiometric terrain correction by provider; local constrained Edge-Otsu baseline",
+      "resolutionMeters": [
+        20,
+        22
+      ],
+      "pixelSpacingMeters": 10
+    },
+    {
+      "id": "pc-S1A_IW_GRDH_1SDV_20221117T004217_20221117T004242_045927_057ED0_rtc",
+      "title": "Sentinel-1 RTC 2022-11-17",
+      "provider": "ESA / Microsoft Planetary Computer",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-1-rtc/items/S1A_IW_GRDH_1SDV_20221117T004217_20221117T004242_045927_057ED0_rtc",
+      "retrievedAt": "2026-11-15T11:15:12.233909Z",
+      "license": "proprietary (Copernicus Sentinel data terms)",
+      "version": "sentinel-1-rtc; source product ID and checksum in metadata",
+      "sensor": "Sentinel-1 C-band SAR",
+      "maturity": "Provider RTC product; project classifier unvalidated",
+      "spatialCoverage": [
+        -100.56788205,
+        24.32165578,
+        -97.81601685,
+        26.23693856
+      ],
+      "temporalResolution": "single acquisition",
+      "units": "gamma0 linear; derived water area km2",
+      "method": "Radiometric terrain correction by provider; local constrained Edge-Otsu baseline",
+      "resolutionMeters": [
+        20,
+        22
+      ],
+      "pixelSpacingMeters": 10
+    },
+    {
+      "id": "s2-scl-S2B_14RMN_20220109_0_L2A",
+      "title": "Sentinel-2 SCL optical agreement reference 2022-01-09",
+      "provider": "ESA / Copernicus; COG distribution Element 84",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_14RMN_20220109_0_L2A",
+      "retrievedAt": "2026-11-15T11:15:18.722039Z",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "version": "sentinel-2-l2a; exact product ID in metadata",
+      "sensor": "Sentinel-2 MSI",
+      "maturity": "Automated SCL reference, not ground truth",
+      "spatialCoverage": "cerro-prieto",
+      "temporalResolution": "single acquisition",
+      "units": "SCL class ID",
+      "resolutionMeters": 20,
+      "pixelSpacingMeters": 20,
+      "method": "Class 6 water; compare only clear classes 4,5,6 on 20m grid; post-hoc diagnostic only"
+    },
+    {
+      "id": "s2-scl-S2A_14RMP_20220104_0_L2A",
+      "title": "Sentinel-2 SCL optical agreement reference 2022-01-04",
+      "provider": "ESA / Copernicus; COG distribution Element 84",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_14RMP_20220104_0_L2A",
+      "retrievedAt": "2026-11-15T11:15:19.487749Z",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "version": "sentinel-2-l2a; exact product ID in metadata",
+      "sensor": "Sentinel-2 MSI",
+      "maturity": "Automated SCL reference, not ground truth",
+      "spatialCoverage": "el-cuchillo",
+      "temporalResolution": "single acquisition",
+      "units": "SCL class ID",
+      "resolutionMeters": 20,
+      "pixelSpacingMeters": 20,
+      "method": "Class 6 water; compare only clear classes 4,5,6 on 20m grid; post-hoc diagnostic only"
+    },
+    {
+      "id": "s2-scl-S2B_14RLP_20220109_0_L2A",
+      "title": "Sentinel-2 SCL optical agreement reference 2022-01-09",
+      "provider": "ESA / Copernicus; COG distribution Element 84",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_14RLP_20220109_0_L2A",
+      "retrievedAt": "2026-11-15T11:15:19.692673Z",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "version": "sentinel-2-l2a; exact product ID in metadata",
+      "sensor": "Sentinel-2 MSI",
+      "maturity": "Automated SCL reference, not ground truth",
+      "spatialCoverage": "la-boca",
+      "temporalResolution": "single acquisition",
+      "units": "SCL class ID",
+      "resolutionMeters": 20,
+      "pixelSpacingMeters": 20,
+      "method": "Class 6 water; compare only clear classes 4,5,6 on 20m grid; post-hoc diagnostic only"
+    },
+    {
+      "id": "s2-scl-S2B_14RMN_20220718_0_L2A",
+      "title": "Sentinel-2 SCL optical agreement reference 2022-07-18",
+      "provider": "ESA / Copernicus; COG distribution Element 84",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_14RMN_20220718_0_L2A",
+      "retrievedAt": "2026-11-15T11:15:20.029557Z",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "version": "sentinel-2-l2a; exact product ID in metadata",
+      "sensor": "Sentinel-2 MSI",
+      "maturity": "Automated SCL reference, not ground truth",
+      "spatialCoverage": "cerro-prieto",
+      "temporalResolution": "single acquisition",
+      "units": "SCL class ID",
+      "resolutionMeters": 20,
+      "pixelSpacingMeters": 20,
+      "method": "Class 6 water; compare only clear classes 4,5,6 on 20m grid; post-hoc diagnostic only"
+    },
+    {
+      "id": "s2-scl-S2B_14RMP_20220718_0_L2A",
+      "title": "Sentinel-2 SCL optical agreement reference 2022-07-18",
+      "provider": "ESA / Copernicus; COG distribution Element 84",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_14RMP_20220718_0_L2A",
+      "retrievedAt": "2026-11-15T11:15:21.886796Z",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "version": "sentinel-2-l2a; exact product ID in metadata",
+      "sensor": "Sentinel-2 MSI",
+      "maturity": "Automated SCL reference, not ground truth",
+      "spatialCoverage": "el-cuchillo",
+      "temporalResolution": "single acquisition",
+      "units": "SCL class ID",
+      "resolutionMeters": 20,
+      "pixelSpacingMeters": 20,
+      "method": "Class 6 water; compare only clear classes 4,5,6 on 20m grid; post-hoc diagnostic only"
+    },
+    {
+      "id": "s2-scl-S2B_14RLP_20220718_0_L2A",
+      "title": "Sentinel-2 SCL optical agreement reference 2022-07-18",
+      "provider": "ESA / Copernicus; COG distribution Element 84",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_14RLP_20220718_0_L2A",
+      "retrievedAt": "2026-11-15T11:15:22.237448Z",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "version": "sentinel-2-l2a; exact product ID in metadata",
+      "sensor": "Sentinel-2 MSI",
+      "maturity": "Automated SCL reference, not ground truth",
+      "spatialCoverage": "la-boca",
+      "temporalResolution": "single acquisition",
+      "units": "SCL class ID",
+      "resolutionMeters": 20,
+      "pixelSpacingMeters": 20,
+      "method": "Class 6 water; compare only clear classes 4,5,6 on 20m grid; post-hoc diagnostic only"
+    },
+    {
+      "id": "s2-scl-S2A_14RMN_20221110_0_L2A",
+      "title": "Sentinel-2 SCL optical agreement reference 2022-11-10",
+      "provider": "ESA / Copernicus; COG distribution Element 84",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_14RMN_20221110_0_L2A",
+      "retrievedAt": "2026-11-15T11:15:22.780481Z",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "version": "sentinel-2-l2a; exact product ID in metadata",
+      "sensor": "Sentinel-2 MSI",
+      "maturity": "Automated SCL reference, not ground truth",
+      "spatialCoverage": "cerro-prieto",
+      "temporalResolution": "single acquisition",
+      "units": "SCL class ID",
+      "resolutionMeters": 20,
+      "pixelSpacingMeters": 20,
+      "method": "Class 6 water; compare only clear classes 4,5,6 on 20m grid; post-hoc diagnostic only"
+    },
+    {
+      "id": "s2-scl-S2B_14RMP_20221115_0_L2A",
+      "title": "Sentinel-2 SCL optical agreement reference 2022-11-15",
+      "provider": "ESA / Copernicus; COG distribution Element 84",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_14RMP_20221115_0_L2A",
+      "retrievedAt": "2026-11-15T11:15:24.769491Z",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "version": "sentinel-2-l2a; exact product ID in metadata",
+      "sensor": "Sentinel-2 MSI",
+      "maturity": "Automated SCL reference, not ground truth",
+      "spatialCoverage": "el-cuchillo",
+      "temporalResolution": "single acquisition",
+      "units": "SCL class ID",
+      "resolutionMeters": 20,
+      "pixelSpacingMeters": 20,
+      "method": "Class 6 water; compare only clear classes 4,5,6 on 20m grid; post-hoc diagnostic only"
+    },
+    {
+      "id": "s2-scl-S2B_14RLP_20221115_0_L2A",
+      "title": "Sentinel-2 SCL optical agreement reference 2022-11-15",
+      "provider": "ESA / Copernicus; COG distribution Element 84",
+      "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_14RLP_20221115_0_L2A",
+      "retrievedAt": "2026-11-15T11:15:25.107490Z",
+      "license": "Copernicus Sentinel Data Legal Notice",
+      "version": "sentinel-2-l2a; exact product ID in metadata",
+      "sensor": "Sentinel-2 MSI",
+      "maturity": "Automated SCL reference, not ground truth",
+      "spatialCoverage": "la-boca",
+      "temporalResolution": "single acquisition",
+      "units": "SCL class ID",
+      "resolutionMeters": 20,
+      "pixelSpacingMeters": 20,
+      "method": "Class 6 water; compare only clear classes 4,5,6 on 20m grid; post-hoc diagnostic only"
+    }
+  ],
+  "observations": [
+    {
+      "id": "cerro-prieto-s1-2022-01-09",
+      "areaId": "cerro-prieto",
+      "variable": "surface_water_area",
+      "date": "2022-01-09T00:42:22.434662Z",
+      "value": 5.4105,
+      "unit": "km2",
+      "sourceId": "pc-S1A_IW_GRDH_1SDV_20220109T004209_20220109T004234_041377_04EB61_rtc",
+      "quality": "processed_unvalidated",
+      "coverageFraction": 1.0,
+      "assets": {
+        "maskGeojson": "/data/sar/cerro-prieto-s1-2022-01-09/water.geojson",
+        "radarImage": "/data/sar/cerro-prieto-s1-2022-01-09/radar.png",
+        "bounds": [
+          [
+            24.88679525119117,
+            -99.48498252197682
+          ],
+          [
+            24.94930590556837,
+            -99.38632807717
+          ]
+        ],
+        "metadata": "/data/sar/cerro-prieto-s1-2022-01-09/metadata.json"
+      },
+      "flags": [
+        "experimental_algorithm",
+        "independent_validation_pending",
+        "wind_shadow_dark_soil_not_fully_corrected",
+        "dominant_connected_pool_only"
+      ]
+    },
+    {
+      "id": "el-cuchillo-s1-2022-01-09",
+      "areaId": "el-cuchillo",
+      "variable": "surface_water_area",
+      "date": "2022-01-09T00:42:22.434662Z",
+      "value": 81.5227,
+      "unit": "km2",
+      "sourceId": "pc-S1A_IW_GRDH_1SDV_20220109T004209_20220109T004234_041377_04EB61_rtc",
+      "quality": "processed_unvalidated",
+      "coverageFraction": 1.0,
+      "assets": {
+        "maskGeojson": "/data/sar/el-cuchillo-s1-2022-01-09/water.geojson",
+        "radarImage": "/data/sar/el-cuchillo-s1-2022-01-09/radar.png",
+        "bounds": [
+          [
+            25.501884302063207,
+            -99.42341689666527
+          ],
+          [
+            25.733817508823414,
+            -99.2489656023375
+          ]
+        ],
+        "metadata": "/data/sar/el-cuchillo-s1-2022-01-09/metadata.json"
+      },
+      "flags": [
+        "experimental_algorithm",
+        "independent_validation_pending",
+        "wind_shadow_dark_soil_not_fully_corrected",
+        "dominant_connected_pool_only"
+      ]
+    },
+    {
+      "id": "la-boca-s1-2022-01-09",
+      "areaId": "la-boca",
+      "variable": "surface_water_area",
+      "date": "2022-01-09T00:42:22.434662Z",
+      "value": 2.3294,
+      "unit": "km2",
+      "sourceId": "pc-S1A_IW_GRDH_1SDV_20220109T004209_20220109T004234_041377_04EB61_rtc",
+      "quality": "processed_unvalidated",
+      "coverageFraction": 1.0,
+      "assets": {
+        "maskGeojson": "/data/sar/la-boca-s1-2022-01-09/water.geojson",
+        "radarImage": "/data/sar/la-boca-s1-2022-01-09/radar.png",
+        "bounds": [
+          [
+            25.40186361817404,
+            -100.15650662963401
+          ],
+          [
+            25.449339411268227,
+            -100.12315308755933
+          ]
+        ],
+        "metadata": "/data/sar/la-boca-s1-2022-01-09/metadata.json"
+      },
+      "flags": [
+        "experimental_algorithm",
+        "independent_validation_pending",
+        "wind_shadow_dark_soil_not_fully_corrected",
+        "dominant_connected_pool_only"
+      ]
+    },
+    {
+      "id": "cerro-prieto-s1-2022-07-20",
+      "areaId": "cerro-prieto",
+      "variable": "surface_water_area",
+      "date": "2022-07-20T00:42:27.809937Z",
+      "value": null,
+      "unit": "km2",
+      "sourceId": "pc-S1A_IW_GRDH_1SDV_20220720T004215_20220720T004240_044177_0545E1_rtc",
+      "quality": "failed_quality",
+      "coverageFraction": 1.0,
+      "assets": {
+        "maskGeojson": "/data/sar/cerro-prieto-s1-2022-07-20/water.geojson",
+        "radarImage": "/data/sar/cerro-prieto-s1-2022-07-20/radar.png",
+        "bounds": [
+          [
+            24.88679525119117,
+            -99.48498252197682
+          ],
+          [
+            24.94930590556837,
+            -99.38632807717
+          ]
+        ],
+        "metadata": "/data/sar/cerro-prieto-s1-2022-07-20/metadata.json"
+      },
+      "flags": [
+        "experimental_algorithm",
+        "independent_validation_pending",
+        "wind_shadow_dark_soil_not_fully_corrected",
+        "dominant_connected_pool_only",
+        "weak_or_implausible_histogram_separation"
+      ]
+    },
+    {
+      "id": "el-cuchillo-s1-2022-07-20",
+      "areaId": "el-cuchillo",
+      "variable": "surface_water_area",
+      "date": "2022-07-20T00:42:27.809937Z",
+      "value": null,
+      "unit": "km2",
+      "sourceId": "pc-S1A_IW_GRDH_1SDV_20220720T004215_20220720T004240_044177_0545E1_rtc",
+      "quality": "failed_quality",
+      "coverageFraction": 1.0,
+      "assets": {
+        "maskGeojson": "/data/sar/el-cuchillo-s1-2022-07-20/water.geojson",
+        "radarImage": "/data/sar/el-cuchillo-s1-2022-07-20/radar.png",
+        "bounds": [
+          [
+            25.501884302063207,
+            -99.42341689666527
+          ],
+          [
+            25.733817508823414,
+            -99.2489656023375
+          ]
+        ],
+        "metadata": "/data/sar/el-cuchillo-s1-2022-07-20/metadata.json"
+      },
+      "flags": [
+        "experimental_algorithm",
+        "independent_validation_pending",
+        "wind_shadow_dark_soil_not_fully_corrected",
+        "dominant_connected_pool_only",
+        "weak_or_implausible_histogram_separation"
+      ]
+    },
+    {
+      "id": "la-boca-s1-2022-07-20",
+      "areaId": "la-boca",
+      "variable": "surface_water_area",
+      "date": "2022-07-20T00:42:27.809937Z",
+      "value": 0.7454,
+      "unit": "km2",
+      "sourceId": "pc-S1A_IW_GRDH_1SDV_20220720T004215_20220720T004240_044177_0545E1_rtc",
+      "quality": "processed_unvalidated",
+      "coverageFraction": 1.0,
+      "assets": {
+        "maskGeojson": "/data/sar/la-boca-s1-2022-07-20/water.geojson",
+        "radarImage": "/data/sar/la-boca-s1-2022-07-20/radar.png",
+        "bounds": [
+          [
+            25.40186361817404,
+            -100.15650662963401
+          ],
+          [
+            25.449339411268227,
+            -100.12315308755933
+          ]
+        ],
+        "metadata": "/data/sar/la-boca-s1-2022-07-20/metadata.json"
+      },
+      "flags": [
+        "experimental_algorithm",
+        "independent_validation_pending",
+        "wind_shadow_dark_soil_not_fully_corrected",
+        "dominant_connected_pool_only"
+      ]
+    },
+    {
+      "id": "cerro-prieto-s1-2022-11-17",
+      "areaId": "cerro-prieto",
+      "variable": "surface_water_area",
+      "date": "2022-11-17T00:42:30.457629Z",
+      "value": 9.083,
+      "unit": "km2",
+      "sourceId": "pc-S1A_IW_GRDH_1SDV_20221117T004217_20221117T004242_045927_057ED0_rtc",
+      "quality": "processed_unvalidated",
+      "coverageFraction": 1.0,
+      "assets": {
+        "maskGeojson": "/data/sar/cerro-prieto-s1-2022-11-17/water.geojson",
+        "radarImage": "/data/sar/cerro-prieto-s1-2022-11-17/radar.png",
+        "bounds": [
+          [
+            24.88679525119117,
+            -99.48498252197682
+          ],
+          [
+            24.94930590556837,
+            -99.38632807717
+          ]
+        ],
+        "metadata": "/data/sar/cerro-prieto-s1-2022-11-17/metadata.json"
+      },
+      "flags": [
+        "experimental_algorithm",
+        "independent_validation_pending",
+        "wind_shadow_dark_soil_not_fully_corrected",
+        "dominant_connected_pool_only"
+      ]
+    },
+    {
+      "id": "el-cuchillo-s1-2022-11-17",
+      "areaId": "el-cuchillo",
+      "variable": "surface_water_area",
+      "date": "2022-11-17T00:42:30.457629Z",
+      "value": 94.4452,
+      "unit": "km2",
+      "sourceId": "pc-S1A_IW_GRDH_1SDV_20221117T004217_20221117T004242_045927_057ED0_rtc",
+      "quality": "processed_unvalidated",
+      "coverageFraction": 1.0,
+      "assets": {
+        "maskGeojson": "/data/sar/el-cuchillo-s1-2022-11-17/water.geojson",
+        "radarImage": "/data/sar/el-cuchillo-s1-2022-11-17/radar.png",
+        "bounds": [
+          [
+            25.501884302063207,
+            -99.42341689666527
+          ],
+          [
+            25.733817508823414,
+            -99.2489656023375
+          ]
+        ],
+        "metadata": "/data/sar/el-cuchillo-s1-2022-11-17/metadata.json"
+      },
+      "flags": [
+        "experimental_algorithm",
+        "independent_validation_pending",
+        "wind_shadow_dark_soil_not_fully_corrected",
+        "dominant_connected_pool_only"
+      ]
+    },
+    {
+      "id": "la-boca-s1-2022-11-17",
+      "areaId": "la-boca",
+      "variable": "surface_water_area",
+      "date": "2022-11-17T00:42:30.457629Z",
+      "value": 3.6811,
+      "unit": "km2",
+      "sourceId": "pc-S1A_IW_GRDH_1SDV_20221117T004217_20221117T004242_045927_057ED0_rtc",
+      "quality": "processed_unvalidated",
+      "coverageFraction": 1.0,
+      "assets": {
+        "maskGeojson": "/data/sar/la-boca-s1-2022-11-17/water.geojson",
+        "radarImage": "/data/sar/la-boca-s1-2022-11-17/radar.png",
+        "bounds": [
+          [
+            25.40186361817404,
+            -100.15650662963401
+          ],
+          [
+            25.449339411268227,
+            -100.12315308755933
+          ]
+        ],
+        "metadata": "/data/sar/la-boca-s1-2022-11-17/metadata.json"
+      },
+      "flags": [
+        "experimental_algorithm",
+        "independent_validation_pending",
+        "wind_shadow_dark_soil_not_fully_corrected",
+        "dominant_connected_pool_only"
+      ]
+    }
+  ],
+  "layers": [],
+  "warnings": [
+    "Experimental SAR classification; independent validation pending.",
+    "Surface water area is not reservoir volume or storage percentage.",
+    "Annual views show actual individual acquisitions, not annual means.",
+    "NISAR scientific pixels pending authorized Earthdata access.",
+    "Water areas refer to the dominant connected candidate body; disconnected real pools may be omitted.",
+    "v2 was selected after SCL comparisons; overlap metrics are post-hoc diagnostics, not held-out validation or ground-truth accuracy."
+  ]
+}

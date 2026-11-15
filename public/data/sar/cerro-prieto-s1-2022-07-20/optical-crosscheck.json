@@ -1,0 +1,100 @@
+{
+  "status": "crosschecked_not_ground_truth",
+  "checkedAt": "2026-11-15T11:15:20.029557Z",
+  "observationId": "cerro-prieto-s1-2022-07-20",
+  "maskSha256": "4acd7490cf8c210be48c7e09954028f874611bcd300f2cee2e0b8affa9ad1e48",
+  "sourceProductId": "S2B_14RMN_20220718_0_L2A",
+  "sourceUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_14RMN_20220718_0_L2A",
+  "unsignedAssetUrl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/14/R/MN/2022/7/S2B_14RMN_20220718_0_L2A/SCL.tif",
+  "acquiredAt": "2022-07-18T17:27:02.317000Z",
+  "dateOffsetDays": -1.302378390474537,
+  "referenceSensor": "Sentinel-2 MSI",
+  "reference": "Sen2Cor Level-2A SCL class 6 (water)",
+  "referencePixelSpacingMeters": 20,
+  "comparisonCrs": "EPSG:32614",
+  "comparisonPixelSpacingMeters": 20,
+  "clearAoiFraction": 1.0,
+  "excludedClasses": [
+    0,
+    1,
+    2,
+    3,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "metrics": {
+    "truePositivePixels": 0,
+    "falsePositivePixels": 9742,
+    "falseNegativePixels": 2688,
+    "trueNegativePixels": 72553,
+    "iou": 0.0,
+    "waterPrecision": 0.0,
+    "waterRecall": 0.0,
+    "candidateWaterAreaOnClearPixelsKm2": 3.8968000000000003,
+    "referenceWaterAreaOnClearPixelsKm2": 1.0752000000000002
+  },
+  "sourceProperties": {
+    "created": "2022-11-06T03:22:45.426Z",
+    "platform": "sentinel-2b",
+    "constellation": "sentinel-2",
+    "instruments": [
+      "msi"
+    ],
+    "eo:cloud_cover": 0.446852,
+    "proj:epsg": 32614,
+    "mgrs:utm_zone": 14,
+    "mgrs:latitude_band": "R",
+    "mgrs:grid_square": "MN",
+    "grid:code": "MGRS-14RMN",
+    "view:sun_azimuth": 98.4710829892148,
+    "view:sun_elevation": 71.8540006515852,
+    "s2:degraded_msi_data_percentage": 0.0195,
+    "s2:nodata_pixel_percentage": 0.004101,
+    "s2:saturated_defective_pixel_percentage": 0,
+    "s2:dark_features_percentage": 0.040008,
+    "s2:cloud_shadow_percentage": 0.15849,
+    "s2:vegetation_percentage": 48.35031,
+    "s2:not_vegetated_percentage": 50.861239,
+    "s2:water_percentage": 0.069034,
+    "s2:unclassified_percentage": 0.074067,
+    "s2:medium_proba_clouds_percentage": 0.256964,
+    "s2:high_proba_clouds_percentage": 0.189888,
+    "s2:thin_cirrus_percentage": 0,
+    "s2:snow_ice_percentage": 0,
+    "s2:product_type": "S2MSI2A",
+    "s2:processing_baseline": "04.00",
+    "s2:product_uri": "S2B_MSIL2A_20220718T170859_N0400_R112_T14RMN_20220718T211724.SAFE",
+    "s2:generation_time": "2022-07-18T21:17:24.000000Z",
+    "s2:datatake_id": "GS2B_20220718T170859_028023_N04.00",
+    "s2:datatake_type": "INS-NOBS",
+    "s2:datastrip_id": "S2B_OPER_MSI_L2A_DS_2BPS_20220718T211724_S20220718T172637_N04.00",
+    "s2:granule_id": "S2B_OPER_MSI_L2A_TL_2BPS_20220718T211724_A028023_T14RMN_N04.00",
+    "s2:reflectance_conversion_factor": 0.967818018254293,
+    "datetime": "2022-07-18T17:27:02.317000Z",
+    "s2:sequence": "0",
+    "earthsearch:s3_path": "s3://sentinel-cogs/sentinel-s2-l2a-cogs/14/R/MN/2022/7/S2B_14RMN_20220718_0_L2A",
+    "earthsearch:payload_id": "roda-sentinel2/workflow-sentinel2-to-stac/dbfaf8a383270896766b94769806aefd",
+    "earthsearch:boa_offset_applied": true,
+    "processing:software": {
+      "sentinel2-to-stac": "0.1.0"
+    },
+    "updated": "2022-11-06T03:22:45.426Z"
+  },
+  "method": "Rasterize exported SAR candidate polygons onto common 20m grid; compare only clear SCL vegetation/bare-ground/water pixels within JRC AOI.",
+  "limitations": [
+    "SCL is an independent automated optical classification, not ground truth.",
+    "Water can change between acquisitions; mixed shoreline pixels and co-registration affect agreement.",
+    "This cross-check does not grant validated status to any SAR observation.",
+    "The v2 dominant-component filter was selected after reviewing SCL agreement; these comparisons are post-hoc diagnostics, not held-out validation."
+  ],
+  "attempts": [
+    {
+      "sourceProductId": "S2B_14RMN_20220718_0_L2A",
+      "clearAoiFraction": 1.0
+    }
+  ],
+  "assessmentRole": "posthoc_diagnostic_not_held_out_validation"
+}

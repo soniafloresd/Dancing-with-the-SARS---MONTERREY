@@ -1,0 +1,79 @@
+{
+  "areaId": "monterrey",
+  "area": {
+    "name": "Rectángulo de estudio Monterrey",
+    "bbox": [
+      -100.6,
+      25.5,
+      -100.0,
+      26.0
+    ]
+  },
+  "stacId": "S2B_T14RLP_20261104T172543_L2A",
+  "query": {
+    "collections": "sentinel-2-c1-l2a",
+    "bbox": "-100.6,25.5,-100.0,26.0",
+    "datetime": "2026-08-01T00:00:00Z/2026-11-15T23:59:59Z",
+    "limit": 100,
+    "query": "{\"eo:cloud_cover\": {\"lt\": 20}}"
+  },
+  "acquiredAt": "2026-11-04T17:26:47.436000Z",
+  "retrievedAt": "2026-11-15T11:06:30.407635Z",
+  "assetUrl": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/14/R/LP/2026/11/S2B_T14RLP_20261104T172543_L2A/TCI.tif",
+  "sclUrl": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/14/R/LP/2026/11/S2B_T14RLP_20261104T172543_L2A/SCL.tif",
+  "sceneCloudPercent": 2.357345,
+  "clearFraction": 0.9999827327327327,
+  "validFraction": 0.9999864864864865,
+  "native": {
+    "crs": "EPSG:32614",
+    "transform": [
+      10.0,
+      0.0,
+      300000.0,
+      0.0,
+      -10.0,
+      2900040.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "resolution": [
+      10.0,
+      10.0
+    ],
+    "sourceDimensions": [
+      10980,
+      10980
+    ]
+  },
+  "output": {
+    "crs": "EPSG:4326",
+    "northUp": true,
+    "transform": [
+      0.0004999999999999952,
+      0.0,
+      -100.6,
+      0.0,
+      -0.00045045045045045046,
+      26.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "width": 1200,
+    "height": 1110,
+    "bounds": [
+      [
+        25.5,
+        -100.6
+      ],
+      [
+        26.0,
+        -100.0
+      ]
+    ],
+    "bytes": 389742
+  },
+  "method": "WarpedVRT bilinear true-colour resampling; SCL nearest neighbour; native image mask controls alpha. Context only, no water classification.",
+  "rejectedCandidates": []
+}

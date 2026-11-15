@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-15T11:20:54.575201Z",
+  "status": "access_pending",
+  "sensor": "NISAR L-band SAR",
+  "scientificPixelsProcessed": false,
+  "observations": [
+    {
+      "areaId": "cerro-prieto",
+      "id": "G4411850071-ASF",
+      "productId": "NISAR_L2_PR_GCOV_034_091_A_014_4005_DHDH_A_20261030T115859_20261030T115934_P05036_N_F_J_001",
+      "date": "2026-10-30T11:58:59.000Z",
+      "sourceMaturity": "validated",
+      "collectionShortName": "NISAR_L2_GCOV_V1",
+      "collectionVersion": "1",
+      "maturityDerivation": "Authoritative UMM CollectionReference.ShortName; never filename PR token.",
+      "sourceUrl": "https://cmr.earthdata.nasa.gov/search/concepts/G4411850071-ASF.umm_json",
+      "unsignedDataUrl": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_091_A_014_4005_DHDH_A_20261030T115859_20261030T115934_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_091_A_014_4005_DHDH_A_20261030T115859_20261030T115934_P05036_N_F_J_001.h5",
+      "status": "catalog_only",
+      "quality": "unavailable",
+      "value": null,
+      "unit": "km2",
+      "access": {
+        "status": "authentication_required",
+        "httpStatus": 303,
+        "redirectHost": "d1mv8zhcvry6x4.cloudfront.net",
+        "contentType": "application/json",
+        "acceptRanges": null
+      }
+    },
+    {
+      "areaId": "la-boca",
+      "id": "G4405883944-ASF",
+      "productId": "NISAR_L2_PR_GCOV_035_019_A_014_4005_DHDH_A_20261106T120719_20261106T120754_P05036_N_F_J_001",
+      "date": "2026-11-06T12:07:19.000Z",
+      "sourceMaturity": "validated",
+      "collectionShortName": "NISAR_L2_GCOV_V1",
+      "collectionVersion": "1",
+      "maturityDerivation": "Authoritative UMM CollectionReference.ShortName; never filename PR token.",
+      "sourceUrl": "https://cmr.earthdata.nasa.gov/search/concepts/G4405883944-ASF.umm_json",
+      "unsignedDataUrl": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_035_019_A_014_4005_DHDH_A_20261106T120719_20261106T120754_P05036_N_F_J_001/NISAR_L2_PR_GCOV_035_019_A_014_4005_DHDH_A_20261106T120719_20261106T120754_P05036_N_F_J_001.h5",
+      "status": "catalog_only",
+      "quality": "unavailable",
+      "value": null,
+      "unit": "km2",
+      "access": {
+        "status": "authentication_required",
+        "httpStatus": 303,
+        "redirectHost": "d1mv8zhcvry6x4.cloudfront.net",
+        "contentType": "application/json",
+        "acceptRanges": null
+      }
+    },
+    {
+      "areaId": "el-cuchillo",
+      "id": "G4411845069-ASF",
+      "productId": "NISAR_L2_PR_GCOV_034_091_A_015_4005_DHDH_A_20261030T115933_20261030T120008_P05036_N_F_J_001",
+      "date": "2026-10-30T11:59:33.000Z",
+      "sourceMaturity": "validated",
+      "collectionShortName": "NISAR_L2_GCOV_V1",
+      "collectionVersion": "1",
+      "maturityDerivation": "Authoritative UMM CollectionReference.ShortName; never filename PR token.",
+      "sourceUrl": "https://cmr.earthdata.nasa.gov/search/concepts/G4411845069-ASF.umm_json",
+      "unsignedDataUrl": "https://nisar.asf.earthdatacloud.nasa.gov/NISAR/NISAR_L2_GCOV_V1/NISAR_L2_PR_GCOV_034_091_A_015_4005_DHDH_A_20261030T115933_20261030T120008_P05036_N_F_J_001/NISAR_L2_PR_GCOV_034_091_A_015_4005_DHDH_A_20261030T115933_20261030T120008_P05036_N_F_J_001.h5",
+      "status": "catalog_only",
+      "quality": "unavailable",
+      "value": null,
+      "unit": "km2",
+      "access": {
+        "status": "authentication_required",
+        "httpStatus": 303,
+        "redirectHost": "d1mv8zhcvry6x4.cloudfront.net",
+        "contentType": "application/json",
+        "acceptRanges": null
+      }
+    }
+  ],
+  "warnings": [
+    "Catalog coverage is not a scientific pixel measurement.",
+    "Use a normal authorized Earthdata Login session before bounded scientific reads; do not download full HDF5 products for the demo."
+  ]
+}

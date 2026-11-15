@@ -1,0 +1,100 @@
+{
+  "status": "crosschecked_not_ground_truth",
+  "checkedAt": "2026-11-15T11:15:24.769491Z",
+  "observationId": "el-cuchillo-s1-2022-11-17",
+  "maskSha256": "ebeec60195ff6acd0a1e0f9a234e9ae04fba85890a3f56b427a5a128115c4393",
+  "sourceProductId": "S2B_14RMP_20221115_0_L2A",
+  "sourceUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_14RMP_20221115_0_L2A",
+  "unsignedAssetUrl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/14/R/MP/2022/11/S2B_14RMP_20221115_0_L2A/SCL.tif",
+  "acquiredAt": "2022-11-15T17:26:42.934000Z",
+  "dateOffsetDays": -1.3026333753356483,
+  "referenceSensor": "Sentinel-2 MSI",
+  "reference": "Sen2Cor Level-2A SCL class 6 (water)",
+  "referencePixelSpacingMeters": 20,
+  "comparisonCrs": "EPSG:32614",
+  "comparisonPixelSpacingMeters": 20,
+  "clearAoiFraction": 0.9061477738700413,
+  "excludedClasses": [
+    0,
+    1,
+    2,
+    3,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "metrics": {
+    "truePositivePixels": 197574,
+    "falsePositivePixels": 29460,
+    "falseNegativePixels": 9004,
+    "trueNegativePixels": 176976,
+    "iou": 0.8370431879612604,
+    "waterPrecision": 0.8702396997806496,
+    "waterRecall": 0.956413558074916,
+    "candidateWaterAreaOnClearPixelsKm2": 90.81360000000001,
+    "referenceWaterAreaOnClearPixelsKm2": 82.6312
+  },
+  "sourceProperties": {
+    "created": "2022-11-16T01:16:54.230Z",
+    "platform": "sentinel-2b",
+    "constellation": "sentinel-2",
+    "instruments": [
+      "msi"
+    ],
+    "eo:cloud_cover": 22.705409,
+    "proj:epsg": 32614,
+    "mgrs:utm_zone": 14,
+    "mgrs:latitude_band": "R",
+    "mgrs:grid_square": "MP",
+    "grid:code": "MGRS-14RMP",
+    "view:sun_azimuth": 161.635315374429,
+    "view:sun_elevation": 43.6519648975666,
+    "s2:degraded_msi_data_percentage": 0.0142,
+    "s2:nodata_pixel_percentage": 0,
+    "s2:saturated_defective_pixel_percentage": 0,
+    "s2:dark_features_percentage": 0.021088,
+    "s2:cloud_shadow_percentage": 1.90087,
+    "s2:vegetation_percentage": 35.944802,
+    "s2:not_vegetated_percentage": 37.060699,
+    "s2:water_percentage": 0.915976,
+    "s2:unclassified_percentage": 1.451156,
+    "s2:medium_proba_clouds_percentage": 4.557739,
+    "s2:high_proba_clouds_percentage": 9.758405,
+    "s2:thin_cirrus_percentage": 8.389266,
+    "s2:snow_ice_percentage": 0,
+    "s2:product_type": "S2MSI2A",
+    "s2:processing_baseline": "04.00",
+    "s2:product_uri": "S2B_MSIL2A_20221115T171559_N0400_R112_T14RMP_20221115T194629.SAFE",
+    "s2:generation_time": "2022-11-15T19:46:29.000000Z",
+    "s2:datatake_id": "GS2B_20221115T171559_029739_N04.00",
+    "s2:datatake_type": "INS-NOBS",
+    "s2:datastrip_id": "S2B_OPER_MSI_L2A_DS_2BPS_20221115T194629_S20221115T172147_N04.00",
+    "s2:granule_id": "S2B_OPER_MSI_L2A_TL_2BPS_20221115T194629_A029739_T14RMP_N04.00",
+    "s2:reflectance_conversion_factor": 1.0209123415442,
+    "datetime": "2022-11-15T17:26:42.934000Z",
+    "s2:sequence": "0",
+    "earthsearch:s3_path": "s3://sentinel-cogs/sentinel-s2-l2a-cogs/14/R/MP/2022/11/S2B_14RMP_20221115_0_L2A",
+    "earthsearch:payload_id": "roda-sentinel2/workflow-sentinel2-to-stac/8df0115773c208821a1c50d51fefefb8",
+    "earthsearch:boa_offset_applied": true,
+    "processing:software": {
+      "sentinel2-to-stac": "0.1.0"
+    },
+    "updated": "2022-11-16T01:16:54.230Z"
+  },
+  "method": "Rasterize exported SAR candidate polygons onto common 20m grid; compare only clear SCL vegetation/bare-ground/water pixels within JRC AOI.",
+  "limitations": [
+    "SCL is an independent automated optical classification, not ground truth.",
+    "Water can change between acquisitions; mixed shoreline pixels and co-registration affect agreement.",
+    "This cross-check does not grant validated status to any SAR observation.",
+    "The v2 dominant-component filter was selected after reviewing SCL agreement; these comparisons are post-hoc diagnostics, not held-out validation."
+  ],
+  "attempts": [
+    {
+      "sourceProductId": "S2B_14RMP_20221115_0_L2A",
+      "clearAoiFraction": 0.9061477738700413
+    }
+  ],
+  "assessmentRole": "posthoc_diagnostic_not_held_out_validation"
+}

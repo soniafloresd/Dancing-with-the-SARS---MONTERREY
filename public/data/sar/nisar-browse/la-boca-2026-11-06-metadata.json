@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "areaId": "la-boca",
+  "retrievedAt": "2026-11-15T11:22:42.557387Z",
+  "provider": "NASA GIBS / ASF",
+  "visualizationGuide": "https://nisar-docs.asf.alaska.edu/worldview/",
+  "requestedDate": "2026-11-06",
+  "actualLayerTime": "2026-11-06T00:00:00Z",
+  "actualLayerIdentifier": "NISAR_L2_Geocoded_Polarimetric_Covariance_v1_STD",
+  "timeVerificationUrl": "https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/NISAR_L2_Geocoded_Polarimetric_Covariance/default/2026-11-06/15.625m/12/918/1135.png",
+  "timeVerificationHeaders": {
+    "Layer-Identifier-Request": "NISAR_L2_Geocoded_Polarimetric_Covariance",
+    "Layer-Identifier-Actual": "NISAR_L2_Geocoded_Polarimetric_Covariance_v1_STD",
+    "Layer-Time-Request": "2026-11-06",
+    "Layer-Time-Actual": "2026-11-06T00:00:00Z"
+  },
+  "imageRequestUrl": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?service=WMS&version=1.1.1&request=GetMap&layers=NISAR_L2_Geocoded_Polarimetric_Covariance&styles=&format=image%2Fpng&srs=EPSG%3A4326&bbox=-100.19%2C25.38%2C-100.1%2C25.48&width=624&height=768&time=2026-11-06&transparent=TRUE",
+  "httpStatus": 200,
+  "mimeType": "image/png",
+  "bytes": 1500525,
+  "sha256": "9891019293113a0fb70490076490b3840d644c15c5765e3217e093ef178991ce",
+  "crs": "EPSG:4326",
+  "northUp": true,
+  "bbox": [
+    -100.19,
+    25.38,
+    -100.1,
+    25.48
+  ],
+  "width": 624,
+  "height": 768,
+  "browseOpaqueFraction": 1.0,
+  "visualizationPixelSpacingMeters": 15.625,
+  "outputPixelSpacingDegrees": [
+    0.0001442307692307747,
+    0.00013020833333333517
+  ],
+  "sourceNativeResolution": "Not determined from rendered browse image; GCOV source grid varies by frequency/mode.",
+  "resolutionMethod": "GIBS GCOV layer resamples source products to a nominal 15.625 m visualization grid; WMS renders that layer into the requested bounded image dimensions.",
+  "catalogGranules": [
+    {
+      "id": "G4405883944-ASF",
+      "productId": "NISAR_L2_PR_GCOV_035_019_A_014_4005_DHDH_A_20261106T120719_20261106T120754_P05036_N_F_J_001",
+      "sourceUrl": "https://cmr.earthdata.nasa.gov/search/concepts/G4405883944-ASF.umm_json",
+      "collectionShortName": "NISAR_L2_GCOV_V1",
+      "collectionVersion": "1",
+      "sourceMaturity": "validated",
+      "acquisitionStart": "2026-11-06T12:07:19.000000Z",
+      "acquisitionEnd": "2026-11-06T12:07:54.999342Z"
+    }
+  ],
+  "catalogLinkageLimitation": "Granules match the AOI and actual daily mosaic date; GIBS does not expose per-pixel granule lineage in this response.",
+  "method": "Unmodified NASA daily RGB GCOV false-color visualization, downloaded via public WMS; actual day independently verified from a high-resolution WMTS response and CMR UMM acquisition metadata.",
+  "units": "RGB display intensity",
+  "scientificBackscatterRead": false,
+  "waterAreaDerived": false,
+  "limitations": [
+    "RGB values are not numeric gamma0 backscatter and must not be thresholded for scientific water area.",
+    "Blue can indicate calm water, dry sand or frozen ground; rough water can appear red.",
+    "A daily best-available mosaic may include multiple acquisitions; exact times remain in catalog provenance.",
+    "Opaque browse coverage is not a scientific valid-data fraction."
+  ],
+  "quality": "visualization_only"
+}
