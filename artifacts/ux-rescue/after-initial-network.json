@@ -1,0 +1,22 @@
+{
+  "errors": [],
+  "failures": [],
+  "overflow": {
+    "viewport": 390,
+    "width": 390,
+    "offenders": [
+      "SPAN.marker-dot",
+      "SPAN.marker-dot",
+      "DIV.leaflet-proxy leaflet-zoom-animated",
+      "TABLE.",
+      "CAPTION.",
+      "THEAD.",
+      "TR.",
+      "TH.",
+      "TBODY.",
+      "TR.",
+      "TD.",
+      "A."
+    ]
+  }
+}

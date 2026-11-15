@@ -1,0 +1,88 @@
+{
+  "areaId": "el-cuchillo",
+  "area": {
+    "name": "Entorno ampliado de El Cuchillo",
+    "bbox": [
+      -99.48,
+      25.47,
+      -99.19,
+      25.8
+    ]
+  },
+  "stacId": "S2C_T14RMP_20260920T171743_L2A",
+  "query": {
+    "collections": "sentinel-2-c1-l2a",
+    "bbox": "-99.45,25.59,-99.2,25.78",
+    "datetime": "2026-08-01T00:00:00Z/2026-11-15T23:59:59Z",
+    "limit": 100,
+    "query": "{\"eo:cloud_cover\": {\"lt\": 20}}"
+  },
+  "acquiredAt": "2026-09-20T17:26:43.151000Z",
+  "retrievedAt": "2026-11-15T13:01:46.833686Z",
+  "assetUrl": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/14/R/MP/2026/9/S2C_T14RMP_20260920T171743_L2A/TCI.tif",
+  "sclUrl": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/14/R/MP/2026/9/S2C_T14RMP_20260920T171743_L2A/SCL.tif",
+  "sceneCloudPercent": 13.947856,
+  "clearFraction": 0.9855871012968804,
+  "validFraction": 0.9999991237294077,
+  "native": {
+    "crs": "EPSG:32614",
+    "transform": [
+      10.0,
+      0.0,
+      399960.0,
+      0.0,
+      -10.0,
+      2900040.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "resolution": [
+      10.0,
+      10.0
+    ],
+    "sourceDimensions": [
+      10980,
+      10980
+    ]
+  },
+  "output": {
+    "crs": "EPSG:4326",
+    "northUp": true,
+    "transform": [
+      0.00030494216614091087,
+      0.0,
+      -99.48,
+      0.0,
+      -0.00027500000000000153,
+      25.8,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "width": 951,
+    "height": 1200,
+    "bounds": [
+      [
+        25.47,
+        -99.48
+      ],
+      [
+        25.8,
+        -99.19
+      ]
+    ],
+    "bytes": 337934,
+    "sha256": "c69f432ee9f52d0cb123d59a818a8968074e531343a57edbdd643be7a24e15af"
+  },
+  "method": "WarpedVRT bilinear true-colour resampling; SCL nearest neighbour; native image mask controls alpha. Context only, no water classification.",
+  "rejectedCandidates": [
+    {
+      "id": "S2A_T14RMP_20261012T172020_L2A",
+      "reason": "Read failed. See previous exception for details."
+    }
+  ],
+  "originalMetadata": "/data/urban/satellite-el-cuchillo-metadata.json",
+  "originalMetadataSha256": "3db1ded612d755b7bb9042b4d7e25eeb9c348477714304aa1619405a56666ecd",
+  "change": "Expanded display crop from the same original scene; no SAR geometry or acquisition date modified."
+}

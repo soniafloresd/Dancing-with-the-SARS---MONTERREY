@@ -1,4 +1,5 @@
 """Run: .venv/Scripts/python tests/urban_test.py"""
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -62,6 +63,54 @@ class UrbanScienceTests(unittest.TestCase):
 
 
 class RealArtifactTests(unittest.TestCase):
+    def test_extended_cuchillo_context_covers_real_sar_without_changing_scene(self):
+        public = ROOT / "public"
+        metadata_path = public / "data/context/satellite-el-cuchillo-extended-metadata.json"
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        original_path = public / metadata["originalMetadata"].lstrip("/")
+        original = json.loads(original_path.read_text(encoding="utf-8"))
+        self.assertEqual(hashlib.sha256(original_path.read_bytes()).hexdigest(), metadata["originalMetadataSha256"])
+        for key in ["stacId", "acquiredAt", "assetUrl", "sclUrl", "native"]:
+            self.assertEqual(metadata[key], original[key], f"Extended context must retain original {key}")
+        self.assertEqual(metadata["stacId"], "S2C_T14RMP_20260920T171743_L2A")
+        self.assertEqual(metadata["acquiredAt"], "2026-09-20T17:26:43.151000Z")
+        output = metadata["output"]
+        self.assertEqual(output["crs"], "EPSG:4326")
+        self.assertTrue(output["northUp"])
+        (south, west), (north, east) = output["bounds"]
+        sar = json.loads((public / "data/sar/index.json").read_text(encoding="utf-8"))
+        records = [row for row in sar["observations"] if row["areaId"] == "el-cuchillo"]
+        self.assertGreater(len(records), 0)
+        for row in records:
+            (s, w), (n, e) = row["assets"]["bounds"]
+            with self.subTest(acquiredAt=row["date"]):
+                self.assertLessEqual(south, s)
+                self.assertLessEqual(west, w)
+                self.assertGreaterEqual(north, n)
+                self.assertGreaterEqual(east, e)
+        image_path = public / "data/context/satellite-el-cuchillo-extended.webp"
+        self.assertEqual(hashlib.sha256(image_path.read_bytes()).hexdigest(), output["sha256"])
+        self.assertEqual(image_path.stat().st_size, output["bytes"])
+        self.assertLess(output["bytes"], 1_000_000)
+        with Image.open(image_path) as image:
+            self.assertEqual(image.mode, "RGBA")
+            self.assertEqual(image.size, (output["width"], output["height"]))
+            self.assertEqual(image.size, (951, 1200))
+            valid_fraction = float((np.asarray(image.getchannel("A")) > 0).mean())
+            self.assertAlmostEqual(valid_fraction, metadata["validFraction"])
+        self.assertGreaterEqual(metadata["validFraction"], .98)
+        self.assertGreaterEqual(metadata["clearFraction"], .90)
+        original_image = public / "data/urban/satellite-el-cuchillo.webp"
+        self.assertEqual(hashlib.sha256(original_image.read_bytes()).hexdigest(),
+                         "bb00b9b65e31c7bda173cfb76ab8cc161bfa1ecc400c1e515d720cb379418ede")
+        for filename in ["index.json", "satellite.json"]:
+            dataset = json.loads((public / "data/urban" / filename).read_text(encoding="utf-8"))
+            layer = next(row for row in dataset["layers"] if row["id"] == "satellite-el-cuchillo")
+            self.assertEqual(layer["date"], metadata["acquiredAt"])
+            self.assertEqual(layer["bounds"], output["bounds"])
+            self.assertEqual(layer["url"], "/data/context/satellite-el-cuchillo-extended.webp")
+            self.assertEqual(layer["metadata"], "/data/context/satellite-el-cuchillo-extended-metadata.json")
+
     def test_ghsl_epochs_keep_comparable_boundary_units_and_year_precision(self):
         directory = ROOT / "public" / "data" / "urban"
         path = directory / "ghsl.json"

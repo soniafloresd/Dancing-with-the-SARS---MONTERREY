@@ -6,9 +6,9 @@ Proyecto NASA Space Apps 2026. Repositorio original: **Dancing-with-the-SARS---M
 
 ## AQUA PULSE · versión 2 — 15 noviembre 2026
 
-La ruta principal sirve el nuevo observatorio; el catálogo original sigue disponible en `/index.html`, sin eliminar su código ni su historial.
+La ruta principal sirve el observatorio con una entrada ciudadana: **¿Cómo está el agua?, ¿Cómo cambió la ciudad?, ¿Qué podría pasar? y ¿Qué puedo hacer?** La vista inicial explora **2022**, con La Boca seleccionada, el volumen oficial y su fecha visibles. **Ver datos recientes** lleva a 2026. El catálogo original sigue disponible en `/index.html`, sin eliminar su código ni su historial.
 
-- Mapa Leaflet de las tres presas con marcadores, selección, vista regional y capas independientes.
+- Mapa Leaflet de las tres presas con agua candidata vectorial sobre contexto satelital fechado. **Ver imagen radar original** abre una imagen secundaria con procedencia y calidad; el radar gris no se superpone al mapa principal. Los límites experimentales permanecen visibles.
 - 30 observaciones reales Sentinel-1 RTC de las tres presas, en diez fechas seleccionadas entre noviembre de 2015 y noviembre de 2026: 24 áreas candidatas experimentales y seis clasificaciones rechazadas. Los rechazos conservan el radar y la evidencia, con área `null` y sin máscara de agua aceptada en el mapa. Las nueve observaciones originales de 2022 permanecen intactas.
 - Línea temporal global con selección de año desde 1975, mes y fecha concreta, reproducción y comparador antes/después. Consultar una fecha no crea una observación: cada capa conserva su fecha real y señala la evidencia anterior o ausente. No se interpolan máscaras ni se reconstruyen polígonos a partir del volumen.
 - 123 registros oficiales de almacenamiento en hm³, 41 por presa: 111 observados y 12 estimaciones oficiales señaladas. Seis fuentes CONAGUA/SMN, SADM y Gobierno de Nuevo León, con periodos discontinuos entre octubre de 2021 y el 12 de octubre de 2026. La suma de las tres presas exige fecha y precisión temporal compatibles.
@@ -16,11 +16,15 @@ La ruta principal sirve el nuevo observatorio; el catálogo original sigue dispo
 - Tres vistas previas oficiales NISAR GCOV en color, descargadas de NASA GIBS: Cerro Prieto y El Cuchillo, 30 octubre 2026; La Boca, 6 noviembre 2026. La fecha efectiva se verificó contra cabeceras GIBS y metadatos CMR. Son visualizaciones de radar real, **sin área derivada**; su modo temporal está separado de Sentinel-1.
 - Catálogo NISAR auténtico con madurez separada. Los productos de origen de estas tres vistas pertenecen a la colección validada; eso no valida una clasificación propia. El procesamiento numérico de HDF5 sigue pendiente de acceso Earthdata; **NISAR no observó la sequía de 2022**.
 
-- Exploración multivariable con unidades originales, índices por variable y pares temporales compatibles para correlación. Los 1,836 registros ERA5 de periodos de 2022/2024 son reanálisis modelado, no estaciones ni promedios de cuenca; una relación visual no demuestra causalidad.
+- Exploración multivariable en una sola gráfica dentro de ese módulo: inicia con agua y lluvia de 2022 y ofrece los presets **Agua y lluvia**, **Clima y sequía** y **Urbanización y agua**, con un máximo de cuatro series. El índice 0–100 permite comparar patrones; las unidades originales comparten eje solo cuando son compatibles. Cada punto conserva valor, unidad, fecha, calidad y fuente. Los 1,836 registros ERA5 de periodos de 2022/2024 son reanálisis modelado, no estaciones ni promedios de cuenca; una relación visual no demuestra causalidad.
 - Módulo **Pronóstico** con persistencia y escenarios exploratorios de 30/60/90 días basados en percentiles P25/P75 de cambios mensuales históricos. No es una regresión ni un pronóstico hidrológico operativo: la lluvia y el área SAR no se convierten en volumen. El contexto meteorológico NOAA GFS a 16 días y la referencia ERA5 2015–2024 conservan sus fechas propias.
 - **Actuar** ofrece consejos con fuentes para los perfiles Ciudadanía y Agricultura. Son reglas educativas relacionadas con el escenario y el contexto disponible; no anuncian cortes de agua, asignaciones de riego ni instrucciones personalizadas de una autoridad.
 
 Dynamic World, DENUE y cuatro épocas GHSL siguen pendientes por causas documentadas. El [estado de la versión 2](docs/iteration2-validation.md) separa datos incluidos, comprobaciones y bloqueos.
+
+El rescate de interfaz añade divulgación progresiva mediante **Herramientas avanzadas**, sin ocultar la gráfica multivariable en la vista básica. En móvil, las tres presas forman una fila compacta con volumen y fecha propios y el acceso **Explorar el mapa** permanece visible. La vista de ciudad conserva su contexto al cambiar el calendario; sus controles de capa sustituyen a los del agua. GHSL muestra carga, error y reintento, con protección frente a respuestas de una época anterior. El [registro de UX](docs/ux-rescue-validation.md) documenta los cambios y las capturas reales.
+
+El contexto óptico de El Cuchillo se amplió para cubrir todos sus recortes SAR publicados, incluida la parte sur de la presa. Procede de la **misma escena Sentinel-2 del 20 de septiembre de 2026**; el archivo y los metadatos originales permanecen intactos. La ampliación no cambia las observaciones SAR, los registros hidrológicos ni los escenarios. [Procedencia y comprobaciones del mapa](docs/map-rescue.md).
 
 ### Ejecutar y comprobar
 
@@ -44,7 +48,7 @@ El [respaldo de presentación](http://127.0.0.1:4173/backup.html) conserva el **
 
 | Componente | Implementación |
 |---|---|
-| Interfaz | `public/aqua.html`, `aqua.css`, módulos `aqua*.mjs`; HTML/CSS/JavaScript sin framework |
+| Interfaz | `public/aqua.html`, `aqua.css`, `aqua-iteration2.css`, `aqua-rescue.css`, módulos `aqua*.mjs`; HTML/CSS/JavaScript sin framework |
 | Mapa | Leaflet 1.9.4, GeoJSON y PNG/WebP pequeños en EPSG:4326 |
 | Servidor local | `src/server.mjs`, Node HTTP; escucha solo en 127.0.0.1 |
 | Catálogo NISAR | NASA CMR/ASF, snapshots originales en `data/` |
@@ -78,9 +82,13 @@ Importa este repositorio, selecciona Node.js 24 y deja que `vercel.json` defina 
 
 ### Estado de verificación
 
-La compilación local y las pruebas de lógica, API, contratos, fechas, datos y procesamiento forman parte del cierre de integración. Las pruebas DOM son complementarias: no sustituyen comprobar el diseño en un navegador real. En V2, una lectura del árbol de accesibilidad de Chrome confirmó el selector 2025, el mapa con adquisición del 16 de julio de 2025 y la gráfica con fecha global 2025. Es una comprobación parcial de lectura; los errores de captura/geometry y timeout impiden declarar aprobada la revisión visual de escritorio y móvil.
+El cierre anterior de V2 registró **80/80 pruebas Node y 26/26 pruebas Python aprobadas**, además de `npm run build`. Las 16 pruebas SAR forman parte del control Python; también se comprobó la preservación íntegra de los 45 archivos de las nueve observaciones de 2022. El rescate de interfaz no reprocesa ni modifica esos datos.
 
-El cierre automatizado de V2 registra **80/80 pruebas Node y 26/26 pruebas Python aprobadas**, además de `npm run build`. Incluye integración temporal, comparación GHSL y enlace entre escenarios y consejos. Las 16 pruebas SAR forman parte de ese control Python; también se comprobó la preservación íntegra de los 45 archivos de las nueve observaciones de 2022. El [registro V2](docs/iteration2-validation.md) separa estas comprobaciones de la revisión visual pendiente. La decodificación, duración, dimensiones y hashes del MP4 corresponden al respaldo V1.
+La matriz de Chrome aislado con Playwright, autorizada por el usuario, pasó de nuevo después de la corrección del radar secundario y la ampliación del contexto óptico. El [informe final de navegador](artifacts/ux-rescue/browser-report.json) registra `passed: true` el **15 de noviembre de 2026 a las 13:02:57 UTC**. No hubo excepciones de página ni errores de red o consola durante la operación normal. Los tres HTTP 503 y sus mensajes de consola fueron provocados para comprobar los dos reintentos automáticos y la recuperación manual de GHSL. Los cinco anchos —1440, 1024, 768, 390 y 320 px— no presentaron desbordamiento horizontal del documento.
+
+Las capturas finales se inspeccionaron, incluidas [antes del mapa](artifacts/ux-rescue/before-map-desktop.png), [después del mapa](artifacts/ux-rescue/after-map-desktop.png), [gráfica de escritorio](artifacts/ux-rescue/after-chart-desktop.png), [entrada móvil](artifacts/ux-rescue/after-mobile.png) y [mapa móvil](artifacts/ux-rescue/after-map-mobile.png). Esto supera la limitación de captura de la revisión anterior; no constituye validación científica de las capas ni una auditoría completa de accesibilidad.
+
+El cierre registra **94/94 pruebas Node, 27/27 Python y `npm run build` aprobados**. Incluye seis pruebas del mapa con Leaflet real, la retirada de imágenes GHSL antes de eliminar sus listeners y una regresión del radar secundario al cambiar a 1975 que falló antes de la corrección y pasó después. La nueva prueba Python verifica escena y fecha originales, cobertura, transparencia y hashes del contexto ampliado de El Cuchillo. El [registro de UX](docs/ux-rescue-validation.md) conserva el detalle del cierre. La decodificación, duración, dimensiones y hashes del MP4 corresponden al respaldo V1 conservado.
 
 El primer push seguro está en [`a9ebe03`](https://github.com/soniafloresd/Dancing-with-the-SARS---MONTERREY/commit/a9ebe03db43098944ee85193ddc9cea003cde834), que integra ambos historiales. Los avances posteriores se publican sin force push. El MVP se publicó en [`dcc5d29`](https://github.com/soniafloresd/Dancing-with-the-SARS---MONTERREY/commit/dcc5d2972e0d938d851e7254de70160cc1e39cca). El acceso Git autenticado funciona, pero la API anónima de GitHub devuelve 404 para el repositorio (15 noviembre 2026): el acceso público no está verificado. Revisar la visibilidad desde la cuenta propietaria antes de compartirlo con jueces; no se han modificado sus permisos.
 

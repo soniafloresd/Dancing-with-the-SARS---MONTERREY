@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-11-15T13:02:57.576Z",
+  "checks": [
+    "Default 2022: two useful series, all calendar years, zero radar rasters on main map",
+    "Three reservoirs, historical/recent years and separate decoded original radar preview",
+    "Six GHSL epochs, held 2020 disclosure, independent toggle, zoom and authentic comparison",
+    "Rapid date changes with a delayed image finish on the requested epoch",
+    "Injected HTTP503: two automatic retries, visible error, manual retry recovers",
+    "One/two/three series, original tooltips, one compatible raw axis, three presets, compact no-data state",
+    "1440/1024/768/390/320 layouts without document overflow; advanced and NISAR controls remain functional"
+  ],
+  "pageErrors": [],
+  "httpErrors": [
+    {
+      "phase": "injected-urban-failure",
+      "url": "http://127.0.0.1:4173/data/urban/ghsl-built-1985.webp",
+      "status": 503
+    },
+    {
+      "phase": "injected-urban-failure",
+      "url": "http://127.0.0.1:4173/data/urban/ghsl-built-1985.webp?aqua_retry=20-2-1794747791065",
+      "status": 503
+    },
+    {
+      "phase": "injected-urban-failure",
+      "url": "http://127.0.0.1:4173/data/urban/ghsl-built-1985.webp?aqua_retry=20-3-1794747792385",
+      "status": 503
+    }
+  ],
+  "consoleErrors": [
+    {
+      "phase": "injected-urban-failure",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "phase": "injected-urban-failure",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    },
+    {
+      "phase": "injected-urban-failure",
+      "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "viewport": 1440,
+      "documentWidth": 1440
+    },
+    {
+      "width": 1024,
+      "viewport": 1024,
+      "documentWidth": 1024
+    },
+    {
+      "width": 768,
+      "viewport": 768,
+      "documentWidth": 768
+    },
+    {
+      "width": 390,
+      "viewport": 390,
+      "documentWidth": 390
+    },
+    {
+      "width": 320,
+      "viewport": 320,
+      "documentWidth": 320
+    }
+  ],
+  "passed": true
+}

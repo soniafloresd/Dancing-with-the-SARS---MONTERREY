@@ -1,0 +1,51 @@
+{
+  "layer": {
+    "id": "satellite-el-cuchillo",
+    "areaId": "el-cuchillo",
+    "role": "satellite_context",
+    "title": "Satélite · Entorno de El Cuchillo · 2026-09-20",
+    "kind": "image",
+    "date": "2026-09-20T17:26:43.151000Z",
+    "sourceId": "s2-context-el-cuchillo-2026-09-20",
+    "url": "/data/context/satellite-el-cuchillo-extended.webp",
+    "bounds": [
+      [
+        25.47,
+        -99.48
+      ],
+      [
+        25.8,
+        -99.19
+      ]
+    ],
+    "metadata": "/data/context/satellite-el-cuchillo-extended-metadata.json",
+    "units": "RGB",
+    "quality": "processed_unvalidated",
+    "warnings": [
+      "Imagen óptica de contexto con fecha propia; no representa la fecha seleccionada del radar ni una medición de agua."
+    ]
+  },
+  "source": {
+    "id": "s2-context-el-cuchillo-2026-09-20",
+    "title": "Sentinel-2 RGB · Entorno de El Cuchillo · 2026-09-20",
+    "provider": "Copernicus / ESA; COG delivery Element 84",
+    "url": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/S2C_T14RMP_20260920T171743_L2A",
+    "retrievedAt": "2026-11-15T13:01:46.833686Z",
+    "license": "Copernicus Sentinel Data Legal Notice; Contains modified Copernicus Sentinel data 2026",
+    "version": "sentinel-2-c1-l2a",
+    "sensor": "Sentinel-2 MSI",
+    "spatialCoverage": {
+      "name": "Entorno ampliado de El Cuchillo",
+      "bbox": [
+        -99.48,
+        25.47,
+        -99.19,
+        25.8
+      ]
+    },
+    "temporalResolution": "single dated acquisition",
+    "units": "RGB display intensity",
+    "resolutionMeters": 10,
+    "method": "WarpedVRT bilinear true-colour resampling; SCL nearest neighbour; native image mask controls alpha. Context only, no water classification."
+  }
+}

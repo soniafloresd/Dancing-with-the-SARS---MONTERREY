@@ -1,5 +1,21 @@
 # AQUA PULSE delivery board
 
+## UX and map rescue — 15 November 2026
+
+Baseline f97109f preserved on backup/aqua-before-ux-rescue-20261115. Root coordinates integration and Git; three independent native workers share four total slots. Existing scientific records and original demo remain available.
+
+| Component | Owner | Status / evidence |
+|---|---|---|
+| Citizen experience and responsive design | Design Director / historical_sar_plan | Integrated: four questions, basic/advanced controls, dated storage, compact mobile cards, original radar in a separate disclosure. aqua.html, aqua-rescue.css; README/demo documentation. |
+| Leaflet and urban loading | Geospatial Debugger / frontend | Integrated: transparent water geometry, six authentic GHSL epochs with load/error/retry and stale-response protection. Real browser discovered retired overlays receiving zoom events; remove-before-off order fixes Leaflet cleanup. Six map regressions pass. |
+| Single multivariable chart | Data Visualization Engineer / planning_audit | Integrated: water/rain default in 2022, three presets, up to four series, compatible raw axis, normalized view and original-value inspector. Twelve module tests pass. |
+| Integration and evidence | root | Calendar retains water/city context, original radar never covers map, all three reservoirs verified. Chrome isolated profile authorized by user; desktop and mobile screenshots captured before/after. |
+| Independent QA | planning_audit + root | Delayed secondary radar load after selecting 1975 reproduced, fixed and regression passed; returning to 2022/2026 recovers the actual dated PNG. |
+| El Cuchillo optical context | frontend + root | Expanded crop from the same 20 September 2026 scene covers all authentic SAR bounds. Original image retained; new 338 KB image has source, metadata and SHA-256. Scientific observations unchanged. |
+| Final verification and publication | root | 94 Node and 27 Python tests plus build passed. Chrome matrix passed after final changes: dates, six urban epochs, rapid changes, zoom, manual recovery after three injected HTTP503 failures, chart selection, five widths without document overflow. Ready for safe publication to spaceapps/main. |
+
+Evidence: artifacts/ux-rescue/browser-report.json, scripts/verify-ux-rescue.mjs, docs/ux-rescue-validation.md. The only console/network failures in the successful matrix were deliberately injected recovery checks. Native screenshot failure from the earlier iteration is superseded by this authorized isolated-browser verification. No external deployment performed.
+
 ## Iteration 2 — authorized 15 November 2026
 
 Delivered locally and published as be79d0e (source evidence) and d44a3fb (calendar, charts, scenarios and advice). Automated verification: 80 Node tests, 26 Python tests and production build passed. The original demo and history remain available. Native Chrome accessibility confirms 2025 synchronization; screenshots still time out, so desktop/mobile appearance is not certified. Remaining source limits and the explicitly preserved V1 backup are documented in docs/iteration2-validation.md.

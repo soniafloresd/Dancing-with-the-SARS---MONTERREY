@@ -177,8 +177,8 @@ async function controllerFixture(t) {
   f.replace('clearInterval', id => timers.delete(id));
   // Deliberately no window.L: verify the advertised chart/data fallback when Leaflet fails.
   await import(`${new URL('../public/aqua.mjs', import.meta.url).href}?dom-test=${++controllerInstance}`);
-  for (let i = 0; i < 50 && !/registros oficiales|No se pudo iniciar/.test(f.query('#app-status').textContent); i++) await new Promise(setImmediate);
-  assert.match(f.query('#app-status').textContent, /registros oficiales/);
+  for (let i = 0; i < 50 && !f.query('#app-status').dataset.fullStatus && !/No se pudo iniciar/.test(f.query('#app-status').textContent); i++) await new Promise(setImmediate);
+  assert.match(f.query('#app-status').dataset.fullStatus ?? '', /registros oficiales/);
   assert.equal(f.query('#app-status').classList.contains('error'), false);
   return { ...f, requests, timers };
 }
@@ -188,12 +188,12 @@ test('controller keeps official chart, story navigation, provenance, and failed-
   assert.equal(f.query('#map-error').hidden, false);
   assert.match(f.query('#map-error').textContent, /Leaflet/);
   assert.equal(f.all('#reservoir-cards button').length, 3);
-  const currentYear = String(new Date().getUTCFullYear());
-  assert.equal(f.all('#storage-chart tbody tr').length, observations.filter(row=>row.date.startsWith(currentYear)).length);
+  assert.equal(f.query('#timeline-date').textContent, '2022', 'the opening period includes actual storage and weather');
+  assert.equal(f.all('#storage-chart tbody tr').length, observations.filter(row=>row.date.startsWith('2022')).length);
   assert.equal(f.requests.length, 7);
   assert.ok(f.query('[data-forecast-control="horizon"]'), 'the real forecast module must initialize, not only its fallback');
-  assert.match(f.query('#app-status').textContent, /3 vistas NISAR/);
-  assert.match(f.query('#app-status').textContent, /NISAR RGB no produce métricas de agua/);
+  assert.match(f.query('#app-status').dataset.fullStatus, /3 vistas NISAR/);
+  assert.match(f.query('#app-status').dataset.fullStatus, /NISAR RGB no produce métricas de agua/);
   const links = f.all('#source-list a');
   for (const source of [...storage.sources, ...sar.sources, ...urban.sources, ...nisar.sources]) {
     if (source.url) assert.ok(links.some(link => link.href === source.url), `missing source ${source.id}`);
@@ -342,6 +342,86 @@ test('a freely requested day synchronizes the dashboard without adding a satelli
   assert.match(f.query('#map-observation-status').textContent, /última imagen real/);
   assert.ok(f.query('#storage-chart .aq-chart-date-status').textContent.includes(labelDate('2025-10-07')));
   assert.match(f.query('#multivariable-chart .multi-context').textContent, /2025/);
+});
+
+test('citizen controls preserve science while isolating the original radar from the map', async t => {
+  const f = await controllerFixture(t);
+  assert.equal(f.window.document.body.dataset.experience, 'basic');
+  assert.equal(f.query('#layer-radar').checked, false);
+  assert.equal(f.query('#radar-preview-image').hasAttribute('src'), false, 'closed radar preview does not load a raster');
+  assert.match(f.query('#hero-storage-name').textContent, /La Boca/);
+  assert.match(f.query('#hero-storage-date').textContent, /2022/);
+  f.click(f.query('#experience-toggle'));
+  assert.equal(f.window.document.body.dataset.experience, 'advanced');
+  assert.equal(f.query('#experience-toggle').getAttribute('aria-pressed'), 'true');
+  f.query('#radar-details').open = true; f.event(f.query('#radar-details'), 'toggle');
+  assert.equal(f.query('#layer-radar').checked, true);
+  assert.match(f.query('#radar-preview-image').getAttribute('src'), /la-boca.*radar\.png/);
+  assert.match(f.query('#radar-preview-caption').textContent, /2022/);
+  f.query('#radar-details').open = false; f.event(f.query('#radar-details'), 'toggle');
+  assert.equal(f.query('#radar-preview-image').hidden, true);
+  f.click(f.query('#latest-evidence'));
+  assert.equal(f.query('#timeline-date').textContent, String(new Date().getUTCFullYear()));
+  assert.match(f.query('#hero-storage-date').textContent, /2026/);
+});
+
+test('late radar load cannot reveal a future image after selecting a date without an acquisition', async t => {
+  const f = await controllerFixture(t);
+  const details = f.query('#radar-details'), year = f.query('#timeline-year');
+  details.open = true; f.event(details, 'toggle');
+  const original = latestAt(sar.observations, 'la-boca', 'surface_water_area', '2022');
+  assert.ok(original?.assets?.radarImage);
+  assert.equal(f.query('#radar-preview-image').getAttribute('src'), original.assets.radarImage);
+
+  // Image requests are the boundary: jsdom never downloads/decodes a raster.
+  // Dispatch the pending 2022 completion after the user has moved to 1975.
+  year.value = '1975'; f.event(year, 'change');
+  let image = f.query('#radar-preview-image');
+  assert.equal(image.hidden, true);
+  f.event(image, 'load');
+  assert.equal(image.hidden, true, 'a late completion must not reveal the old 2022 radar in the 1975 query');
+  assert.equal(image.hasAttribute('src'), false, 'a date without an acquisition clears the old image request');
+  assert.equal(f.query('#radar-preview-empty').hidden, false);
+  assert.match(f.query('#radar-preview-caption').textContent, /No se sustituye una adquisición ausente/);
+  assert.equal(f.query('#radar-preview-link').hidden, true);
+
+  // Returning to either real period must recover with that period's actual PNG
+  // and acquisition date, rather than leaving the secondary view unusable.
+  for (const value of ['2022', '2026', '2022']) {
+    year.value = value; f.event(year, 'change');
+    const row = latestAt(sar.observations, 'la-boca', 'surface_water_area', value);
+    image = f.query('#radar-preview-image');
+    assert.equal(image.getAttribute('src'), row.assets.radarImage);
+    const png = await readFile(new URL(`../public${row.assets.radarImage}`, import.meta.url));
+    assert.equal(png.toString('ascii', 1, 4), 'PNG');
+    Object.defineProperties(image, {
+      complete: { configurable: true, get: () => true },
+      naturalWidth: { configurable: true, get: () => png.readUInt32BE(16) },
+      naturalHeight: { configurable: true, get: () => png.readUInt32BE(20) },
+      currentSrc: { configurable: true, get: () => image.src },
+    });
+    f.event(image, 'load');
+    assert.equal(image.hidden, false, `the valid ${value} image recovers after loading`);
+    assert.equal(f.query('#radar-preview-empty').hidden, true);
+    assert.ok(image.alt.includes(labelDate(row.date)));
+    assert.ok(f.query('#radar-preview-caption').textContent.includes(labelDate(row.date)));
+    assert.equal(f.query('#radar-preview-link').getAttribute('href'), row.assets.metadata);
+  }
+});
+
+test('city context survives selecting an arbitrary calendar year and reports held authentic epochs', async t => {
+  const f = await controllerFixture(t);
+  f.click(f.query('#nav-city'));
+  const year = f.query('#timeline-year'); year.value='1976'; f.event(year,'change');
+  assert.equal(f.query('#selected-name').textContent, 'Monterrey');
+  assert.equal(f.query('#timeline-date').textContent, '1976');
+  assert.match(f.query('#surface-date').textContent, /1975/);
+  assert.equal(f.query('#urban-layer-status').hidden, false);
+  assert.match(f.query('#urban-layer-message').textContent, /No hay observación disponible.*1975/);
+  f.query('#layer-urban').checked=false; f.event(f.query('#layer-urban'),'change');
+  assert.match(f.query('#urban-layer-message').textContent, /desactivada/);
+  f.click(f.query('#nav-water'));
+  assert.equal(f.query('#selected-name').textContent, 'La Boca');
 });
 
 test('forecast controls update contextual advice while preserving the selected user profile', async t => {

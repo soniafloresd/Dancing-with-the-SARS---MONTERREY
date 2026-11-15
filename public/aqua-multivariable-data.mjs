@@ -11,6 +11,36 @@ export const VARIABLES = {
   et0: { name:'Evapotranspiración de referencia ET₀', unit:'mm/día', color:'#d4a3d8' },
   built_up_area: { name:'Superficie construida · GHSL', unit:'km²', color:'#d6d797' },
 };
+export const MAX_SERIES = 4;
+export const PRESETS = {
+  water: { name:'Agua y lluvia', variables:['storage','precipitation'], date:'2022', scope:'year' },
+  climate: { name:'Clima y sequía', variables:['precipitation','temperature','relative_humidity','et0'], date:'2022', scope:'year' },
+  urban: { name:'Urbanización y agua', variables:['built_up_area','storage'], scope:'archive' },
+};
+
+// Separate reporting precisions; an isolated GHSL epoch never becomes an annual curve.
+export function timeSeriesSegments(rows) {
+  const groups=new Map(),segments=[];
+  for(const row of rows) {
+    const precision=row.granularity??(row.date.length===4?'year':row.date.length===7?'month':'day');
+    if(!groups.has(precision))groups.set(precision,[]);
+    groups.get(precision).push(row);
+  }
+  for(const [precision,group] of groups) {
+    let segment=[];
+    for(const row of group.sort((a,b)=>timestamp(a)-timestamp(b))) {
+      const usable=Number.isFinite(row.value)&&!['failed_quality','unavailable'].includes(row.quality);
+      const gap=precision==='month'?45*DAY:precision==='year'?0:1.5*DAY;
+      if(!usable||(segment.length&&timestamp(row)-timestamp(segment.at(-1))>gap)) {
+        if(segment.length)segments.push(segment);
+        segment=[];
+      }
+      if(usable)segment.push(row);
+    }
+    if(segment.length)segments.push(segment);
+  }
+  return segments;
+}
 export function rollingRain(rows, days) {
   const sorted = rows.filter(row => row.variable === 'precipitation').sort((a,b) => timestamp(a)-timestamp(b));
   const byDay = new Map(sorted.map(row => [row.date, row]));
@@ -30,7 +60,7 @@ export function variableRows({storage, weather, urban}, areaId, variable) {
 }
 export function normalizeRows(rows) {
   const values = rows.map(row=>row.value).filter(Number.isFinite);
-  const min=Math.min(...values), max=Math.max(...values);
+  const min=values.length?Math.min(...values):null, max=values.length?Math.max(...values):null;
   return {min,max,constant:min===max,rows:rows.map(row=>({...row, originalValue:row.value, value:Number.isFinite(row.value)?(max===min?50:100*(row.value-min)/(max-min)):null}))};
 }
 export function completeMonthly(rows) {

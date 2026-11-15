@@ -11,34 +11,47 @@
   <link rel="stylesheet" href="/aqua-iteration2.css">
   <link rel="stylesheet" href="/aqua-multivariable.css"><link rel="stylesheet" href="/aqua-forecast.css">
   <link rel="stylesheet" href="/aqua-advisory.css">
+  <link rel="stylesheet" href="/aqua-rescue.css">
   <script src="/vendor/leaflet/leaflet.js" defer></script>
   <script src="/aqua.mjs" type="module"></script>
 </head>
-<body>
+<body data-experience="basic">
   <a class="skip" href="#explorar">Ir al explorador</a>
   <header class="topbar">
     <a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 17h8l4-9 5 17 3-8h8"/></svg>AQUA<span>PULSE</span></a>
-    <nav aria-label="Navegación principal"><a href="#explorar" class="active">Explorar</a><a href="#entender">Entender</a><a href="#pronostico">Pronóstico</a><a href="#acciones">Actuar</a></nav>
-    <a class="evidence-link" href="/index.html">Catálogo NISAR <span aria-hidden="true">↗</span></a>
+    <nav aria-label="Cuatro preguntas sobre nuestra agua">
+      <a id="nav-water" href="#explorar" class="active" aria-label="¿Cómo está el agua?"><span class="nav-long">¿Cómo está el agua?</span><span class="nav-short" aria-hidden="true">Agua</span></a>
+      <a id="nav-city" href="#explorar" aria-label="¿Cómo cambió la ciudad?"><span class="nav-long">¿Cómo cambió la ciudad?</span><span class="nav-short" aria-hidden="true">Ciudad</span></a>
+      <a href="#pronostico" aria-label="¿Qué podría pasar?"><span class="nav-long">¿Qué podría pasar?</span><span class="nav-short" aria-hidden="true">Futuro</span></a>
+      <a href="#acciones" aria-label="¿Qué puedo hacer?"><span class="nav-long">¿Qué puedo hacer?</span><span class="nav-short" aria-hidden="true">Acciones</span></a>
+    </nav>
+    <button id="experience-toggle" class="experience-toggle" type="button" aria-pressed="false" aria-controls="advanced-time-controls advanced-date-controls advanced-map-controls">Herramientas avanzadas</button>
   </header>
   <main>
     <section class="hero">
-      <div><p class="eyebrow"><span class="live-dot"></span> MONTERREY, NUEVO LEÓN · OBSERVATORIO ABIERTO</p>
-        <h1>El agua cambia.<br><span>Su historia importa.</span></h1>
-        <p class="hero-copy">Tres presas. Una región. Explora la huella de la crisis del agua con registros oficiales e imágenes de radar.</p></div>
-      <aside class="hero-note"><span class="tiny-label">LA PREGUNTA QUE NOS MUEVE</span><p>¿Cómo ha cambiado la vulnerabilidad hídrica de Monterrey?</p><a href="#entender">Sigue la evidencia <span aria-hidden="true">↓</span></a></aside>
+      <div class="hero-intro"><p class="eyebrow">EL AGUA DE MONTERREY, A LA VISTA</p>
+        <h1>Conoce tus presas.<br><span>Entiende sus cambios.</span></h1>
+        <p class="hero-copy">Explora cuánta agua se ha registrado, cómo ha cambiado la ciudad y qué puedes hacer desde casa o el campo.</p>
+        <div class="hero-actions"><a class="hero-primary" href="#aqua-map">Explorar el mapa <span aria-hidden="true">↓</span></a><button id="latest-evidence" class="text-button" type="button">Ver datos recientes <span aria-hidden="true">→</span></button></div>
+      </div>
+      <aside class="hero-storage" aria-label="Registro de agua almacenada de la presa seleccionada" aria-live="polite">
+        <div><span class="tiny-label">AGUA ALMACENADA</span><strong id="hero-storage-name">Presa seleccionada</strong></div>
+        <p class="hero-storage-number"><span id="hero-storage-value">—</span> <span class="hero-storage-unit">hm³</span></p>
+        <p id="hero-storage-date">Cargando la fecha del registro…</p><span id="hero-storage-quality" class="hero-storage-quality">Registro oficial · fecha por confirmar</span>
+        <a href="#entender">Ver la historia del volumen <span aria-hidden="true">↗</span></a>
+      </aside>
     </section>
     <div id="app-status" class="app-status" role="status">Cargando registros y capas verificables…</div>
     <section id="explorar" class="explorer" aria-labelledby="explore-title">
-      <div class="section-heading"><div><p class="eyebrow">01 / EXPLORAR EL TERRITORIO</p><h2 id="explore-title">El pulso de nuestras presas</h2></div><button class="quiet-button" id="fit-region">Vista regional <span aria-hidden="true">↗</span></button></div>
+      <div class="section-heading"><div><p class="eyebrow">01 / EL AGUA EN EL MAPA</p><h2 id="explore-title">Elige una presa y un momento</h2></div><button class="quiet-button" id="fit-region">Ver la región <span aria-hidden="true">↗</span></button></div>
       <div id="reservoir-cards" class="reservoir-cards" aria-label="Seleccionar presa"></div>
+      <p id="reservoir-cards-note" class="reservoir-cards-note">Volúmenes oficiales. Cada tarjeta conserva la fecha del registro.</p>
       <div class="timeline-panel">
-        <div class="timeline-heading"><div><span class="tiny-label">FECHA SOLICITADA · TODO EL DASHBOARD</span><strong id="timeline-date">—</strong></div><div class="timeline-actions"><label for="timeline-year" class="sr-only">Año de exploración</label><select id="timeline-year"></select><label for="timeline-mode" class="sr-only">Resolución de la línea temporal</label><select id="timeline-mode"><option value="years">Años · desde 1975</option><option value="months">Meses del año</option><option value="days">Días con datos del año</option><option value="radar">Adquisiciones de radar</option><option value="nisar">Vistas NISAR · 2026</option><option value="all">Todos los registros</option><option value="urban">Épocas urbanas</option></select><button id="compare-button" class="quiet-button" aria-pressed="false">Antes / después</button></div></div>
-        <div class="calendar-request"><label for="requested-date">Consultar un día concreto</label><input type="date" id="requested-date" min="1975-01-01"><span>Consultar una fecha no crea una observación.</span></div>
-        <div class="timeline-track"><button id="play-button" class="play-button" aria-label="Reproducir línea temporal" disabled>▶</button><label class="sr-only" for="master-timeline">Fecha de exploración</label><input id="master-timeline" type="range" min="0" max="0" value="0" disabled><label class="sr-only" for="play-speed">Velocidad de reproducción</label><select id="play-speed"><option value="2400">1×</option><option value="1200">2×</option><option value="4800">0.5×</option></select></div>
+        <div class="timeline-heading"><div class="timeline-current"><span class="tiny-label">ESTÁS EXPLORANDO</span><strong id="timeline-date">2022</strong></div><div class="timeline-actions"><div class="timeline-year-field"><label for="timeline-year">Año</label><select id="timeline-year"></select></div><div id="advanced-time-controls" class="advanced-time-controls" data-advanced><label for="timeline-mode">Recorrido</label><select id="timeline-mode"><option value="years">Años · desde 1975</option><option value="months">Meses del año</option><option value="days">Días con datos del año</option><option value="radar">Adquisiciones de radar</option><option value="nisar">Vistas NISAR · 2026</option><option value="all">Todos los registros</option><option value="urban">Épocas urbanas</option></select></div><button id="compare-button" class="quiet-button" aria-pressed="false">Antes / después</button></div></div>
+        <div id="advanced-date-controls" class="calendar-request" data-advanced><label for="requested-date">Consultar un día concreto</label><input type="date" id="requested-date" min="1975-01-01"><span>Consultar una fecha no crea una observación.</span></div>
+        <div class="timeline-track"><button id="play-button" class="play-button" aria-label="Reproducir línea temporal" disabled>▶</button><label class="sr-only" for="master-timeline">Fecha de exploración</label><input id="master-timeline" type="range" min="0" max="0" value="0" disabled><label class="sr-only" for="play-speed">Velocidad de reproducción</label><select id="play-speed" data-advanced><option value="2400">1×</option><option value="1200">2×</option><option value="4800">0.5×</option></select></div>
         <div class="timeline-foot"><span id="timeline-start">—</span><p id="timeline-note">Solo fechas publicadas. No se generan observaciones entre adquisiciones.</p><span id="timeline-end">—</span></div>
         <div id="compare-controls" class="compare-controls" hidden><label for="before-date">Comparar con</label><select id="before-date"></select><span id="compare-explanation">Se comparan máscaras y radar de adquisiciones reales.</span></div>
-        <details class="coverage-details"><summary>Fechas reales y disponibilidad de cada capa</summary><div id="coverage-ledger" class="coverage-ledger" aria-label="Fechas reales y disponibilidad de cada capa"></div></details>
       </div>
       <div class="map-workspace">
         <aside class="map-sidebar">
@@ -46,46 +59,50 @@
           <h3 id="selected-name">La Boca</h3><p id="selected-region" class="muted"></p>
           <div class="area-metric"><span id="surface-title">Superficie de agua candidata</span><strong id="surface-value">— <small>km²</small></strong><p id="surface-date">Sin observación disponible</p><span id="surface-quality" class="quality-tag">Radar experimental</span></div>
           <p class="small-note" id="water-mode-note"><b>Observado · clasificación experimental.</b> Reconstrucción espacial no disponible: falta una relación área–volumen verificada. El volumen no modifica los polígonos.</p>
-          <div class="layer-controls"><h4>Capas independientes</h4>
-            <label class="toggle"><span><i class="swatch water"></i> Agua candidata · Sentinel-1</span><input id="layer-water" type="checkbox" checked></label>
-            <label class="toggle"><span><i class="swatch radar"></i> Radar · Sentinel-1</span><input id="layer-radar" type="checkbox" checked></label>
-            <label class="toggle" title="Selecciona Vistas NISAR en la línea temporal"><span><i class="swatch" style="background:#c5a0e9"></i> NISAR · vista previa</span><input id="layer-nisar" type="checkbox" disabled></label>
-            <label class="toggle"><span><i class="swatch urban"></i> Superficie construida</span><input id="layer-urban" type="checkbox" checked></label>
+          <div class="layer-controls"><h4>Qué muestra el mapa</h4>
+            <label id="water-layer-control" class="toggle"><span><i class="swatch water"></i> Agua candidata · Sentinel-1</span><input id="layer-water" type="checkbox" checked></label>
+            <label id="urban-layer-control" class="toggle"><span><i class="swatch urban"></i> Superficie construida</span><input id="layer-urban" type="checkbox" checked></label>
+          </div>
+          <div id="advanced-map-controls" data-advanced>
+            <label class="toggle" title="Selecciona Vistas NISAR en el recorrido"><span><i class="swatch nisar"></i> NISAR · vista previa</span><input id="layer-nisar" type="checkbox" disabled></label>
             <label class="toggle"><span><i class="swatch satellite"></i> Imagen óptica de contexto</span><input id="layer-satellite" type="checkbox" checked></label>
+            <label class="control-label" for="basemap">Fondo del mapa</label><select id="basemap"><option value="satellite">Satélite · NASA GIBS</option><option value="streets">Calles · OpenStreetMap</option><option value="local">Solo capas locales</option></select>
           </div>
           <p id="urban-note" class="small-note">GHSL: cargando épocas disponibles.</p>
-          <label class="control-label" for="basemap">Fondo del mapa</label><select id="basemap"><option value="satellite">Satélite · NASA GIBS</option><option value="streets">Calles · OpenStreetMap</option><option value="local">Solo capas locales</option></select>
-          <details class="layer-details"><summary>Fuente y calidad de la capa</summary><div id="layer-source"></div></details>
+          <details class="layer-details"><summary>Fuente, calidad y cómo leerla</summary><div id="layer-source"></div></details>
         </aside>
         <div class="map-stage">
-          <div id="aqua-map" role="region" aria-label="Mapa interactivo de Monterrey y sus tres presas"></div>
+          <div id="aqua-map" role="region" aria-label="Mapa interactivo de Monterrey y sus tres presas" tabindex="-1"></div>
           <div class="map-top-label"><span class="live-dot"></span><span id="map-label">NUEVO LEÓN · MÉXICO</span></div>
           <div id="map-observation-status" class="map-observation-status" role="status"></div>
           <div id="map-error" class="map-error" role="status" hidden></div>
+          <div id="urban-layer-status" class="urban-layer-status" data-state="idle" role="status" aria-live="polite" hidden><span class="urban-state-mark" aria-hidden="true"></span><p id="urban-layer-message">Elige una época para ver la superficie construida.</p><button id="urban-retry" class="quiet-button" type="button">Reintentar capa</button></div>
           <div id="compare-caption" class="compare-caption" hidden><span id="before-label"></span><span id="after-label"></span></div>
           <div id="compare-slider-wrap" class="compare-slider-wrap" hidden><label class="sr-only" for="compare-divider">Posición del separador antes y después</label><input id="compare-divider" type="range" min="5" max="95" value="50"></div>
           <div class="map-caption" id="context-caption">Fondo NASA MODIS · 4 nov 2026 · rejilla 250 m · contexto fijo, no histórico</div>
+          <div id="map-quality-note" class="map-quality-note">Agua candidata · experimental</div>
         </div>
       </div>
-
+      <details class="coverage-details"><summary>¿De qué fecha es cada dato?</summary><div id="coverage-ledger" class="coverage-ledger" aria-label="Fechas reales y disponibilidad de cada capa"></div></details>
+      <details id="radar-details" class="radar-details"><summary>Ver imagen radar original <span>Vista secundaria · no cambia el mapa</span></summary><div class="radar-detail-body"><div><p>Esta imagen muestra la señal que se usó para buscar agua. Los tonos oscuros también pueden ser sombras o suelo; el resultado sigue siendo experimental.</p><label class="toggle radar-toggle"><span>Mostrar la imagen de esta adquisición</span><input id="layer-radar" type="checkbox"></label><p id="radar-preview-empty" role="status">Activa la vista para consultar la imagen disponible.</p><a id="radar-preview-link" class="text-button" hidden target="_blank" rel="noopener noreferrer">Consultar procedencia ↗</a></div><figure class="radar-preview"><img id="radar-preview-image" alt="Imagen original de radar de la presa seleccionada" hidden><figcaption id="radar-preview-caption">La fecha de adquisición aparecerá junto a la imagen.</figcaption></figure></div></details>
     </section>
     <section id="entender" class="understand" aria-labelledby="understand-title">
-      <div class="section-heading"><div><p class="eyebrow">02 / ENTENDER LOS CAMBIOS</p><h2 id="understand-title">El agua que sí podemos contar</h2></div><span class="section-unit">ALMACENAMIENTO · hm³</span></div>
+      <div class="section-heading"><div><p class="eyebrow">LA HISTORIA DETRÁS DEL MAPA</p><h2 id="understand-title">¿Cuánta agua se ha registrado?</h2></div><span class="section-unit">ALMACENAMIENTO · hm³</span></div>
       <p class="section-intro">El volumen almacenado viene de reportes oficiales. El radar observa la superficie: son dos perspectivas distintas sobre la misma crisis.</p>
       <div id="storage-chart" class="chart-shell" aria-label="Gráfica histórica de almacenamiento oficial"><p class="empty-message">Cargando registros oficiales…</p></div>
-      <div id="multivariable-chart" class="chart-shell multivariable-shell" aria-label="Exploración multivariable"><p class="empty-message">Preparando variables y cobertura…</p></div>
+      <div id="advanced-analysis"><div id="multivariable-chart" class="chart-shell multivariable-shell" aria-label="Exploración multivariable"><p class="empty-message">Preparando variables y cobertura…</p></div></div>
       <div class="story-grid">
         <article class="story-card"><span class="story-year">2022</span><h3>Una crisis que dejó huella</h3><p>Los registros oficiales y las adquisiciones Sentinel-1 permiten explorar el periodo de sequía. Los vacíos del archivo permanecen visibles.</p><button id="story-crisis" class="text-button">Explorar 2022 →</button></article>
         <article class="story-card"><span class="story-year">JUNIO 2024</span><h3>El cambio después de Alberto</h3><p id="alberto-story">Compara los cortes publicados por CONAGUA antes y después de la tormenta. Una fotografía puntual no reemplaza una serie continua.</p><button id="story-alberto" class="text-button">Ver el registro oficial →</button></article>
         <article class="story-card"><span class="story-year">1975 → 2020</span><h3>Una ciudad que se extiende</h3><p id="urban-story">GHSL estima superficie construida en un rectángulo fijo de estudio. No equivale a actividad industrial ni demuestra por sí sola una causa de la crisis.</p><button id="story-urban" class="text-button">Explorar el territorio →</button></article>
       </div>
     </section>
-    <section id="pronostico" class="forecast-section" aria-labelledby="forecast-title"><div class="section-heading"><div><p class="eyebrow">03 / CONSULTAR QUÉ PODRÍA PASAR</p><h2 id="forecast-title">Escenarios, con sus límites a la vista</h2></div></div><div id="forecast-module" class="chart-shell"><p class="empty-message">Preparando escenarios con registros reales…</p></div></section>
+    <section id="pronostico" class="forecast-section" aria-labelledby="forecast-title"><div class="section-heading"><div><p class="eyebrow">03 / EXPLORAR EL FUTURO</p><h2 id="forecast-title">¿Qué podría pasar?</h2></div></div><p class="section-intro">Compara escenarios sencillos a partir de registros anteriores. Son posibilidades para explorar, no un aviso de lo que va a suceder.</p><div id="forecast-module" class="chart-shell"><p class="empty-message">Preparando escenarios con registros reales…</p></div></section>
     <section id="acciones" class="advisory-section" aria-labelledby="advisory-title"><div class="section-heading"><div><p class="eyebrow">04 / PASAR A LA ACCIÓN</p><h2 id="advisory-title">¿Qué puedo hacer?</h2></div></div><div id="advisory-module"></div></section>
     <section id="metodo" class="method-section" aria-labelledby="method-title">
-      <div><p class="eyebrow">03 / EVIDENCIA ABIERTA</p><h2 id="method-title">Cada dato tiene una historia.<br>Y una fuente.</h2><p>NISAR comenzó después de la crisis de 2022. Ese periodo se estudia con Sentinel-1. Las vistas previas NISAR de NASA GIBS muestran radar real en color; no son máscaras de agua ni se usan para calcular su área. El análisis numérico de los productos científicos continúa pendiente.</p><a href="/index.html" class="button-outline">Consultar evidencia NISAR ↗</a></div>
+      <div><p class="eyebrow">FUENTES Y MÉTODO</p><h2 id="method-title">¿De dónde viene lo que ves?</h2><p>Cada dato conserva su fecha, su fuente y sus límites. Aquí puedes revisar qué representa y cómo se preparó.</p><a href="/index.html" class="button-outline">Consultar catálogo NISAR ↗</a></div>
       <div class="method-list">
-        <details open><summary>Qué mide cada indicador</summary><p><b>km²:</b> superficie de agua candidata en radar. <b>hm³:</b> volumen almacenado publicado. <b>mm:</b> precipitación. No convertimos área en volumen ni calculamos porcentajes con capacidades no verificadas.</p></details>
+        <details><summary>Qué mide cada indicador</summary><p><b>km²:</b> superficie de agua candidata en radar. <b>hm³:</b> volumen almacenado publicado. <b>mm:</b> precipitación. No convertimos área en volumen ni calculamos porcentajes con capacidades no verificadas.</p><p>NISAR comenzó después de la crisis de 2022. Ese periodo se estudia con Sentinel-1. Sus vistas NISAR recientes son visualizaciones oficiales en color; no son máscaras de agua ni se usan para calcular su área.</p></details>
         <details><summary>Cómo leer el tiempo y la incertidumbre</summary><p>El mapa conserva la última adquisición disponible anterior a la fecha seleccionada y muestra su fecha real. Los registros mensuales conservan su precisión mensual: se ordenan al final del mes, pero su día es desconocido. Un cambio entre un corte diario y un registro mensual no demuestra una subida o caída posterior. Las épocas GHSL son estimaciones, no fotografías de un día concreto.</p><p>Las máscaras de radar son experimentales, sin validación independiente. Una clasificación que falla el control de calidad no se representa como agua.</p></details>
         <details><summary>Cómo interpretar los escenarios</summary><p>La persistencia mantiene el último volumen oficial conocido. Los escenarios de cambio histórico prolongan cuantiles de cambios mensuales anteriores; no son probabilidades ni intervalos de confianza. Se muestra el error retrospectivo mensual medido y la falta de validación a 30, 60 y 90 días exactos.</p><p>La meteorología a 16 días y la referencia climática son contexto separado: no se convierte lluvia en volumen sin una relación calibrada. Las recomendaciones orientan el uso eficiente y no anuncian cortes ni restricciones oficiales.</p></details>
         <details><summary>Fuentes, acceso y limitaciones</summary><div id="source-list"></div><p id="data-limitations"></p></details>
