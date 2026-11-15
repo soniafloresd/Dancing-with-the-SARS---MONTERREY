@@ -7,7 +7,7 @@
   "functions": {
     "api/catalog.js": { "includeFiles": "data/*.json", "maxDuration": 60 }
   },
-  "rewrites": [{ "source": "/", "destination": "/aqua.html" }],
+  "redirects": [{ "source": "/", "destination": "/aqua.html", "permanent": false }],
   "headers": [{ "source": "/(.*)", "headers": [
     { "key": "X-Content-Type-Options", "value": "nosniff" },
     { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
