@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#173d46">
+  <meta name="description" content="Explora observaciones NISAR sobre las presas de Nuevo León con evidencia verificable de NASA CMR.">
+  <title>WaterPulse NL · Observatorio SAR</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23173d46'/%3E%3Cpath d='M5 17h6l3-8 4 15 3-7h6' fill='none' stroke='%237fd3c4' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/leaflet/leaflet.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Ir al contenido</a>
+  <aside class="rail" aria-label="Navegación principal">
+    <a class="brand-symbol" href="#main" aria-label="WaterPulse NL, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 17h7l4-10 5 19 4-9h6"/></svg></a>
+    <a href="#explorador" class="rail-link active" aria-label="Explorar catálogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg><span>Explorar</span></a>
+    <a href="#observaciones" class="rail-link" aria-label="Ver observaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M8 3v4M15 10v4M10 17v4"/></svg><span>Registro</span></a>
+    <button class="rail-link help-button" aria-label="Abrir metodología"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg><span>Método</span></button>
+    <span class="rail-end">NL / MX</span>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <a href="#main" class="wordmark">WaterPulse<span>NL</span></a>
+      <div class="topbar-context"><span class="status-dot"></span> Observatorio de disponibilidad SAR <span class="prototype">Prototipo 01</span></div>
+      <button class="text-button help-button">Cómo leer los datos <span aria-hidden="true">↗</span></button>
+    </header>
+    <main id="main">
+      <section class="heading-row" aria-labelledby="page-title">
+        <div><p class="eyebrow">AGUA · TERRITORIO · EVIDENCIA</p><h1 id="page-title">Una nueva mirada<br class="mobile-break"> al agua de Nuevo León.</h1><p class="intro">Encuentra las observaciones de radar disponibles sobre nuestras presas.</p></div>
+        <div class="heading-actions"><button id="export-button" class="button secondary" disabled><span aria-hidden="true">↓</span> Exportar evidencia</button><button id="refresh-button" class="button primary" disabled><span aria-hidden="true">↻</span> Actualizar catálogo</button></div>
+      </section>
+
+      <div id="notification" class="notification" role="status" aria-live="polite">Conectando con el catálogo…</div>
+
+      <section class="explorer" id="explorador" aria-label="Explorador de observaciones">
+        <aside class="filters">
+          <div class="section-label"><span>01</span> ÁREA DE ESTUDIO</div>
+          <label for="reservoir-select">Presa</label>
+          <select id="reservoir-select" disabled><option value="">Cargando presas…</option></select>
+          <p id="reservoir-region" class="muted">Nuevo León, México</p>
+          <div class="reservoir-coordinate"><span class="tiny-label">PUNTO DE REFERENCIA</span><span id="coordinate-value">—</span><a id="coordinate-source" target="_blank" rel="noopener noreferrer">Punto de referencia del embalse ↗</a></div>
+          <div class="filter-divider"></div>
+          <div class="section-label"><span>02</span> FILTRAR OBSERVACIONES</div>
+          <label for="maturity-select">Madurez del producto</label>
+          <select id="maturity-select"><option value="validated">Validado</option><option value="provisional">Provisional</option><option value="beta">Beta</option><option value="all">Todas las madureces</option></select>
+          <p id="maturity-description" class="field-note">Productos publicados en la colección validada de NISAR.</p>
+          <div class="date-fields"><div><label for="start-date">Desde</label><input id="start-date" type="date"></div><div><label for="end-date">Hasta</label><input id="end-date" type="date"></div></div>
+          <label class="checkbox-label"><input id="point-only" type="checkbox" checked><span>Sólo sobre el punto de referencia</span></label>
+          <button id="reset-filters" class="text-button reset-button">Restablecer filtros</button>
+          <div class="sensor-note"><span class="tiny-label">MISIÓN ACTIVA</span><strong>NISAR <span>L-band</span></strong><p>Producto GCOV · Covarianza polarimétrica geocodificada.</p><a href="https://nisar-docs.asf.alaska.edu/" target="_blank" rel="noopener noreferrer">Documentación de la misión ↗</a></div>
+        </aside>
+
+        <div class="explorer-main">
+          <div class="map-heading"><div><span class="tiny-label">EXPLORACIÓN GEOGRÁFICA</span><h2 id="reservoir-title">Cerro Prieto</h2></div><div class="map-heading-right"><span class="catalog-badge"><span class="status-dot"></span> NASA CMR / ASF</span><button id="recenter-button" class="small-button">Centrar presa</button></div></div>
+          <div class="map-wrap"><div id="map" role="region" aria-label="Mapa de la presa, zona de búsqueda y huella SAR seleccionada"></div><div class="map-caption"><span class="map-key"></span> Huella SAR, no superficie de agua</div><div id="map-offline" class="map-offline" hidden>Mapa base no disponible. Las huellas y coordenadas del catálogo siguen visibles.</div></div>
+          <div class="map-legend"><span><i class="legend-aoi"></i> Zona de búsqueda aproximada</span><span><i class="legend-point"></i> Punto de referencia</span><span><i class="legend-footprint"></i> Producto seleccionado</span></div>
+          <div class="metrics" aria-label="Resumen de los resultados filtrados"><div><span class="tiny-label">PRODUCTOS EN VISTA</span><strong id="product-count">—</strong><span id="product-note">Con los filtros actuales</span></div><div><span class="tiny-label">FECHAS DE ADQUISICIÓN</span><strong id="date-count">—</strong><span>Días distintos en UTC</span></div><div><span class="tiny-label">ÚLTIMA ADQUISICIÓN</span><strong class="date-metric" id="latest-date">—</strong><span id="coverage-note">Cobertura de catálogo</span></div></div>
+        </div>
+      </section>
+
+      <section class="results-section" id="observaciones" aria-labelledby="results-title">
+        <div class="results-heading"><div><p class="eyebrow">EL REGISTRO SATELITAL</p><h2 id="results-title">Observaciones disponibles</h2></div><span id="results-count" class="muted">Preparando resultados…</span></div>
+        <div id="timeline" class="timeline" aria-label="Cronología de las adquisiciones"></div>
+        <div class="results-grid"><div class="table-panel"><div class="table-scroll"><table><thead><tr><th scope="col">Adquisición · UTC</th><th scope="col">Madurez</th><th scope="col">Referencia</th><th scope="col">Producto</th></tr></thead><tbody id="observations-body"></tbody></table></div><div id="empty-state" class="empty-state" hidden><span aria-hidden="true">◎</span><h3>Sin coincidencias con estos filtros</h3><p>Prueba otra madurez o amplía las fechas. Una consulta fallida no significa que no existan datos.</p></div><p class="table-note">Una fecha puede incluir más de un producto o una versión de procesamiento.</p></div>
+          <aside id="product-detail" class="product-detail" aria-label="Detalle del producto seleccionado"><span class="tiny-label">FICHA DE EVIDENCIA</span><h3 id="detail-date">Selecciona una observación</h3><div id="detail-content"><p class="muted">Consulta su identificador, huella y fuente original.</p></div></aside></div>
+      </section>
+      <section class="interpretation" aria-label="Límites de interpretación"><span class="interpretation-icon" aria-hidden="true">i</span><div><strong>Disponibilidad no es una medición de agua.</strong><p>La huella confirma dónde se catalogó una adquisición. Para estimar agua se requiere descargar el ráster, revisar píxeles válidos y calidad, y validar la clasificación. Aquí no se calculan niveles ni volúmenes.</p></div><button class="text-button help-button">Ver metodología ↗</button></section>
+      <footer><span>WaterPulse NL <span class="footer-divider">/</span> Monterrey EarthTime</span><span id="snapshot-time">Consulta pendiente</span><span>Fuentes abiertas. Evidencia trazable.</span></footer>
+    </main>
+  </div>
+
+  <dialog id="method-dialog" aria-labelledby="method-title"><div class="dialog-heading"><p class="eyebrow">ANTES DE INTERPRETAR</p><button id="close-method" class="small-button" aria-label="Cerrar metodología">Cerrar ×</button></div><h2 id="method-title">Del catálogo a una medición.</h2><p>Esta versión comprueba la disponibilidad de productos NISAR GCOV publicados por NASA y ASF. Puedes inspeccionar y exportar la evidencia sin una API key.</p><ol class="method-steps"><li><strong>Buscar.</strong> Consultamos las tres colecciones de madurez de NISAR con una caja geográfica aproximada alrededor de cada presa.</li><li><strong>Comprobar.</strong> Comparamos la huella publicada con un punto de referencia del embalse. La intersección de una caja amplia puede incluir escenas que no cubren ese punto.</li><li><strong>Inspeccionar.</strong> Fechas, identificadores y enlaces proceden del catálogo. Beta, provisional y validado se distinguen; no deben mezclarse sin revisar la documentación.</li><li><strong>Procesar — siguiente fase.</strong> Verificar datos válidos, calibración, polarización, misma trayectoria y frame, máscaras de calidad y errores antes de estimar superficie. Convertir superficie a volumen requiere información adicional.</li></ol><p class="method-note">Un producto «validado» describe la madurez publicada por la misión; no implica que nuestro proyecto haya validado sus píxeles. El mapa base de OpenStreetMap sólo aporta contexto.</p><div class="method-links"><a href="/docs/nisar-verification.md" target="_blank" rel="noopener noreferrer">Informe de verificación de Cerro Prieto ↗</a><a href="/docs/processing.md" target="_blank" rel="noopener noreferrer">Pasos para descargar y procesar los datos ↗</a><a href="https://nisar-docs.asf.alaska.edu/availability-overview/" target="_blank" rel="noopener noreferrer">Disponibilidad y limitaciones de NISAR ↗</a><a href="https://cmr.earthdata.nasa.gov/search/site/docs/search/api.html" target="_blank" rel="noopener noreferrer">API del catálogo NASA CMR ↗</a><a href="https://urs.earthdata.nasa.gov/" target="_blank" rel="noopener noreferrer">Earthdata Login para descargar rásteres ↗</a></div></dialog>
+</body>
+</html>
