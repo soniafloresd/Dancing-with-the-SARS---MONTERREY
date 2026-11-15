@@ -1,6 +1,10 @@
 import { escapeHtml as e, labelDate, number, safeUrl } from './aqua-data.mjs';
 
 const COLORS = { deficit: '#f3b379', positive: '#66e5ac', balanced: '#52d6ed', unavailable: '#73879a' };
+// Public map services: geographic context only; their mosaics have varying acquisition dates.
+const IMAGERY_URL = 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const PLACES_URL = 'https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
+const STREET_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 let instance = 0;
 export function groundwaterBalance(record) {
   const value = record?.availabilityHm3Year;
@@ -11,21 +15,17 @@ export function groundwaterBalance(record) {
 }
 const link = (url, title) => safeUrl(url) ? `<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(title)} ↗</a>` : `<span>${e(title)}: enlace no disponible</span>`;
 const metric = value => Number.isFinite(value) ? `${number(value, 3)} <small>hm³/año</small>` : '<span class="gw-unavailable">No publicado</span>';
-const validContext = layer => typeof layer?.url === 'string' && layer.url.startsWith('/data/') && safeUrl(layer.metadata)
-  && /^\d{4}-\d{2}-\d{2}T/.test(layer.date ?? '') && Number.isFinite(Date.parse(layer.date))
-  && Array.isArray(layer.bounds) && layer.bounds.length === 2
-  && layer.bounds.every(point => Array.isArray(point) && point.length === 2 && Number.isFinite(point[0]) && Number.isFinite(point[1]) && Math.abs(point[0]) <= 90 && Math.abs(point[1]) <= 180)
-  && layer.bounds[0][0] < layer.bounds[1][0] && layer.bounds[0][1] < layer.bounds[1][1];
 
 export function createGroundwater(container, { fetcher = globalThis.fetch, leaflet = container?.ownerDocument.defaultView.L, indexUrl = '/data/groundwater/index.json', geometryUrl = '/data/groundwater/aquifers.geojson' } = {}) {
   if (!container) throw Error('Groundwater explorer needs a container');
   const id = `groundwater-${++instance}`, win = container.ownerDocument.defaultView;
-  let index = {}, records = new Map(), areas = new Map(), selected = '1906', map = null, geoLayer = null, contextImage = null, paths = new Map(), destroyed = false, generation = 0, observer;
+  let index = {}, records = new Map(), areas = new Map(), selected = '1906', map = null, geoLayer = null, paths = new Map(), labels = new Map(), baseLayers = [], baseVersion = 0, destroyed = false, generation = 0, observer;
   container.innerHTML = `<section class="gw-explorer" aria-label="Explorador de acuíferos oficiales">
     <div class="gw-toolbar"><label for="${id}-select">Elige un acuífero<select id="${id}-select" data-gw-select disabled><option>Cargando acuíferos…</option></select></label><button type="button" data-gw-all disabled>Ver todos en el mapa</button></div>
     <div class="gw-load-status" role="status" aria-live="polite"><span data-gw-load>Cargando límites y balances oficiales…</span><button type="button" data-gw-retry hidden>Reintentar carga</button></div>
-    <div class="gw-layout"><div class="gw-map-column"><div data-gw-map class="gw-map" role="region" aria-label="Límites oficiales de acuíferos de Nuevo León"></div>
+    <div class="gw-layout"><div class="gw-map-column"><div class="gw-map-frame"><div data-gw-map class="gw-map" role="region" aria-label="Límites oficiales de acuíferos de Nuevo León"></div><p class="gw-zone-indicator" data-gw-zone aria-live="polite">Preparando la zona seleccionada…</p></div>
       <p class="gw-map-caption" data-gw-map-caption>Límites oficiales · mapa vectorial.</p>
+      <div class="gw-basemap-feedback"><p data-gw-basemap-status class="gw-note" role="status"></p><button type="button" data-gw-basemap-retry hidden>Reintentar fondo</button></div>
       <ul class="gw-legend" aria-label="Leyenda del balance anual"><li><i style="--gw-color:${COLORS.deficit}"></i>Déficit oficial</li><li><i style="--gw-color:${COLORS.positive}"></i>Positivo</li><li><i style="--gw-color:${COLORS.balanced}"></i>Sin disponibilidad adicional</li><li><i style="--gw-color:${COLORS.unavailable}"></i>Sin balance</li><li><i class="gw-selected-swatch"></i>Seleccionado</li></ul>
       <p data-gw-map-status class="gw-note" role="status"></p><p data-gw-geometry-source class="gw-note"></p></div>
       <aside data-gw-summary class="gw-summary" aria-live="polite" aria-atomic="true"><p>Preparando el balance del acuífero…</p></aside></div>
@@ -42,15 +42,76 @@ export function createGroundwater(container, { fetcher = globalThis.fetch, leafl
         : 'La fuente reporta un balance anual de cero, sin disponibilidad adicional. No significa que el acuífero esté vacío.';
   function renderSummary() {
     const record = records.get(selected), area = areas.get(selected), status = groundwaterBalance(record);
-    query('[data-gw-summary]').innerHTML = `<p class="gw-eyebrow">ACUÍFERO ${e(selected || 'SIN SELECCIÓN')}</p><h3>${e(record?.name ?? area?.name ?? 'Sin datos disponibles')}</h3><span class="gw-state" data-state="${status.key}">${e(status.label)}</span><p class="gw-primary-label">Disponibilidad media anual publicada</p><p class="gw-primary" data-gw-availability>${metric(status.value)}</p><p class="gw-explanation">${explanation(status)}</p><p class="gw-publication">${record?.publicationDate ? `Publicado ${e(labelDate(record.publicationDate))}` : 'Fecha de publicación no disponible'} · ${link(record?.sourceUrl, 'Fuente oficial')}</p><dl class="gw-components"><div><dt>Recarga anual</dt><dd>${metric(record?.rechargeHm3Year)}</dd></div><div><dt>Descarga natural comprometida</dt><dd>${metric(record?.naturalDischargeHm3Year)}</dd></div><div><dt>Extracci?n considerada</dt><dd>${metric(record?.extractionHm3Year)}</dd></div></dl>`;
+    query('[data-gw-zone]').textContent = selected ? `Zona seleccionada: ${record?.name ?? area?.name ?? selected} · ${selected}` : 'No hay una zona disponible para seleccionar.';
+    query('[data-gw-summary]').innerHTML = `<p class="gw-eyebrow">ACUÍFERO ${e(selected || 'SIN SELECCIÓN')}</p><h3>${e(record?.name ?? area?.name ?? 'Sin datos disponibles')}</h3><span class="gw-state" data-state="${status.key}">${e(status.label)}</span><p class="gw-primary-label">Disponibilidad media anual publicada</p><p class="gw-primary" data-gw-availability>${metric(status.value)}</p><p class="gw-explanation">${explanation(status)}</p><p class="gw-publication">${record?.publicationDate ? `Publicado ${e(labelDate(record.publicationDate))}` : 'Fecha de publicación no disponible'} · ${link(record?.sourceUrl, 'Fuente oficial')}</p><dl class="gw-components"><div><dt>Recarga anual</dt><dd>${metric(record?.rechargeHm3Year)}</dd></div><div><dt>Descarga natural comprometida</dt><dd>${metric(record?.naturalDischargeHm3Year)}</dd></div><div><dt>Extracción considerada</dt><dd>${metric(record?.extractionHm3Year)}</dd></div></dl>`;
     query('[data-gw-cutoff]').textContent = [record?.reportYear && `Estudio ${record.reportYear}`, record?.publicationDate && `Publicación ${labelDate(record.publicationDate)}`, record?.repdaCutoffDate && `Corte REPDA ${labelDate(record.repdaCutoffDate)}`].filter(Boolean).join(' · ');
     query('[data-gw-sources]').innerHTML = [...(Array.isArray(index.sources) ? index.sources : [])].map(source => link(source.url ?? source.sourceUrl, source.title ?? source.name ?? 'Fuente oficial')).join('');
     for (const [key, path] of paths) {
-      path.setStyle({ color: key === selected ? '#edf9ff' : COLORS[groundwaterBalance(records.get(key)).key], weight: key === selected ? 3 : 1.5, fillColor: COLORS[groundwaterBalance(records.get(key)).key], fillOpacity: key === selected ? .48 : .22 });
+      path.setStyle({ color: key === selected ? '#edf9ff' : COLORS[groundwaterBalance(records.get(key)).key], weight: key === selected ? 3 : 1.5, fillColor: COLORS[groundwaterBalance(records.get(key)).key], fillOpacity: key === selected ? .22 : .12 });
       path.getElement()?.setAttribute('aria-pressed', String(key === selected));
       if (key === selected) path.bringToFront();
     }
-    if (map) query('[data-gw-map-status]').textContent = paths.has(selected) ? 'Selecciona un límite o usa el selector para consultar su balance.' : 'No tenemos un límite oficial disponible para este acuífero; el balance conserva su propia fuente.';
+    updateLabels();
+    if (map) query('[data-gw-map-status]').textContent = paths.has(selected) ? 'Nombres oficiales de acuíferos · acércate para ver más zonas. Selecciona un nombre, un límite o usa el selector.' : 'No tenemos un límite oficial disponible para este acuífero; el balance conserva su propia fuente.';
+  }
+  function updateLabels() {
+    if (!map) return;
+    const size = map.getSize(), occupied = [{left:0,top:0,right:size.x,bottom:65}];
+    const ordered = [...labels].sort(([a],[b]) => a === selected ? -1 : b === selected ? 1 : a.localeCompare(b));
+    for (const [key, marker] of ordered) {
+      const element = marker.getElement(); if (!element) continue;
+      const point = map.latLngToContainerPoint(marker.getLatLng());
+      const width = 164, height = 44, box = {left:point.x-width/2,top:point.y-height/2,right:point.x+width/2,bottom:point.y+height/2};
+      const inside = point.x >= 0 && point.x <= size.x && point.y >= 0 && point.y <= size.y;
+      const overlaps = occupied.some(other => box.left < other.right+8 && box.right+8 > other.left && box.top < other.bottom+6 && box.bottom+6 > other.top);
+      const visible = key === selected || (inside && !overlaps);
+      element.hidden = !visible; element.setAttribute('aria-hidden',String(!visible));
+      element.setAttribute('aria-pressed',String(key === selected)); element.classList.toggle('is-selected',key === selected);
+      if (visible) occupied.push(box);
+    }
+  }
+  function setBasemap(mode = 'satellite', reason = '') {
+    if (!map || destroyed) return;
+    const L = leaflet ?? win.L, version = ++baseVersion;
+    for (const layer of baseLayers) map.removeLayer(layer);
+    baseLayers = [];
+    const status = query('[data-gw-basemap-status]'), retry = query('[data-gw-basemap-retry]');
+    status.dataset.state = mode; retry.hidden = mode === 'satellite';
+    query('[data-gw-map-caption]').innerHTML = mode === 'satellite'
+      ? `Fondo satelital de referencia: ${link('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer','Esri World Imagery')}. Mosaico de fechas variables; no corresponde a la fecha del balance ni mide agua subterránea.`
+      : mode === 'map' ? `Mapa geográfico de referencia: ${link('https://www.openstreetmap.org/copyright','OpenStreetMap')}. Los nombres de localidades ayudan a ubicar los acuíferos; no representan mediciones de agua subterránea.`
+        : 'Fondo no disponible. Se conservan los límites y nombres oficiales de los acuíferos, su escala y sus balances.';
+    status.textContent = reason || (mode === 'satellite' ? 'Cargando el fondo satelital y los nombres de localidades…' : 'Cargando el mapa geográfico…');
+    if (mode === 'vector') return;
+    const sources = mode === 'satellite' ? [
+      {url:IMAGERY_URL,pane:'tilePane',attribution:'Powered by <a href="https://www.esri.com/">Esri</a> · Esri, Vantor, Earthstar Geographics, and the GIS User Community'},
+      {url:PLACES_URL,pane:'gw-places',attribution:'Nombres: <a href="https://services.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer">Esri, HERE, Garmin</a>, &copy; OpenStreetMap contributors, and the GIS user community'}
+    ] : [{url:STREET_URL,pane:'tilePane',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}];
+    const loaded = new Set(); let placesUnavailable = false;
+    for (const source of sources) {
+      if(version !== baseVersion)break;
+      const layer = L.tileLayer(source.url,{pane:source.pane,maxZoom:19,maxNativeZoom:19,keepBuffer:1,updateWhenIdle:true,attribution:source.attribution});
+      let active = true;
+      layer.on('tileloadstart',event=>{if(event.tile)event.tile.style.visibility='hidden';});
+      layer.on('tileload',event=>{
+        if (version !== baseVersion || destroyed || !active) return;
+        if(event.tile)event.tile.style.visibility='visible'; loaded.add(source.url);
+        if(placesUnavailable)status.textContent='Fondo satelital activo; los nombres de localidades no están disponibles. Se conservan los nombres oficiales de los acuíferos.';
+        else if(loaded.size===sources.length)status.textContent=mode==='satellite'?'Fondo satelital y nombres de localidades activos.':'Mapa geográfico activo. Los límites oficiales y balances no cambiaron.';
+      });
+      layer.on('tileerror',event=>{
+        if(event.tile){event.tile.style.visibility='hidden';event.tile.setAttribute('aria-hidden','true');}
+        if(version !== baseVersion || destroyed || !active)return;
+        active = false;
+        if(source.pane==='gw-places'){
+          placesUnavailable=true;map.removeLayer(layer);baseLayers=baseLayers.filter(item=>item!==layer);
+          status.textContent='Los nombres de localidades no están disponibles. El fondo satelital y los nombres oficiales de acuíferos se conservan.';
+          retry.hidden=false;return;
+        }
+        setBasemap(mode==='satellite'?'map':'vector',mode==='satellite'?'No se pudo cargar el fondo satelital. Mostrando un mapa geográfico de respaldo.':'Sin conexión al fondo: los límites, nombres y balances oficiales siguen disponibles.');
+      });
+      baseLayers.push(layer); layer.addTo(map);
+    }
   }
   function select(value, focusMap = true) {
     const key = String(value);
@@ -62,36 +123,21 @@ export function createGroundwater(container, { fetcher = globalThis.fetch, leafl
   }
   function drawGeometry(geometry) {
     paths.clear();
+    for(const marker of labels.values())marker.remove(); labels.clear();
     if (geoLayer && map) { map.removeLayer(geoLayer); geoLayer = null; }
-    if (contextImage && map) { map.removeLayer(contextImage); contextImage = null; }
-    query('[data-gw-map-caption]').textContent = 'Límites oficiales · mapa vectorial.';
     query('[data-gw-all]').disabled = true;
     const L = leaflet ?? win.L;
     if (!L) { query('[data-gw-map-status]').textContent = 'El mapa no pudo iniciarse. Puedes consultar los balances con el selector.'; query('[data-gw-retry]').hidden = false; return; }
     if (!geometry?.features?.length) { query('[data-gw-map-status]').textContent = 'No hay límites oficiales disponibles. Los balances pueden consultarse por separado.'; return; }
     try {
       if (!map) {
-        map = L.map(mapElement, { scrollWheelZoom: false, zoomControl: true, attributionControl: true, preferCanvas: false }).setView([25.5, -100], 7);
+        map = L.map(mapElement, { scrollWheelZoom: false, zoomControl: true, attributionControl: true, preferCanvas: false, minZoom:3, maxZoom:19 }).setView([25.5, -100], 7);
         L.control.scale({ imperial: false }).addTo(map);
         map.attributionControl.addAttribution('Límites: CONAGUA');
-        map.createPane('gw-context').style.zIndex = '350';
+        map.createPane('gw-places').style.zIndex = '450'; map.getPane('gw-places').style.pointerEvents='none';
+        map.createPane('gw-zones').style.zIndex = '610';
+        map.on('zoomend moveend resize',updateLabels);
         if (win.ResizeObserver) { observer = new win.ResizeObserver(() => map?.invalidateSize({pan:false})); observer.observe(mapElement); }
-      }
-      const context = index.contextLayer;
-      if (validContext(context)) {
-        const overlay = L.imageOverlay(context.url, context.bounds, { pane: 'gw-context', opacity: 0, interactive: false, alt: `Referencia satelital de Monterrey del ${labelDate(context.date)}; no mide agua subterránea` });
-        contextImage = overlay;
-        overlay.on('load', () => {
-          if (destroyed || contextImage !== overlay) return;
-          overlay.setOpacity(.72);
-          query('[data-gw-map-caption]').innerHTML = `Referencia satelital de Monterrey · ${e(labelDate(context.date))} · no mide agua subterránea. ${link(context.metadata, 'Fuente y metadatos')} Fuera de la imagen se muestran solo límites vectoriales.`;
-        });
-        overlay.on('error', () => {
-          if (destroyed || contextImage !== overlay) return;
-          overlay.getElement()?.setAttribute('hidden', ''); overlay.remove(); contextImage = null;
-          query('[data-gw-map-caption]').textContent = 'Referencia satelital no disponible. Los límites oficiales siguen visibles en el mapa vectorial.';
-        });
-        overlay.addTo(map);
       }
       geoLayer = L.geoJSON(geometry, { onEachFeature(feature, layer) {
         const key = String(feature.properties.id), name = feature.properties.name ?? key;
@@ -100,6 +146,10 @@ export function createGroundwater(container, { fetcher = globalThis.fetch, leafl
         layer.on('click', () => select(key));
       } }).addTo(map);
       for (const [key, path] of paths) {
+        const name=areas.get(key)?.name ?? key;
+        const marker=L.marker(path.getCenter(),{pane:'gw-zones',keyboard:true,title:`Zona: ${name} · ${key}`,icon:L.divIcon({className:'gw-zone-label',html:`<span>${e(name)}</span>`,iconSize:[164,44],iconAnchor:[82,22]})}).addTo(map);
+        labels.set(key,marker);marker.on('click',()=>select(key));
+        marker.getElement().dataset.gwZoneId=key;marker.getElement().setAttribute('aria-label',`Seleccionar zona ${name} · ${key}`);
         const element = path.getElement();
         if (!element) continue;
         element.setAttribute('tabindex', '0'); element.setAttribute('role', 'button');
@@ -107,7 +157,11 @@ export function createGroundwater(container, { fetcher = globalThis.fetch, leafl
         element.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select(key); } });
       }
       query('[data-gw-all]').disabled = !geoLayer.getBounds().isValid();
-      if (!query('[data-gw-all]').disabled) map.fitBounds(geoLayer.getBounds(), { padding: [25, 25], animate: false });
+      const selectedPath=paths.get(selected);
+      if(selectedPath)map.fitBounds(selectedPath.getBounds(),{padding:[35,35],maxZoom:10,animate:false});
+      else if (!query('[data-gw-all]').disabled) map.fitBounds(geoLayer.getBounds(), { padding: [25, 25], animate: false });
+      // Start tile requests only after the selected zone is in view.
+      if(!baseLayers.length)setBasemap('satellite');
     } catch {
       query('[data-gw-map-status]').textContent = 'No se pudieron dibujar los límites oficiales. Los balances siguen disponibles en el selector.';
       query('[data-gw-retry]').hidden = false;
@@ -146,12 +200,13 @@ export function createGroundwater(container, { fetcher = globalThis.fetch, leafl
   selectControl.addEventListener('change', event => select(event.target.value));
   query('[data-gw-all]').addEventListener('click', () => { if (map && geoLayer?.getBounds().isValid()) map.fitBounds(geoLayer.getBounds(), { padding: [25, 25], animate: false }); });
   query('[data-gw-retry]').addEventListener('click', reload);
+  query('[data-gw-basemap-retry]').addEventListener('click',()=>setBasemap('satellite'));
   query('[data-gw-radar]').addEventListener('click', event => {
     const panel = query('[data-gw-radar-explanation]'); panel.hidden = !panel.hidden;
     event.currentTarget.setAttribute('aria-expanded', String(!panel.hidden));
   });
   const ready = reload();
-  return { ready, reload, select, destroy() { destroyed = true; generation++; observer?.disconnect(); map?.remove(); map = null; container.replaceChildren(); } };
+  return { ready, reload, select, destroy() { destroyed = true; generation++; baseVersion++; observer?.disconnect(); map?.remove(); map = null; container.replaceChildren(); } };
 }
 
 if (typeof document !== 'undefined') {

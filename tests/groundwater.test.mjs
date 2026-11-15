@@ -12,11 +12,15 @@ const index = { records:[record,{...record,id:'1905',name:'Acuífero de prueba',
 const leafletScript = await readFile(new URL('../node_modules/leaflet/dist/leaflet.js',import.meta.url),'utf8');
 
 async function fixture(t,{realMap=true,fetcher}={}) {
-  const errors=[],requests=[],virtualConsole=new VirtualConsole();
+  const errors=[],requests=[],maps=[],virtualConsole=new VirtualConsole();
   virtualConsole.on('jsdomError',error=>errors.push(error));
   const dom=new JSDOM('<main id="fixture"></main>',{url:'http://localhost/',pretendToBeVisual:true,runScripts:'outside-only',virtualConsole});
   const {window}=dom,container=window.document.getElementById('fixture');
-  if(realMap){window.SVGSVGElement.prototype.createSVGRect=()=>({});window.eval(leafletScript);}
+  if(realMap){
+    window.SVGSVGElement.prototype.createSVGRect=()=>({});window.eval(leafletScript);
+    const createMap=window.L.map;
+    window.L.map=(...args)=>{const map=createMap(...args);maps.push(map);return map;};
+  }
   const source=fetcher??(async url=>new Response(JSON.stringify(url.endsWith('.geojson')?geometry:index),{headers:{'Content-Type':'application/json'}}));
   const explorer=createGroundwater(container,{leaflet:window.L,fetcher:async url=>{requests.push(url);return source(url);}});
   const map=container.querySelector('[data-gw-map]');
@@ -26,7 +30,8 @@ async function fixture(t,{realMap=true,fetcher}={}) {
   await explorer.ready;
   const query=selector=>container.querySelector(selector),all=selector=>[...container.querySelectorAll(selector)];
   const click=element=>element.dispatchEvent(new window.MouseEvent('click',{bubbles:true,cancelable:true}));
-  return {window,container,explorer,requests,query,all,click};
+  const layers=()=>{const result=[];maps.at(-1)?.eachLayer(layer=>result.push(layer));return result;};
+  return {window,container,explorer,requests,query,all,click,layers,map:maps.at(-1)};
 }
 
 test('groundwater balance preserves reported values and never replaces missing values with zero or a calculated estimate',()=>{
@@ -37,11 +42,16 @@ test('groundwater balance preserves reported values and never replaces missing v
   for(const value of [null,undefined,NaN,'12',Infinity])assert.equal(groundwaterBalance({...record,availabilityHm3Year:value}).key,'unavailable');
 });
 
-test('real Leaflet selects Monterrey, renders only local official boundaries and supports map keyboard selection',async t=>{
+test('real Leaflet selects Monterrey, names the selected zone and preserves map keyboard selection over a continuous basemap',async t=>{
   const f=await fixture(t);
   assert.equal(f.query('[data-gw-select]').value,'1906');
   assert.equal(f.all('.leaflet-overlay-pane path').length,3);
-  assert.equal(f.all('.leaflet-tile-pane img').length,0,'no map tiles or false satellite observations are required');
+  const tiles=f.layers().filter(layer=>layer instanceof f.window.L.TileLayer);
+  assert.ok(tiles.length>0,'a tiled basemap extends beyond the local Monterrey image');
+  for(const layer of tiles)assert.ok(!layer.options.bounds,'the basemap is not clipped to the local satellite crop');
+  assert.equal(f.all('.leaflet-gw-context-pane img').length,0,'the local crop no longer limits the default map background');
+  assert.match(f.query('[data-gw-zone]').textContent,/Área Metropolitana de Monterrey.*1906/);
+  assert.match(f.query('[data-gw-zone-id="1906"]').textContent,/Área Metropolitana de Monterrey/);
   assert.ok(f.query('.leaflet-control-scale'));
   assert.match(f.query('[data-gw-availability]').textContent,/-12\.386.*hm³\/año/);
   assert.match(f.query('.gw-state').textContent,/Déficit/);
@@ -52,9 +62,16 @@ test('real Leaflet selects Monterrey, renders only local official boundaries and
   other.dispatchEvent(new f.window.KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));
   assert.equal(f.query('[data-gw-select]').value,'1905');
   assert.equal(other.getAttribute('aria-pressed'),'true');
+  assert.match(f.query('[data-gw-zone]').textContent,/Acuífero de prueba.*1905/);
+  assert.match(f.query('[data-gw-zone-id="1905"]').textContent,/Acuífero de prueba/);
   assert.match(f.query('.gw-state').textContent,/positiva/);
   assert.equal(f.query('[data-gw-all]').disabled,false);f.click(f.query('[data-gw-all]'));
   assert.equal(f.query('[data-gw-select]').value,'1905','view-all changes the extent without changing the balance');
+  assert.match(f.query('[data-gw-zone-id="1905"]').textContent,/Acuífero de prueba/,'the selected name survives view-all collision filtering');
+  const control=f.query('[data-gw-select]');control.value='1906';control.dispatchEvent(new f.window.Event('change',{bubbles:true}));
+  assert.match(f.query('[data-gw-zone]').textContent,/Área Metropolitana de Monterrey.*1906/);
+  assert.equal(other.getAttribute('aria-pressed'),'false');
+  assert.equal(f.all('path[aria-pressed="true"]').length,1);
   assert.equal(f.container.getAttribute('aria-busy'),'false');
   assert.equal(f.requests.length,2);
 });
@@ -64,7 +81,7 @@ test('missing balance and missing geometry remain independent without fabricated
   assert.equal(f.explorer.select('1998'),true);
   assert.match(f.query('[data-gw-availability]').textContent,/No publicado/);
   assert.doesNotMatch(f.query('[data-gw-availability]').textContent,/hm³|0/);
-  assert.match(f.query('[data-gw-map-status]').textContent,/Selecciona un límite/);
+  assert.match(f.query('[data-gw-map-status]').textContent,/Selecciona.*límite/);
   assert.equal(f.explorer.select('1999'),true);
   assert.match(f.query('[data-gw-map-status]').textContent,/No tenemos un límite oficial/);
   assert.match(f.query('.gw-components').textContent,/143\.7/,'available source components remain visible');
@@ -103,24 +120,69 @@ test('balances work without Leaflet and radar explanation never presents an unva
   f.click(button);assert.equal(explanation.hidden,true);
 });
 
-test('local satellite context is dated only after loading and a failed image never hides official boundaries',async t=>{
-  let context={url:'/data/urban/satellite-monterrey.webp',bounds:[[25.5,-100.6],[26,-100]],date:'2026-11-04T17:26:47.436000Z',metadata:'/data/urban/satellite-monterrey-metadata.json'};
-  const f=await fixture(t,{fetcher:async url=>new Response(JSON.stringify(url.endsWith('.geojson')?geometry:{...index,contextLayer:context}))});
-  const image=f.query('.leaflet-gw-context-pane img');assert.ok(image);
-  assert.equal(image.style.opacity,'0','no broken or unverified image appears before load');
-  assert.doesNotMatch(f.query('[data-gw-map-caption]').textContent,/4 nov 2026/);
-  image.dispatchEvent(new f.window.Event('load'));
-  assert.equal(image.style.opacity,'0.72');
-  assert.match(f.query('[data-gw-map-caption]').textContent,/4 nov 2026.*no mide agua subterránea/);
-  assert.ok(f.query('[data-gw-map-caption] a').href.endsWith('satellite-monterrey-metadata.json'));
-  image.dispatchEvent(new f.window.Event('error'));
-  assert.equal(f.query('.leaflet-gw-context-pane img'),null);
+test('failed imagery falls back to a continuous street map, then local boundaries, with a recoverable retry and no lost balance',async t=>{
+  const f=await fixture(t);
+  const tileLayers=()=>f.layers().filter(layer=>layer instanceof f.window.L.TileLayer);
+  const fail=layer=>{for(let i=0;i<4;i++)layer.fire('tileerror',{tile:f.window.document.createElement('img'),error:new Error('Provider unavailable')});};
+  const initialSummary=f.query('[data-gw-summary]').textContent;
+  const primary=tileLayers().find(layer=>/World_Imagery/.test(layer._url));
+  assert.ok(primary,'Esri imagery provides the initial continuous geographic context');
+  primary.fire('tileload',{tile:f.window.document.createElement('img')});primary.fire('load');
+  assert.doesNotMatch(f.query('[data-gw-map-caption]').textContent,/4 nov 2026/,'do not reuse a local Sentinel-2 acquisition date for the imagery mosaic');
+  fail(primary);
+  assert.equal(f.map.hasLayer(primary),false,'failed imagery is removed instead of leaving broken tiles');
+  const fallback=tileLayers().find(layer=>/openstreetmap/.test(layer._url));
+  assert.ok(fallback,'a different provider supplies the geographic fallback');
+  assert.ok(!fallback.options.bounds);
+  assert.equal(f.query('[data-gw-basemap-status]').dataset.state,'map');
+  assert.ok(f.query('[data-gw-map-caption] a').href.startsWith('https://www.openstreetmap.org/'));
+  const fallbackStatus=f.query('[data-gw-basemap-status]').textContent;
+  primary.fire('tileload',{tile:f.window.document.createElement('img')});primary.fire('load');
+  assert.equal(f.query('[data-gw-basemap-status]').textContent,fallbackStatus,'late events cannot restore the failed provider state');
+  fail(fallback);
+  assert.equal(tileLayers().length,0,'the final fallback uses local official vectors');
+  assert.equal(f.all('.leaflet-tile-pane img').length,0);
   assert.equal(f.all('.leaflet-overlay-pane path').length,3);
-  assert.match(f.query('[data-gw-map-caption]').textContent,/no disponible.*límites oficiales siguen visibles/);
-  image.dispatchEvent(new f.window.Event('load'));
-  assert.equal(f.query('.leaflet-gw-context-pane img'),null,'a late image event cannot restore a failed layer');
-  context={...context,date:'invented'};await f.explorer.reload();
-  assert.equal(f.query('.leaflet-gw-context-pane img'),null,'invalid acquisition metadata prevents context rendering');
+  assert.equal(f.query('[data-gw-summary]').textContent,initialSummary);
+  assert.match(f.query('[data-gw-zone]').textContent,/Área Metropolitana de Monterrey.*1906/);
+  assert.equal(f.query('[data-gw-basemap-retry]').hidden,false);
+  assert.equal(f.explorer.select('1905'),true,'selection still works when both remote providers fail');
+  assert.match(f.query('.gw-state').textContent,/positiva/);
+  f.click(f.query('[data-gw-basemap-retry]'));
+  const retried=tileLayers().find(layer=>/World_Imagery/.test(layer._url));
+  assert.ok(retried && retried!==primary,'retry creates a fresh imagery layer');
+  retried.fire('tileload',{tile:f.window.document.createElement('img')});retried.fire('load');
+  assert.equal(f.query('[data-gw-select]').value,'1905');
+  assert.match(f.query('[data-gw-zone]').textContent,/Acuífero de prueba.*1905/);
+  assert.equal(f.all('.leaflet-overlay-pane path').length,3);
+});
+
+test('optional locality labels may fail without removing satellite imagery or official selectable zone names',async t=>{
+  const f=await fixture(t);
+  const tiles=f.layers().filter(layer=>layer instanceof f.window.L.TileLayer);
+  const imagery=tiles.find(layer=>/World_Imagery/.test(layer._url));
+  const places=tiles.find(layer=>/World_Boundaries_and_Places/.test(layer._url));
+  assert.ok(imagery && places);
+  places.fire('tileerror',{tile:f.window.document.createElement('img'),error:new Error('Optional labels unavailable')});
+  assert.equal(f.map.hasLayer(places),false);
+  assert.equal(f.map.hasLayer(imagery),true,'an optional labels failure does not discard the available satellite basemap');
+  assert.equal(f.layers().filter(layer=>layer instanceof f.window.L.TileLayer).length,1);
+  assert.equal(f.query('[data-gw-basemap-retry]').hidden,false);
+  const status=f.query('[data-gw-basemap-status]').textContent;
+  assert.match(status,/localidades|nombres/i);
+  places.fire('tileload',{tile:f.window.document.createElement('img')});
+  places.fire('tileerror',{tile:f.window.document.createElement('img')});
+  assert.equal(f.map.hasLayer(imagery),true);
+  assert.equal(f.query('[data-gw-basemap-status]').textContent,status,'late optional-layer events cannot change the active map state');
+  f.click(f.query('[data-gw-all]'));
+  const other=f.query('[data-gw-zone-id="1905"]');
+  assert.equal(other.hidden,false);
+  f.click(other);
+  assert.equal(f.query('[data-gw-select]').value,'1905','official zone labels remain interactive');
+  assert.match(f.query('[data-gw-zone]').textContent,/Acuífero de prueba.*1905/);
+  assert.equal(other.hidden,false);
+  assert.equal(other.getAttribute('aria-pressed'),'true');
+  assert.equal(f.all('.leaflet-overlay-pane path').length,3);
 });
 
 test('geometry retains its own source and date when the balance index fails',async t=>{
@@ -128,6 +190,7 @@ test('geometry retains its own source and date when the balance index fails',asy
   assert.equal(f.all('.leaflet-overlay-pane path').length,3);
   assert.equal(f.query('[data-gw-select]').disabled,false);
   assert.match(f.query('[data-gw-availability]').textContent,/No publicado/);
+  assert.match(f.query('[data-gw-zone]').textContent,/Área Metropolitana de Monterrey.*1906/,'the official geometry names the zone even when its balance request fails');
   assert.match(f.query('[data-gw-geometry-source]').textContent,/Límites oficiales.*9 nov 2023/);
   assert.equal(f.query('[data-gw-geometry-source] a').href,index.geometrySource.url);
   assert.equal(f.query('[data-gw-retry]').hidden,false);
@@ -144,6 +207,29 @@ test('published groundwater files render every official polygon and preserve the
   assert.match(f.query('[data-gw-availability]').textContent,/-12\.386.*hm³\/año/);
   assert.match(f.query('.gw-publication').textContent,/9 nov 2023/);
   assert.match(f.query('[data-gw-cutoff]').textContent,/Estudio 2024.*Publicación 9 nov 2023.*Corte REPDA 30 dic 2022/);
-  assert.ok(f.query('.leaflet-gw-context-pane img').src.endsWith(publishedIndex.contextLayer.url));
+  assert.equal(f.query('.leaflet-gw-context-pane img'),null);
+  assert.ok(f.layers().some(layer=>layer instanceof f.window.L.TileLayer));
+  const labels=f.all('.gw-zone-label');
+  assert.equal(labels.length,23,'each official aquifer has a named map label');
+  assert.equal(new Set(labels.map(label=>label.dataset.gwZoneId)).size,23);
+  for(const feature of publishedGeometry.features){
+    const label=f.query(`[data-gw-zone-id="${feature.properties.id}"]`);
+    assert.ok(label.textContent.includes(feature.properties.name),`${feature.properties.id}: official name`);
+  }
+  assert.equal(f.query('[data-gw-zone-id="1906"]').hidden,false);
+  f.click(f.query('[data-gw-all]'));
+  const officialBounds=f.window.L.geoJSON(publishedGeometry).getBounds();
+  assert.ok(f.map.getBounds().contains(officialBounds),'view-all includes the complete 23-aquifer extent');
+  assert.equal(f.query('[data-gw-zone-id="1906"]').hidden,false,'collision filtering never hides the selected name');
+  assert.equal(f.explorer.select('1901'),true,'a northern aquifer outside the former image crop can be explored');
+  assert.match(f.query('[data-gw-zone]').textContent,/Lampazos-Villaldama.*1901/);
+  assert.equal(f.query('[data-gw-zone-id="1901"]').hidden,false);
+  assert.equal(f.all('.leaflet-overlay-pane path').length,23);
+  assert.ok(f.layers().filter(layer=>layer instanceof f.window.L.TileLayer).every(layer=>!layer.options.bounds));
+  f.map.setZoom(f.map.getZoom()+1,{animate:false});
+  f.click(f.query('[data-gw-all]'));
+  assert.equal(f.all('.gw-zone-label').length,23,'zoom and pan do not duplicate zone labels');
+  assert.equal(f.query('[data-gw-zone-id="1901"]').hidden,false);
+  assert.ok(f.query('.gw-publication a').href.endsWith('DR_1901.pdf'));
   assert.equal(f.query('[data-gw-retry]').hidden,true);
 });
