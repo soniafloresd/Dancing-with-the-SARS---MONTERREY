@@ -38,6 +38,8 @@ La actualización guarda un JSON por presa en `data/`. Sólo reemplaza un snapsh
 
 Las pruebas usan el ejecutor integrado de Node y no requieren red. Verifican conversión CMR/GeoJSON, cobertura espacial, fallas, paginación y preservación de evidencia. Para validar el catálogo actual hay que ejecutar además `npm.cmd run refresh` con conexión.
 
+Verificación de esta entrega: 23 pruebas automatizadas aprobadas, 11 rutas HTTP respondieron 200 y las huellas normalizadas coincidieron con los snapshots de las tres presas. La sintaxis JavaScript y los espacios del diff también se revisaron. La revisión visual e interactiva en navegador quedó pendiente: Computer Use rechazó el acceso a Google Chrome por falta de autorización; no se afirma que esa revisión haya pasado.
+
 ## Alcance pendiente
 
 No se descargaron los HDF5 científicos de varios GB ni se clasificaron píxeles. No hay indicadores hidrológicos simulados. La próxima etapa requiere un recorte georreferenciado, máscaras de validez, un polígono de embalse y clasificación evaluada con referencia independiente. [Flujo de procesamiento propuesto](docs/processing.md).

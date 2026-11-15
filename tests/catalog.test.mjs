@@ -116,3 +116,46 @@ test('network failures reject rather than masquerading as zero observations', as
     fetchImpl: async () => { throw new Error('Network unavailable'); },
   }), /Network unavailable/);
 });
+
+test('malformed geometry containers remain unknown without crashing the whole collection', () => {
+  assert.equal(cmrGeometry({ polygons: {} }), null);
+  assert.equal(coversPoint({ type: 'Polygon', coordinates: [] }, reservoir.point), null);
+  assert.equal(coversPoint({ type: 'Polygon', coordinates: [[]] }, reservoir.point), null);
+});
+
+test('collinear or repeated coordinate rings do not claim valid spatial coverage', () => {
+  assert.equal(cmrGeometry({ polygons: [['24 -100 25 -99 26 -98 24 -100']] }), null);
+  assert.equal(cmrGeometry({ polygons: [['24 -100 24 -100 24 -100']] }), null);
+});
+
+test('an incomplete query without a CMR hit count leaves the total unknown', async () => {
+  const fetchImpl = async () => new Response(JSON.stringify({ feed: { entry: [entry('G1-ASF')] } }), {
+    headers: { 'CMR-Search-After': 'next-page' },
+  });
+  const result = await queryCollection(collection, reservoir, { fetchImpl, pageSize: 1, maxPages: 1 });
+  assert.equal(result.complete, false);
+  assert.equal(result.totalHits, null);
+  assert.equal(result.granules.length, 1);
+});
+
+test('an invalid negative CMR hit count is not represented as an actual total', async () => {
+  const result = await queryCollection(collection, reservoir, {
+    fetchImpl: async () => response([entry('G1-ASF')], -1, 'next-page'), pageSize: 1, maxPages: 1,
+  });
+  assert.equal(result.complete, false);
+  assert.equal(result.totalHits, null);
+});
+
+test('a reported total smaller than returned unique granules rejects the inconsistent inventory', async () => {
+  await assert.rejects(queryCollection(collection, reservoir, {
+    fetchImpl: async () => response([entry('G1-ASF'), entry('G2-ASF')], 1),
+  }));
+});
+
+test('a non-integer CMR hit count stays unknown if pagination stops early', async () => {
+  const result = await queryCollection(collection, reservoir, {
+    fetchImpl: async () => response([entry('G1-ASF')], 1.5, 'next-page'), pageSize: 1, maxPages: 1,
+  });
+  assert.equal(result.complete, false);
+  assert.equal(result.totalHits, null);
+});

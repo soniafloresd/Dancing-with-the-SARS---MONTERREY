@@ -1,7 +1,17 @@
 import { COLLECTIONS } from './config.mjs';
 
+function validRing(ring) {
+  if (!Array.isArray(ring) || ring.length < 4 || !ring.every(point => Array.isArray(point)
+    && point.length === 2 && point.every(Number.isFinite) && Math.abs(point[0]) <= 180 && Math.abs(point[1]) <= 90)) return false;
+  if (ring[0][0] !== ring.at(-1)[0] || ring[0][1] !== ring.at(-1)[1]) return false;
+  const twiceArea = ring.slice(1).reduce((sum, point, index) => sum
+    + ring[index][0] * point[1] - point[0] * ring[index][1], 0);
+  return Math.abs(twiceArea) > 1e-12;
+}
+
 // CMR serializes polygon coordinates latitude-first, unlike GeoJSON.
 export function cmrGeometry(entry) {
+  if (!Array.isArray(entry?.polygons)) return null;
   const polygons = [];
   for (const group of entry.polygons ?? []) {
     for (const text of Array.isArray(group) ? group : [group]) {
@@ -12,7 +22,7 @@ export function cmrGeometry(entry) {
       for (let i = 0; i < values.length; i += 2) ring.push([values[i + 1], values[i]]);
       if (ring.some(([lon, lat]) => Math.abs(lon) > 180 || Math.abs(lat) > 90)) continue;
       if (ring[0][0] !== ring.at(-1)[0] || ring[0][1] !== ring.at(-1)[1]) ring.push([...ring[0]]);
-      if (new Set(ring.map(point => point.join(','))).size < 3) continue;
+      if (!validRing(ring)) continue;
       polygons.push([ring]);
     }
   }
@@ -39,6 +49,8 @@ function insideRing(ring, [x, y]) {
 export function coversPoint(geometry, point) {
   if (!geometry || !['Polygon', 'MultiPolygon'].includes(geometry.type)) return null;
   const polygons = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
+  if (!Array.isArray(polygons) || !polygons.length || !polygons.every(rings => Array.isArray(rings)
+    && rings.length > 0 && rings.every(validRing))) return null;
   return polygons.some(rings => insideRing(rings[0], point) && !rings.slice(1).some(ring => insideRing(ring, point)));
 }
 
@@ -73,12 +85,13 @@ export async function queryCollection(collection, reservoir, { fetchImpl = fetch
     const entries = body.feed?.entry;
     if (!Array.isArray(entries)) throw new Error('NASA CMR devolvió un catálogo no reconocido.');
     const hits = response.headers.get('CMR-Hits');
-    if (totalHits === null && hits !== null && Number.isFinite(Number(hits))) totalHits = Number(hits);
+    if (totalHits === null && hits !== null && /^\d+$/.test(hits) && Number.isSafeInteger(Number(hits))) totalHits = Number(hits);
     queries.push({ url: url.href, searchAfter: searchAfter ?? null, returned: entries.length });
     for (const entry of entries) {
       if (!entry.id) throw new Error('NASA CMR devolvió un registro sin identificador.');
       granules.set(entry.id, normalizeGranule(entry, reservoir));
     }
+    if (totalHits !== null && granules.size > totalHits) throw new Error('NASA CMR devolvió un conteo inconsistente con los registros recibidos.');
     if (entries.length < pageSize || (totalHits !== null && granules.size >= totalHits)) {
       complete = totalHits === null || granules.size >= totalHits;
       break;
@@ -88,7 +101,7 @@ export async function queryCollection(collection, reservoir, { fetchImpl = fetch
     searchAfter = next;
     if (!searchAfter) url.searchParams.set('page_num', String(page + 1));
   }
-  return { ...collection, queryUrl, queries, totalHits: totalHits ?? granules.size, complete,
+  return { ...collection, queryUrl, queries, totalHits: totalHits ?? (complete ? granules.size : null), complete,
     granules: [...granules.values()].sort((a, b) => (a.start ?? '').localeCompare(b.start ?? '')) };
 }
 
