@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, 'dist');
-const allowed = new Set(['.html', '.js', '.mjs', '.css', '.json', '.geojson', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico', '.mp4', '.vtt']);
+const allowed = new Set(['.woff2', '.txt', '.html', '.js', '.mjs', '.css', '.json', '.geojson', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico', '.mp4', '.vtt']);
 
 // This explicit file allowlist prevents environments, raw rasters and private caches
 // from becoming part of the distributable. Source files are never removed.
@@ -29,7 +29,7 @@ await mkdir(path.join(output, 'docs'), { recursive: true });
 for (const name of ['nisar-verification.md', 'processing.md', 'DATA_CONTRACT.md', 'DEMO.md', 'PITCH.md']) {
   await cp(path.join(root, 'docs', name), path.join(output, 'docs', name));
 }
-for (const file of ['aqua.html', 'aqua.mjs', 'aqua-map.mjs', 'aqua-chart.mjs', 'data/hydrology/storage.json', 'data/sar/index.json', 'data/urban/index.json']) {
+for (const file of ['explorer.html', 'explorer.mjs', 'aqua.html', 'aqua.mjs', 'aqua-map.mjs', 'aqua-chart.mjs', 'data/hydrology/storage.json', 'data/sar/index.json', 'data/urban/index.json']) {
   await readFile(path.join(output, file));
 }
 console.log('AQUA PULSE build ready: dist/ (static assets; API handlers remain in api/).');

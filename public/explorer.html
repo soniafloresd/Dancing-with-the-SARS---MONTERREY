@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>AQUA PULSE · Monterrey</title>
+  <link rel="icon" href="/wave.svg">
+  <link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/explorer.css">
+  <link rel="stylesheet" href="/field-guide.css">
+  <link rel="stylesheet" href="/research.css">
+  <script defer src="/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="/explorer.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace" data-copy="Skip to map|Ir al mapa"></a>
+  <header><div class="wrap mast">
+    <a class="brand" href="/"><img width="36" height="36" src="/wave.svg" alt="">Aqua<span>Pulse</span></a>
+    <nav>
+      <a href="#workspace" aria-current="page"><i data-icon="compass"></i><span data-copy="Explore|Explorar"></span></a>
+      <button data-open="learn"><i data-icon="book"></i><span data-copy="Learn|Aprender"></span></button>
+      <button data-open="research"><i data-icon="flask"></i><span data-copy="Research|Investigar"></span></button>
+    </nav>
+    <div class="utils">
+      <i data-icon="globe"></i><button id="en" lang="en" aria-label="EN · English">EN</button><span></span><button id="es" lang="es" aria-label="ES · Español">ES</button>
+      <button data-open="about" data-label="About AquaPulse|Acerca de AquaPulse"><i data-icon="help"></i></button>
+    </div>
+  </div></header>
+  <main class="wrap" id="workspace" tabindex="-1">
+    <div class="intro">
+      <div><div class="region"><i data-icon="pin"></i><span data-copy="Nuevo León, Mexico|Nuevo León, México"></span></div>
+        <h1 data-copy="Monterrey’s reservoirs|Presas de Monterrey"></h1></div>
+      <div id="reservoirs" role="group" data-label="Choose a reservoir|Elige una presa"></div>
+    </div>
+    <div id="loading" role="status">Loading observations… / Cargando observaciones…</div>
+    <div class="workspace" id="panels" hidden>
+      <section class="geo panel" data-label="Observation map and timeline|Mapa de observaciones y línea de tiempo">
+        <div class="stage">
+          <div id="map" role="region"></div>
+          <div class="switch">
+            <button id="satellite"><i data-icon="layers"></i><span data-copy="Satellite|Satélite"></span></button>
+            <button id="radar"><i data-icon="radar"></i>Radar</button>
+          </div>
+          <div class="map-tools">
+            <button id="expand" data-label="Expand map|Ampliar mapa"><i data-icon="expand"></i></button>
+            <div><button id="zoom-in" data-label="Zoom in|Acercar"><i data-icon="plus"></i></button>
+            <button id="zoom-out" data-label="Zoom out|Alejar"><i data-icon="minus"></i></button></div>
+            <button id="center" data-label="Fit reservoir|Centrar presa"><i data-icon="target"></i></button>
+          </div>
+          <div id="key"></div><div id="credit"></div>
+          <div id="map-error" role="alert" hidden></div>
+        </div>
+        <div class="time">
+          <div class="toolbar">
+            <div class="stamp"><i data-icon="calendar"></i><strong id="stamp"></strong></div>
+            <div class="comparisons">
+              <label for="baseline" data-copy="Compare with|Comparar con"></label>
+              <div class="pick"><select id="baseline"></select><i data-icon="chevron"></i></div>
+            </div>
+          </div>
+          <div class="scrub">
+            <button id="play" class="primary"></button>
+            <div id="dates" role="group" data-label="Radar acquisitions in UTC|Adquisiciones de radar en UTC"></div>
+          </div>
+        </div>
+      </section>
+      <aside class="panel summary" data-label="Reservoir observations|Observaciones de la presa">
+        <div id="readings" aria-live="polite" aria-atomic="true"></div>
+        <button class="details" data-open="research"><i data-icon="database"></i><span data-copy="View data & sources|Ver datos y fuentes"></span><i data-icon="arrow"></i></button>
+        <button class="lesson" data-open="learn">
+          <span class="tag"><i data-icon="book"></i><span data-copy="Guided lesson|Lección guiada"></span></span>
+          <strong data-copy="What happened at La Boca in 2022?|¿Qué pasó en La Boca en 2022?"></strong>
+          <span class="lesson-link"><span data-copy="Start lesson|Empezar lección"></span><i data-icon="arrow"></i></span>
+        </button>
+      </aside>
+    </div>
+    <footer>
+      <span><i data-icon="sat"></i><span data-copy="Copernicus Sentinel-1 & 2 · NASA Earthdata · Official water records|Copernicus Sentinel-1 y 2 · NASA Earthdata · Registros oficiales"></span></span>
+      <a id="full" href="/aqua.html"><span data-copy="Full observatory (Spanish)|Observatorio completo"></span><i data-icon="external"></i></a>
+    </footer>
+  </main>
+  <dialog aria-labelledby="modal-title"><div class="dialog-head"><h2 id="modal-title"></h2>
+    <button id="close" autofocus data-label="Close|Cerrar"><i data-icon="x"></i></button></div>
+    <div class="dialog-body"><div id="learn"></div><div id="research"></div><div id="about"></div></div>
+  </dialog>
+  <noscript>Enable JavaScript to explore the map. Activa JavaScript para explorar el mapa.</noscript>
+</body>
+</html>

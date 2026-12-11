@@ -13,3 +13,6 @@ Original project code is MIT licensed. Source datasets are not relicensed by thi
 - **Leaflet 1.9.4:** BSD-2-Clause; its distributed copyright/license notices remain with the vendor files produced by the build.
 
 Per-observation source metadata takes precedence for version, acquisition date, coverage, units, quality and processing limitations. Temporary signed download URLs and credentials are excluded.
+
+- NASA LP DAAC, [HLS Landsat L30 v2.0](https://doi.org/10.5067/HLS/HLSL30.002). Subset of CMR granule metadata for La Boca, including timestamps, identifiers, footprint and tile cloud cover. See [NASA queries](docs/nasa.md).
+- Host Grotesk variable Latin from Fontsource. [SIL Open Font License](public/fonts/OFL.txt).

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
-const url = process.env.AQUA_URL || 'http://127.0.0.1:4175/';
+const url = process.env.AQUA_URL || 'http://127.0.0.1:4175/aqua.html';
 const output = new URL('../artifacts/ux-final/', import.meta.url);
 await mkdir(output, { recursive: true });
 const report = { checkedAt: new Date().toISOString(), url, passed: false, browserLaunched: false, stage: 'launch', checks: [], pageErrors: [], consoleErrors: [], httpErrors: [], requestFailures: [], screenshots: [], viewports: [], baseline: process.env.AQUA_BEFORE_URL ? 'requested' : 'not supplied; no before capture claimed' };

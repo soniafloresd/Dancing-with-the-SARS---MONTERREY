@@ -223,6 +223,13 @@ function render() {
   renderCoverage(isNisar);
   renderTemporalAvailability(isNisar);
   state.experience?.render();
+  if (state.mode === 'radar' && $('back-to-explorer')) {
+    const query = new URLSearchParams(window.location.search);
+    query.set('area', state.selected);
+    query.set('date', state.date.slice(0, 10));
+    if (!query.has('lang')) query.set('lang', 'es');
+    $('back-to-explorer').href = '/explorer.html?' + query;
+  }
 }
 function renderTemporalAvailability(isNisar) {
   const {rows,dates}=catalog();
@@ -334,6 +341,12 @@ async function start() {
   const reservoirsResponse = await fetch('/api/reservoirs'); if (!reservoirsResponse.ok) throw new Error('No se pudieron cargar las presas.');
   state.reservoirs = await reservoirsResponse.json();
   [state.storage, state.sar, state.urban, state.nisar, state.weather] = await Promise.all([dataset('/data/hydrology/storage.json'), dataset('/data/sar/index.json'), dataset('/data/urban/index.json'), dataset('/data/sar/nisar-browse.json'), dataset('/data/hydrology/weather.json')]);
+  const query = new URLSearchParams(window.location.search);
+  const requested = state.sar.observations.find(row => row.areaId === query.get('area') && row.date.slice(0, 10) === query.get('date'));
+  if (requested) {
+    state.selected = requested.areaId;
+    state.date = requested.date;
+  }
   configureTimeline(); bind();
   try { state.map = createAquaMap($('aqua-map'), { reservoirs: state.reservoirs, onSelect: id => chooseReservoir(id, false), onLayerStatus: value => state.experience?.setUrbanStatus(value), onError: message => { $('map-error').textContent = message; $('map-error').hidden = false; } }); }
   catch (error) { $('map-error').textContent = error.message; $('map-error').hidden = false; }
@@ -346,6 +359,11 @@ async function start() {
     state.forecast = createForecast($('forecast-module'), { storage:state.storage, weather:state.weather, forecastData, officialContext, selectedDate:queryDate(), onChange:value=>state.advisory?.update(value) });
   } catch(error) { $('forecast-module').innerHTML = `<p class="empty-message">${e(error.message)} No se generan resultados de reemplazo.</p>`; }
   state.advisory = createAdvisory($('advisory-module'), { forecastState:state.forecast?.getState() ?? {}, storage:state.storage, reservoirs:state.reservoirs });
+  if (requested) {
+    state.multi?.setReservoir(state.selected);
+    state.forecast?.setReservoir(state.selected);
+    state.map?.select(state.selected);
+  }
   renderSources(); render(); state.map?.focus(state.selected);
   const radarDays = new Set(state.sar.observations.map(o => o.date.slice(0, 10))).size;
   $('app-status').textContent = `${state.storage.observations.length} registros oficiales · ${state.sar.observations.length} observaciones Sentinel-1 en ${radarDays} fechas · ${state.urban.observations.filter(o => o.variable === 'built_up_area').length} épocas GHSL · ${state.nisar.layers.length} vistas NISAR. Cobertura parcial; áreas SAR experimentales. NISAR RGB no produce métricas de agua.`;

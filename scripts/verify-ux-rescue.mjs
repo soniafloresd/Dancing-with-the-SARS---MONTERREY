@@ -25,7 +25,7 @@ try {
     assert.ok(measured.documentWidth<=measured.viewport+1,JSON.stringify(measured));
     report.viewports.push({width,...measured});
   };
-  await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'}); await ready();
+  await page.goto('http://127.0.0.1:4173/aqua.html',{waitUntil:'networkidle'}); await ready();
   assert.equal(await page.locator('#timeline-year').inputValue(),'2022');
   assert.equal(await page.locator('#timeline-year option').count(),new Date().getUTCFullYear()-1975+1);
   await noRadar(); await onePlot(); await assertNoOverflow(1440);
@@ -114,14 +114,14 @@ try {
 
   for(const width of [1024,768,390,320]) {
     await page.setViewportSize({width,height:844});
-    await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'}); await ready(); await assertNoOverflow(width);
+    await page.goto('http://127.0.0.1:4173/aqua.html',{waitUntil:'networkidle'}); await ready(); await assertNoOverflow(width);
     await page.locator('#experience-toggle').click();
     assert.equal(await page.locator('#experience-toggle').getAttribute('aria-pressed'),'true');
     await page.locator('#timeline-mode').selectOption('nisar');
     assert.match(await page.locator('#surface-value').textContent(),/GCOV/);
     await page.locator('#experience-toggle').click();
     if(width===390) {
-      await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'}); await ready();
+      await page.goto('http://127.0.0.1:4173/aqua.html',{waitUntil:'networkidle'}); await ready();
       await page.screenshot({path:shot('after-mobile.png')});
       await page.locator('.hero-primary').click();
       await page.waitForFunction(()=>{

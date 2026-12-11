@@ -4,6 +4,14 @@
 
 Proyecto NASA Space Apps 2026. Repositorio original: **Dancing-with-the-SARS---MONTERREY**. Esta integración conserva tanto el commit inicial del repositorio como el historial de la demo local WaterPulse NL. La evolución hacia AQUA PULSE se realiza por hitos comprobables; no se presentan funciones pendientes como terminadas.
 
+## Bilingual reservoir explorer · Explorador bilingüe · 11 diciembre 2026
+
+**EN** · With Node 24, run `npm ci` and `npm start`. Open [Explore](http://127.0.0.1:4173/?lang=en) to compare dated radar observations, take the three-step lesson or inspect source records and NASA Landsat metadata in Research.
+
+**ES** · Con Node 24, ejecuta `npm ci` y `npm start`. Abre [Explorar](http://127.0.0.1:4173/?lang=es) para comparar las presas, seguir la lección sobre La Boca y descargar los datos. El [observatorio completo](http://127.0.0.1:4173/aqua.html) conserva los módulos en español descritos abajo.
+
+[Guide and checks](docs/explorer.md) · [Reproduce the July measurement](docs/evidence.md) · [NASA CMR](docs/nasa.md)
+
 ## El agua bajo nuestros pies · 15 noviembre 2026
 
 Nuevo acceso visible al inicio y sección `#subsuelo`: mapa interactivo de los **23 acuíferos de Nuevo León** con cartografía oficial CONAGUA de 2023. El acuífero **Área Metropolitana de Monterrey (1906)** se selecciona al abrir. Sus límites conservan los vértices originales; la imagen óptica local de 4 noviembre 2026 es únicamente referencia de superficie.

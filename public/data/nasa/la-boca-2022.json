@@ -1,0 +1,59 @@
+{
+  "2022-01-09": {
+    "url": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C2021957657-LPCLOUD&point=-100.144444%2C25.432500&temporal=2022-01-06T00%3A00%3A00.000Z%2C2022-01-12T23%3A59%3A59.999Z&page_size=50",
+    "fetchedAt": "2026-12-11T23:39:29.637Z",
+    "hits": 1,
+    "entries": [
+      {
+        "id": "G2402727542-LPCLOUD",
+        "title": "HLS.L30.T14RLP.2022011T171037.v2.0",
+        "collection_concept_id": "C2021957657-LPCLOUD",
+        "time_start": "2022-01-11T17:10:37.212Z",
+        "cloud_cover": "99",
+        "polygons": [
+          [
+            "25.2150795 -100.9851852 25.2257001 -99.8954878 26.2170941 -99.9029432 26.2059949 -101.0017021 25.2150795 -100.9851852"
+          ]
+        ]
+      }
+    ]
+  },
+  "2022-07-20": {
+    "url": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C2021957657-LPCLOUD&point=-100.144444%2C25.432500&temporal=2022-07-17T00%3A00%3A00.000Z%2C2022-07-23T23%3A59%3A59.999Z&page_size=50",
+    "fetchedAt": "2026-12-11T23:39:29.808Z",
+    "hits": 1,
+    "entries": [
+      {
+        "id": "G2362303633-LPCLOUD",
+        "title": "HLS.L30.T14RLP.2022203T171018.v2.0",
+        "collection_concept_id": "C2021957657-LPCLOUD",
+        "time_start": "2022-07-22T17:10:18.975Z",
+        "cloud_cover": "17",
+        "polygons": [
+          [
+            "25.2150795 -100.9851852 25.2257001 -99.8954878 26.2170941 -99.9029432 26.2059949 -101.0017021 25.2150795 -100.9851852"
+          ]
+        ]
+      }
+    ]
+  },
+  "2022-11-17": {
+    "url": "https://cmr.earthdata.nasa.gov/search/granules.json?collection_concept_id=C2021957657-LPCLOUD&point=-100.144444%2C25.432500&temporal=2022-11-14T00%3A00%3A00.000Z%2C2022-11-20T23%3A59%3A59.999Z&page_size=50",
+    "fetchedAt": "2026-12-11T23:39:30.025Z",
+    "hits": 1,
+    "entries": [
+      {
+        "id": "G2550988985-LPCLOUD",
+        "title": "HLS.L30.T14RLP.2022323T171054.v2.0",
+        "collection_concept_id": "C2021957657-LPCLOUD",
+        "time_start": "2022-11-19T17:10:54.207Z",
+        "cloud_cover": "99",
+        "polygons": [
+          [
+            "25.2150795 -100.9851852 25.2257001 -99.8954878 26.2170941 -99.9029432 26.2059949 -101.0017021 25.2150795 -100.9851852"
+          ]
+        ]
+      }
+    ]
+  }
+}

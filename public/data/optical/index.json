@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "layers": [
+    {
+      "areaId": "la-boca",
+      "radarDay": "2022-01-09",
+      "date": "2022-01-09T17:26:42.741000Z",
+      "url": "/data/optical/S2B_14RLP_20220109_0_L2A.webp",
+      "bounds": [
+        [
+          25.3935,
+          -100.188
+        ],
+        [
+          25.4565,
+          -100.088
+        ]
+      ],
+      "sourceUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_14RLP_20220109_0_L2A",
+      "sourceProductId": "S2B_14RLP_20220109_0_L2A",
+      "visualUrl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/14/R/LP/2022/1/S2B_14RLP_20220109_0_L2A/TCI.tif",
+      "sclUrl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/14/R/LP/2022/1/S2B_14RLP_20220109_0_L2A/SCL.tif",
+      "reference": "/data/sar/la-boca-s1-2022-01-09/optical-crosscheck.json",
+      "clearSclFraction": 0.9298571428571428,
+      "validFraction": 0.9996314285714286,
+      "partlyCloudy": false,
+      "sha256": "c8a36bd02f228a92c463c22b1ce21ffd5df128a1512932a94513e8049139362d"
+    },
+    {
+      "areaId": "la-boca",
+      "radarDay": "2022-07-20",
+      "date": "2022-07-18T17:26:51.561000Z",
+      "url": "/data/optical/S2B_14RLP_20220718_0_L2A.webp",
+      "bounds": [
+        [
+          25.3935,
+          -100.188
+        ],
+        [
+          25.4565,
+          -100.088
+        ]
+      ],
+      "sourceUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_14RLP_20220718_0_L2A",
+      "sourceProductId": "S2B_14RLP_20220718_0_L2A",
+      "visualUrl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/14/R/LP/2022/7/S2B_14RLP_20220718_0_L2A/TCI.tif",
+      "sclUrl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/14/R/LP/2022/7/S2B_14RLP_20220718_0_L2A/SCL.tif",
+      "reference": "/data/sar/la-boca-s1-2022-07-20/optical-crosscheck.json",
+      "clearSclFraction": 0.9996914285714286,
+      "validFraction": 1.0,
+      "partlyCloudy": false,
+      "sha256": "f297f741f9df38b7cd93720e47cbd0a773b5933b2d014148f5aff7da38885c20"
+    },
+    {
+      "areaId": "la-boca",
+      "radarDay": "2022-11-17",
+      "date": "2022-11-15T17:26:46.447000Z",
+      "url": "/data/optical/S2B_14RLP_20221115_0_L2A.webp",
+      "bounds": [
+        [
+          25.3935,
+          -100.188
+        ],
+        [
+          25.4565,
+          -100.088
+        ]
+      ],
+      "sourceUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_14RLP_20221115_0_L2A",
+      "sourceProductId": "S2B_14RLP_20221115_0_L2A",
+      "visualUrl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/14/R/LP/2022/11/S2B_14RLP_20221115_0_L2A/TCI.tif",
+      "sclUrl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/14/R/LP/2022/11/S2B_14RLP_20221115_0_L2A/SCL.tif",
+      "reference": "/data/sar/la-boca-s1-2022-11-17/optical-crosscheck.json",
+      "clearSclFraction": 0.9313142857142858,
+      "validFraction": 1.0,
+      "partlyCloudy": true,
+      "sha256": "1fe65e7551bde07753f557bbaa54fd8ebe3c46b547b80fcbb82fcde87d73bd0a"
+    }
+  ],
+  "generatedAt": "2026-12-11T23:41:22.708801Z",
+  "attribution": "Contains modified Copernicus Sentinel data (2022) via Earth Search",
+  "role": "optical_context",
+  "sensor": "Sentinel-2B MSI",
+  "product": "L2A TCI",
+  "crs": "EPSG:4326",
+  "northUp": true,
+  "width": 1000,
+  "height": 700,
+  "resampling": "bilinear",
+  "clearSclClasses": [
+    4,
+    5,
+    6
+  ]
+}

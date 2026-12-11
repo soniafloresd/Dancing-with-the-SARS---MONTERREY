@@ -1,0 +1,28 @@
+const paths = {
+  pin: 'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  globe: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 4-6 16 0 20 6-4 6-16 0-20Z',
+  help: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4.5 2.6Q12 12 12 14m0 3h.01',
+  compass: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M17 7l-3 7-7 3 3-7Z',
+  book: 'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5Q16 3 12 6v14',
+  flask: 'M9 2h6m-5 0v7L3.5 19a2 2 0 0 0 1.7 3h13.6a2 2 0 0 0 1.7-3L14 9V2M7 14h10',
+  database: 'M20 6a8 3 0 1 1-16 0 8 3 0 1 1 16 0M4 6v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',
+  layers: 'm2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5',
+  radar: 'M21 8a10 10 0 1 1-5-7M17 12a5 5 0 1 1-5-5m0 5L22 2',
+  calendar: 'M3 6q0-2 2-2h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2Zm0 4h18M8 2v4m8-4v4',
+  expand: 'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
+  target: 'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 1v5m0 12v5M1 12h5m12 0h5',
+  plus: 'M5 12h14M12 5v14',
+  minus: 'M5 12h14',
+  chevron: 'm6 9 6 6 6-6',
+  x: 'M6 6l12 12M6 18 18 6',
+  arrow: 'M4 12h16m-6-6 6 6-6 6',
+  external: 'M5 19 19 5M7 5h12v12',
+  waves: 'M2 7q2.5-3 5 0t5 0 5 0 5 0M2 12q2.5-3 5 0t5 0 5 0 5 0M2 17q2.5-3 5 0t5 0 5 0 5 0',
+  drop: 'M19 15a7 7 0 0 1-14 0Q5 11 12 2q7 9 7 13Z',
+  sat: 'm8 8 4-4 8 8-4 4zM10 6 6 2 2 6l4 4zm8 8 4 4-4 4-4-4zM12 12l-3 3M2 14a8 8 0 0 1 8 8M2 18a4 4 0 0 1 4 4',
+  download: 'M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5',
+  play: 'M7 4v16l13-8Z',
+  pause: 'M6 5h3v14H6zM15 5h3v14h-3z',
+};
+export const icon = (name) =>
+  `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"${['play', 'pause'].includes(name) ? ' fill="currentColor"' : ''}/></svg>`;

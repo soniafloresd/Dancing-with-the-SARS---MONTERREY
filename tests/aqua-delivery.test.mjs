@@ -11,8 +11,13 @@ test('the integrated application and every referenced processed asset are served
   t.after(async () => { server.closeIdleConnections(); await new Promise(resolve => server.close(resolve)); });
   const base = `http://127.0.0.1:${server.address().port}`;
   const root = await fetch(base); assert.equal(root.status, 200); assert.match(await root.text(), /AQUA PULSE/);
+  const explorer = await fetch(base + '/explorer.html');
+  assert.equal(await explorer.text(), await (await fetch(base)).text());
+  const observatory = await fetch(base + '/aqua.html');
+  assert.match(await observatory.text(), /groundwater-module/);
+  assert.equal((await fetch(base + '/fonts/host-grotesk.woff2')).headers.get('content-type'), 'font/woff2');
   const legacy = await fetch(`${base}/index.html`); assert.equal(legacy.status, 200); assert.match(await legacy.text(), /WaterPulse/);
-  for (const file of ['aqua.mjs', 'aqua-map.mjs', 'aqua-chart.mjs', 'aqua-data.mjs']) {
+  for (const file of ['explorer.mjs', 'observation-map.mjs', 'field-guide.mjs', 'research.mjs', 'aqua.mjs', 'aqua-map.mjs', 'aqua-chart.mjs', 'aqua-data.mjs']) {
     const response = await fetch(`${base}/${file}`); assert.equal(response.status, 200); assert.match(response.headers.get('content-type'), /javascript/);
   }
   const assets = new Set();
