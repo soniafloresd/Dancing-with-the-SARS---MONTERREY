@@ -1,0 +1,366 @@
+{
+  "browser": "158.0.8127.108",
+  "executedAt": "2026-12-12T00:09:08.327Z",
+  "results": [
+    {
+      "width": 1440,
+      "lang": "en",
+      "checks": [
+        "main",
+        "about",
+        "city",
+        "aquifer",
+        "future",
+        "rain",
+        "expanded",
+        "research",
+        "diagnostic",
+        "methods",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "rejected",
+        "earliest"
+      ],
+      "timing": {
+        "readyMs": 131,
+        "domMs": 24
+      },
+      "pageErrors": [],
+      "unexpectedConsole": [],
+      "simulatedErrors": 2
+    },
+    {
+      "width": 1440,
+      "lang": "es",
+      "checks": [
+        "main",
+        "about",
+        "city",
+        "aquifer",
+        "future",
+        "rain",
+        "expanded",
+        "research",
+        "diagnostic",
+        "methods",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "rejected",
+        "earliest"
+      ],
+      "timing": {
+        "readyMs": 119,
+        "domMs": 23
+      },
+      "pageErrors": [],
+      "unexpectedConsole": [],
+      "simulatedErrors": 2
+    },
+    {
+      "width": 1280,
+      "lang": "es",
+      "checks": [
+        "main",
+        "about",
+        "city",
+        "aquifer",
+        "future",
+        "rain",
+        "expanded",
+        "research",
+        "diagnostic",
+        "methods",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "rejected",
+        "earliest"
+      ],
+      "timing": {
+        "readyMs": 105,
+        "domMs": 18
+      },
+      "pageErrors": [],
+      "unexpectedConsole": [],
+      "simulatedErrors": 2
+    },
+    {
+      "width": 1280,
+      "lang": "en",
+      "checks": [
+        "main",
+        "about",
+        "city",
+        "aquifer",
+        "future",
+        "rain",
+        "expanded",
+        "research",
+        "diagnostic",
+        "methods",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "rejected",
+        "earliest"
+      ],
+      "timing": {
+        "readyMs": 101,
+        "domMs": 20
+      },
+      "pageErrors": [],
+      "unexpectedConsole": [],
+      "simulatedErrors": 2
+    },
+    {
+      "width": 1024,
+      "lang": "es",
+      "checks": [
+        "main",
+        "about",
+        "city",
+        "aquifer",
+        "future",
+        "rain",
+        "expanded",
+        "research",
+        "diagnostic",
+        "methods",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "rejected",
+        "earliest"
+      ],
+      "timing": {
+        "readyMs": 111,
+        "domMs": 19
+      },
+      "pageErrors": [],
+      "unexpectedConsole": [],
+      "simulatedErrors": 2
+    },
+    {
+      "width": 1024,
+      "lang": "en",
+      "checks": [
+        "main",
+        "about",
+        "city",
+        "aquifer",
+        "future",
+        "rain",
+        "expanded",
+        "research",
+        "diagnostic",
+        "methods",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "rejected",
+        "earliest"
+      ],
+      "timing": {
+        "readyMs": 101,
+        "domMs": 19
+      },
+      "pageErrors": [],
+      "unexpectedConsole": [],
+      "simulatedErrors": 2
+    },
+    {
+      "width": 768,
+      "lang": "en",
+      "checks": [
+        "main",
+        "about",
+        "city",
+        "aquifer",
+        "future",
+        "rain",
+        "expanded",
+        "research",
+        "diagnostic",
+        "methods",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "rejected",
+        "earliest"
+      ],
+      "timing": {
+        "readyMs": 110,
+        "domMs": 19
+      },
+      "pageErrors": [],
+      "unexpectedConsole": [],
+      "simulatedErrors": 2
+    },
+    {
+      "width": 768,
+      "lang": "es",
+      "checks": [
+        "main",
+        "about",
+        "city",
+        "aquifer",
+        "future",
+        "rain",
+        "expanded",
+        "research",
+        "diagnostic",
+        "methods",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "rejected",
+        "earliest"
+      ],
+      "timing": {
+        "readyMs": 101,
+        "domMs": 17
+      },
+      "pageErrors": [],
+      "unexpectedConsole": [],
+      "simulatedErrors": 2
+    },
+    {
+      "width": 390,
+      "lang": "es",
+      "checks": [
+        "main",
+        "about",
+        "city",
+        "aquifer",
+        "future",
+        "rain",
+        "expanded",
+        "research",
+        "diagnostic",
+        "methods",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "rejected",
+        "earliest"
+      ],
+      "timing": {
+        "readyMs": 109,
+        "domMs": 19
+      },
+      "pageErrors": [],
+      "unexpectedConsole": [],
+      "simulatedErrors": 2
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "checks": [
+        "main",
+        "about",
+        "city",
+        "aquifer",
+        "future",
+        "rain",
+        "expanded",
+        "research",
+        "diagnostic",
+        "methods",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "rejected",
+        "earliest"
+      ],
+      "timing": {
+        "readyMs": 106,
+        "domMs": 20
+      },
+      "pageErrors": [],
+      "unexpectedConsole": [],
+      "simulatedErrors": 2
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "checks": [
+        "main",
+        "about",
+        "city",
+        "aquifer",
+        "future",
+        "rain",
+        "expanded",
+        "research",
+        "diagnostic",
+        "methods",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "rejected",
+        "earliest"
+      ],
+      "timing": {
+        "readyMs": 106,
+        "domMs": 19
+      },
+      "pageErrors": [],
+      "unexpectedConsole": [],
+      "simulatedErrors": 2
+    },
+    {
+      "width": 320,
+      "lang": "es",
+      "checks": [
+        "main",
+        "about",
+        "city",
+        "aquifer",
+        "future",
+        "rain",
+        "expanded",
+        "research",
+        "diagnostic",
+        "methods",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "guide",
+        "rejected",
+        "earliest"
+      ],
+      "timing": {
+        "readyMs": 104,
+        "domMs": 23
+      },
+      "pageErrors": [],
+      "unexpectedConsole": [],
+      "simulatedErrors": 2
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import { icon } from './icons.mjs';
 const $ = (id) => document.getElementById(id);
 
-export function observationMap() {
+export function observationMap(onChange) {
   const L = window.L;
   const map = L.map('map', {
     zoomControl: false,
@@ -21,6 +21,40 @@ export function observationMap() {
     imageBounds,
     previous;
   const stage = $('map').parentElement;
+  const panes = ['earlier', 'current'].map((name, i) => {
+    const pane = map.createPane(name);
+    pane.style.zIndex = String(320 + i);
+    pane.style.pointerEvents = 'none';
+    return { name, pane, renderer: L.svg({ pane: name }) };
+  });
+  const range = $('divider');
+  let split = false;
+  function clip() {
+    stage.style.setProperty('--split', range.value + '%');
+    const { x: w, y: h } = map.getSize();
+    const cut = (w * range.valueAsNumber) / 100;
+    panes.forEach(({ pane }, i) => {
+      if (!split) {
+        pane.style.clipPath = '';
+        return;
+      }
+      const x1 = i ? cut : 0,
+        x2 = i ? w : cut;
+      const points = [
+        [x1, 0],
+        [x2, 0],
+        [x2, h],
+        [x1, h],
+      ].map((pt) => map.containerPointToLayerPoint(pt));
+      pane.style.clipPath = 'polygon(' + points.map((p) => p.x + 'px ' + p.y + 'px').join(',') + ')';
+    });
+  }
+  map.on('move zoom resize', clip);
+  range.oninput = () => {
+    clip();
+    onChange();
+  };
+
   function fit() {
     if (!extent) return;
     map.invalidateSize({ pan: false });
@@ -40,7 +74,7 @@ export function observationMap() {
   function expand(on) {
     stage.closest('.geo').classList.toggle('expanded', on);
     document.body.classList.toggle('has-expanded', on);
-    for (const node of document.querySelectorAll('body > header, .intro, .summary, footer, .skip'))
+    for (const node of document.querySelectorAll('body > header, .intro, .summary, footer, .skip, .connections'))
       node.inert = on;
     $('expand').setAttribute('aria-pressed', String(on));
     $('expand').innerHTML = icon(on ? 'x' : 'expand');
@@ -51,7 +85,9 @@ export function observationMap() {
     if (!document.body.classList.contains('has-expanded')) return;
     if (e.key === 'Escape') expand(false);
     if (e.key === 'Tab') {
-      const items = [...stage.closest('.geo').querySelectorAll('button:enabled,select:enabled,[tabindex="0"]')];
+      const items = [
+        ...stage.closest('.geo').querySelectorAll('button:enabled,select:enabled,input:enabled,[tabindex="0"]'),
+      ];
       const first = items[0],
         last = items.at(-1);
       if (e.shiftKey && document.activeElement === first) {
@@ -76,11 +112,25 @@ export function observationMap() {
     }
     return outlines.get(url);
   }
-  return async function update({ row, before, background, mode, t, date, name }) {
+  return async function update({ row, before, background, earlier, mode, t, date, name, swipe, hidden }) {
     const ticket = ++generation;
-    const rejected = !Number.isFinite(row.value);
 
     const radar = mode === 'radar';
+    split = swipe;
+    $('swipe').hidden = !split;
+    range.disabled = !split;
+    stage.classList.toggle('paired', split);
+    $('key').replaceChildren();
+    $('credit').textContent = '';
+    layers.clearLayers();
+    if (!background && !radar) {
+      $('map-error').hidden = false;
+      $('map-error').textContent = t(
+        'Optical image unavailable. Choose radar.',
+        'Imagen óptica no disponible. Elige radar.',
+      );
+      return;
+    }
     $('map').setAttribute('aria-label', `${name} · ${date(row.date)} · Sentinel-1`);
     $('map-error').hidden = true;
     const failed = () => {
@@ -103,40 +153,76 @@ export function observationMap() {
         : row.assets.bounds;
     const reset = previous !== url;
     previous = url;
-    layers.clearLayers();
-    L.imageOverlay(url, imageBounds, { className: radar ? 'backscatter' : 'optical' })
-      .on('error', failed)
-      .addTo(layers);
+    const imagery = (src, bounds, pane) =>
+      L.imageOverlay(src, bounds, {
+        className: radar ? 'backscatter' : 'optical',
+        pane,
+      })
+        .on('error', failed)
+        .addTo(layers);
+    imagery(url, imageBounds, panes[1].name);
+    if (split)
+      imagery(
+        radar ? before.assets.radarImage : earlier.url,
+        radar ? before.assets.bounds : earlier.bounds,
+        panes[0].name,
+      );
     if (reset) fit();
+    clip();
+    const imageDate = (layer) =>
+      date(layer.date) + (layer.partlyCloudy ? t(' · Partly cloudy', ' · Nubes parciales') : '');
     $('credit').textContent = radar
-      ? `Sentinel-1 · ${date(row.date)} UTC`
-      : `Sentinel-2 · ${date(background.date)}${background.partlyCloudy ? t(' · Partly cloudy', ' · Nubes parciales') : ''}${!background.radarDay ? t(' · Context only', ' · Solo contexto') : ''}`;
-    $('key').replaceChildren();
-    if (rejected) {
-      const note = document.createElement('span');
-      note.className = 'rejected';
-      note.textContent = t('No reliable radar area', 'Sin área fiable por radar');
-      $('key').append(note);
-    }
-    const draws = [row, before].filter((item) => Number.isFinite(item?.value) && item.assets.maskGeojson);
-    const shapes = await Promise.allSettled(draws.map((item) => geometry(item.assets.maskGeojson)));
+      ? 'Sentinel-1 · UTC'
+      : split
+        ? 'Sentinel-2 · ' + imageDate(earlier) + '  /  ' + imageDate(background)
+        : 'Sentinel-2 · ' +
+          imageDate(background) +
+          (!background.radarDay ? t(' · Context only', ' · Solo contexto') : '');
+    const draws = [before, row].filter(Boolean);
+    const shapes = await Promise.allSettled(
+      draws.map((item) =>
+        Number.isFinite(item.value) && item.assets.maskGeojson ? geometry(item.assets.maskGeojson) : null,
+      ),
+    );
     if (ticket !== generation) return;
     shapes.forEach((shape, i) => {
       if (shape.status === 'rejected') return failed();
+      if (!shape.value) {
+        const note = document.createElement('span');
+        note.className = 'rejected';
+        note.textContent = date(draws[i].date) + t(' · No estimate', ' · Sin estimación');
+        $('key').append(note);
+        return;
+      }
       const current = draws[i] === row;
       const style = current
         ? { color: '#70f6ff', weight: 2, fillColor: '#00cdf7', fillOpacity: radar ? 0.38 : 0.74 }
-        : { color: '#ffdb75', className: 'baseline', weight: 2.3, fill: false, dashArray: '6 5' };
-      const layer = L.geoJSON(shape.value, { style, interactive: false, smoothFactor: 0.65 }).addTo(layers);
+        : {
+            color: '#ffdb75',
+            className: 'baseline',
+            weight: 2.3,
+            fill: split,
+            fillColor: '#ffbf27',
+            fillOpacity: 0.3,
+            dashArray: '6 5',
+          };
+      const { name: pane, renderer } = panes[split && !current ? 0 : 1];
+      const layer = L.geoJSON(shape.value, { pane, renderer, style, interactive: false, smoothFactor: 0.65 });
+      const id = current ? 'current' : 'earlier';
+      if (!hidden.has(id)) layer.addTo(layers);
       const button = document.createElement('button');
-      button.innerHTML = `<span class="line-${current ? 'now' : 'then'}"></span>${date(draws[i].date)}`;
+      button.innerHTML = `<span class="line-${current ? 'now' : 'then'}"></span><span><span class="sensor">Radar · </span>${date(draws[i].date)}</span>`;
       button.title = t('Toggle estimated water outline', 'Alternar contorno estimado de agua');
-      button.setAttribute('aria-pressed', 'true');
+      button.setAttribute('aria-pressed', String(!hidden.has(id)));
+      button.setAttribute('aria-label', 'Radar · ' + date(draws[i].date) + ' · ' + button.title);
       button.onclick = () => {
         const active = layers.hasLayer(layer);
         if (active) layers.removeLayer(layer);
         else layers.addLayer(layer);
+        if (active) hidden.add(id);
+        else hidden.delete(id);
         button.setAttribute('aria-pressed', String(!active));
+        onChange();
       };
       $('key').append(button);
     });

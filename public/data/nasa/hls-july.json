@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "granuleId": "G2362303633-LPCLOUD",
+  "productId": "HLS.L30.T14RLP.2022203T171018.v2.0",
+  "platform": "landsat-9",
+  "sourceUrl": "https://cmr.earthdata.nasa.gov/search/concepts/G2362303633-LPCLOUD.umm_json",
+  "stac": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/hls2-l30/items/HLS.L30.T14RLP.2022203T171018.v2.0",
+  "acquiredAt": "2022-07-22T17:10:18.975286Z",
+  "radarDate": "2022-07-20T00:42:27.809937Z",
+  "offsetHours": 64.46421259694444,
+  "radarMask": {
+    "url": "/data/diagnostics/la-boca-s1-2022-07-20.tif",
+    "sha256": "d2de55deb6318c259e55ae31c4aa8a83476d7f1f0302a654a99b07ed0f032ba8",
+    "crs": "EPSG:32614",
+    "nodata": 255,
+    "pixelSpacingMeters": 10
+  },
+  "bands": {
+    "B03": {
+      "url": "https://hls2euwest.blob.core.windows.net/hls2/L30/14/R/LP/2022/07/22/HLS.L30.T14RLP.2022203T171018.v2.0/HLS.L30.T14RLP.2022203T171018.v2.0.B03.tif",
+      "windowSha256": "deb90d60788de45f3f76a0b0e66273b77037bc2e6a60ab3b201307c2ee8fce30"
+    },
+    "B05": {
+      "url": "https://hls2euwest.blob.core.windows.net/hls2/L30/14/R/LP/2022/07/22/HLS.L30.T14RLP.2022203T171018.v2.0/HLS.L30.T14RLP.2022203T171018.v2.0.B05.tif",
+      "windowSha256": "0e94ecc6c293826ea8b3cf8b020cd9509bdcf37936542aa7e0407f182d5a8251"
+    },
+    "Fmask": {
+      "url": "https://hls2euwest.blob.core.windows.net/hls2/L30/14/R/LP/2022/07/22/HLS.L30.T14RLP.2022203T171018.v2.0/HLS.L30.T14RLP.2022203T171018.v2.0.Fmask.tif",
+      "windowSha256": "362280889a7dadb05270a08b9699c0f684f5bb06c82fa9d3c403915408d0ab43"
+    }
+  },
+  "crs": "EPSG:32614",
+  "spacingMeters": 30,
+  "shape": [
+    174,
+    110
+  ],
+  "transform": [
+    30.0,
+    0.0,
+    383730.0,
+    0.0,
+    -30.0,
+    2815170.0
+  ],
+  "eligibleCells": 5870,
+  "usableCells": 4544,
+  "usableFraction": 0.7741056218057921,
+  "tileCloudPercent": 17.0,
+  "method": "NDWI=(B03-B05)/(B03+B05)>0; Fmask bits 1-4 clear, AOT<3; radar majority >=5 of 9",
+  "metrics": {
+    "tp": 159,
+    "fp": 119,
+    "fn": 19,
+    "tn": 4247,
+    "iou": 0.5353535353535354,
+    "precision": 0.5719424460431655,
+    "recall": 0.8932584269662921,
+    "f1": 0.6973684210526315
+  },
+  "sensitivity": {
+    "-0.1": {
+      "tp": 179,
+      "fp": 99,
+      "fn": 24,
+      "tn": 4242,
+      "iou": 0.5927152317880795,
+      "precision": 0.6438848920863309,
+      "recall": 0.8817733990147784,
+      "f1": 0.7442827442827443
+    },
+    "0.1": {
+      "tp": 142,
+      "fp": 136,
+      "fn": 9,
+      "tn": 4257,
+      "iou": 0.49477351916376305,
+      "precision": 0.5107913669064749,
+      "recall": 0.9403973509933775,
+      "f1": 0.662004662004662
+    }
+  },
+  "referenceIsGroundTruth": false,
+  "quality": "cross_sensor_diagnostic",
+  "codeSha256": "bc4f39edc5e68ad4940db1377de280c76c5f6ca00db49d67cee84cb625ca1824",
+  "generatedAt": "2026-12-12T00:01:23.741479+00:00"
+}

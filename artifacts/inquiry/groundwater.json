@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-12T00:11:26.705Z",
+  "url": "http://127.0.0.1:4173/aqua.html",
+  "passed": true,
+  "browserLaunched": true,
+  "checks": [
+    "Official boundaries, all published balances, dates and source links",
+    "Radar explanation and unavailable exploratory recharge remain honest",
+    "Desktop, 390px and 320px layout without document overflow",
+    "Deliberate HTTP503 never becomes zero; geometry provenance survives and retry restores balance"
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ],
+  "stage": "complete",
+  "artifactScope": "Functional results only. See docs/inquiry.md for the separate before and after screen captures."
+}

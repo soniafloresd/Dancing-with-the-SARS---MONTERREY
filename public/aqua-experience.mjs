@@ -95,7 +95,7 @@ export function createExperience({ getContext, onLatest, onCity, onWater, onRetr
     const row = latestAt(storage.observations, selected, 'storage', currentDate);
     const reservoir = reservoirs.find(area => area.id === selected);
     if ($('hero-storage-value')) {
-      $('hero-storage-value').textContent = Number.isFinite(row?.value) ? number(row.value, 1) : 'Sin registro';
+      $('hero-storage-value').textContent = Number.isFinite(row?.value) ? number(row.value, 2) : 'Sin registro';
       const unit = document.querySelector('.hero-storage-unit');
       if (unit) unit.hidden = !Number.isFinite(row?.value);
       $('hero-storage-name').textContent = reservoir?.name ?? 'Presa seleccionada';

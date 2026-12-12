@@ -1,0 +1,32 @@
+{
+  "executedAt": "2026-12-12T00:08:43.256Z",
+  "browser": "158.0.8127.108",
+  "checks": [
+    "Local first load, both languages and Research without external traffic",
+    "Pointer drag, zoom, map reset, keyboard demand assumption and permalink",
+    "Playback, pinned baseline, clipboard, reload and observatory preserve radar, masks, divider and scenario",
+    "Browser offline after loading retains readings, overlay controls and rainfall, then reconnects",
+    "Delayed November mask cannot overwrite rapid navigation back to January",
+    "Missing metadata blocks export, Retry restores the verified record",
+    "Failed mask is visible and retried on layer change",
+    "Malformed optional trials leave original research downloads usable",
+    "Missing SAR catalog gives retry, restored without changing selection",
+    "Cold throttled load with images, plus accessible names and roles in Chrome tree"
+  ],
+  "live": {
+    "cmr": {
+      "http": 200,
+      "status": "Live query · Dec 12, 2026 · 00:08 UTC"
+    },
+    "power": {
+      "http": 200,
+      "status": "Jun 20, 2022 – Jul 19, 2022 UTC · Live for this date only. Other rows use the archive · Dec 12, 2026 00:08 UTC"
+    }
+  },
+  "errors": [],
+  "slow": {
+    "latencyMs": 150,
+    "bytesPerSecond": 500000,
+    "readyMs": 2643
+  }
+}

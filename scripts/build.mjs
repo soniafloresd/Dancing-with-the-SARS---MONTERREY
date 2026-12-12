@@ -14,7 +14,7 @@ async function copyPublic(directory, relative = '') {
     const source = path.join(directory, entry.name), next = path.join(relative, entry.name);
     if (entry.isSymbolicLink()) throw new Error(`Symlinks are not allowed in public: ${next}`);
     if (entry.isDirectory()) { await copyPublic(source, next); continue; }
-    if (!allowed.has(path.extname(entry.name))) throw new Error(`Unexpected public file type: ${next}`);
+    if (!allowed.has(path.extname(entry.name)) && !(relative === path.join('data','diagnostics') && /^[a-zA-Z0-9_-]+\.tif$/.test(entry.name))) throw new Error(`Unexpected public file type: ${next}`);
     const info = await stat(source);
     if (info.size > 25 * 1024 * 1024) throw new Error(`Browser asset exceeds 25 MB: ${next}`);
     await mkdir(path.dirname(path.join(output, next)), { recursive: true });

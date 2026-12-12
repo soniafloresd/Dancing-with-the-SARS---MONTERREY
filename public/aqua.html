@@ -41,6 +41,7 @@
       <div class="hero-intro"><p class="eyebrow">EL AGUA DE MONTERREY, A LA VISTA</p>
         <h1>El agua cambia.<br><span>Entendámosla juntos.</span></h1>
         <p class="hero-copy">Tres presas, una ciudad y el agua bajo nuestros pies. Explora sus cambios con datos oficiales e imágenes satelitales.</p>
+        <a id="return-investigation" href="/explorer.html?lang=es">← Volver al explorador · <span lang="en">Back to explorer</span></a>
       </div>
       <aside class="hero-storage" aria-label="Registro de agua almacenada de la presa seleccionada" aria-live="polite">
         <div><span class="tiny-label">AGUA ALMACENADA</span><strong id="hero-storage-name">Presa seleccionada</strong></div>
@@ -106,7 +107,7 @@
           <div id="map-error" class="map-error" role="status" hidden></div>
           <div id="urban-layer-status" class="urban-layer-status" data-state="idle" role="status" aria-live="polite" hidden><span class="urban-state-mark" aria-hidden="true"></span><p id="urban-layer-message">Elige una época para ver la superficie construida.</p><button id="urban-retry" class="quiet-button" type="button">Reintentar capa</button></div>
           <div id="compare-caption" class="compare-caption" hidden><span id="before-label"></span><span id="after-label"></span></div>
-          <div id="compare-slider-wrap" class="compare-slider-wrap" hidden><label class="sr-only" for="compare-divider">Posición del separador antes y después</label><input id="compare-divider" type="range" min="5" max="95" value="50"></div>
+          <div id="compare-slider-wrap" class="compare-slider-wrap" hidden><label class="sr-only" for="compare-divider">Posición del separador antes y después</label><input id="compare-divider" type="range" min="0" max="100" value="50"></div>
           <div class="map-caption" id="context-caption">Fondo NASA MODIS · 4 nov 2026 · rejilla 250 m · contexto fijo, no histórico</div>
           <div id="map-quality-note" class="map-quality-note">Agua candidata · experimental</div>
         </div>

@@ -1,0 +1,230 @@
+{
+  "2022-01-09": {
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR&community=AG&longitude=-100.144444&latitude=25.432500&start=20211210&end=20220108&format=JSON&time-standard=UTC",
+    "fetchedAt": "2026-12-11T23:56:59.969Z",
+    "response": {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.144,
+          25.433,
+          786.43
+        ]
+      },
+      "properties": {
+        "parameter": {
+          "PRECTOTCORR": {
+            "20211210": 0,
+            "20211211": 0,
+            "20211212": 0,
+            "20211213": 0,
+            "20211214": 0,
+            "20211215": 0,
+            "20211216": 0,
+            "20211217": 0,
+            "20211218": 0.06,
+            "20211219": 4.83,
+            "20211220": 12.11,
+            "20211221": 0,
+            "20211222": 0,
+            "20211223": 0,
+            "20211224": 0,
+            "20211225": 0,
+            "20211226": 0,
+            "20211227": 0,
+            "20211228": 0,
+            "20211229": 0,
+            "20211230": 0,
+            "20211231": 0,
+            "20220101": 0,
+            "20220102": 0,
+            "20220103": 0,
+            "20220104": 0,
+            "20220105": 0,
+            "20220106": 0,
+            "20220107": 0.51,
+            "20220108": 0
+          }
+        }
+      },
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Daily Data",
+        "api": {
+          "version": "v2.10.5",
+          "name": "POWER Daily API"
+        },
+        "sources": [
+          "MERRA2"
+        ],
+        "fill_value": -999,
+        "time_standard": "UTC",
+        "start": "20211210",
+        "end": "20220108"
+      },
+      "messages": [],
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/day",
+          "longname": "Precipitation Corrected"
+        }
+      },
+      "times": {
+        "data": 0.128,
+        "process": 0.01
+      }
+    }
+  },
+  "2022-07-20": {
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR&community=AG&longitude=-100.144444&latitude=25.432500&start=20220620&end=20220719&format=JSON&time-standard=UTC",
+    "fetchedAt": "2026-12-11T23:57:00.359Z",
+    "response": {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.144,
+          25.433,
+          786.43
+        ]
+      },
+      "properties": {
+        "parameter": {
+          "PRECTOTCORR": {
+            "20220620": 0.07,
+            "20220621": 0.55,
+            "20220622": 6.69,
+            "20220623": 0.05,
+            "20220624": 0,
+            "20220625": 0,
+            "20220626": 0.27,
+            "20220627": 0.35,
+            "20220628": 4.8,
+            "20220629": 18.64,
+            "20220630": 0.67,
+            "20220701": 0.55,
+            "20220702": 0.4,
+            "20220703": 0.54,
+            "20220704": 0.04,
+            "20220705": 0,
+            "20220706": 0,
+            "20220707": 0,
+            "20220708": 0.12,
+            "20220709": 0.46,
+            "20220710": 0.01,
+            "20220711": 0.02,
+            "20220712": 0,
+            "20220713": 0.14,
+            "20220714": 0.55,
+            "20220715": 0.25,
+            "20220716": 0.06,
+            "20220717": 0,
+            "20220718": 0,
+            "20220719": 0.34
+          }
+        }
+      },
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Daily Data",
+        "api": {
+          "version": "v2.10.5",
+          "name": "POWER Daily API"
+        },
+        "sources": [
+          "MERRA2"
+        ],
+        "fill_value": -999,
+        "time_standard": "UTC",
+        "start": "20220620",
+        "end": "20220719"
+      },
+      "messages": [],
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/day",
+          "longname": "Precipitation Corrected"
+        }
+      },
+      "times": {
+        "data": 0.067,
+        "process": 0.01
+      }
+    }
+  },
+  "2022-11-17": {
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR&community=AG&longitude=-100.144444&latitude=25.432500&start=20221018&end=20221116&format=JSON&time-standard=UTC",
+    "fetchedAt": "2026-12-11T23:57:00.534Z",
+    "response": {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.144,
+          25.433,
+          786.43
+        ]
+      },
+      "properties": {
+        "parameter": {
+          "PRECTOTCORR": {
+            "20221018": 11.73,
+            "20221019": 0.35,
+            "20221020": 0.02,
+            "20221021": 0,
+            "20221022": 0,
+            "20221023": 0.08,
+            "20221024": 0.23,
+            "20221025": 0,
+            "20221026": 0,
+            "20221027": 0,
+            "20221028": 0,
+            "20221029": 0,
+            "20221030": 0,
+            "20221031": 0.82,
+            "20221101": 7.61,
+            "20221102": 0.24,
+            "20221103": 0.08,
+            "20221104": 0.01,
+            "20221105": 0,
+            "20221106": 0,
+            "20221107": 0.45,
+            "20221108": 3.41,
+            "20221109": 0.04,
+            "20221110": 0,
+            "20221111": 0,
+            "20221112": 0.14,
+            "20221113": 0,
+            "20221114": 0,
+            "20221115": 0,
+            "20221116": 0.01
+          }
+        }
+      },
+      "header": {
+        "title": "NASA/POWER Source Native Resolution Daily Data",
+        "api": {
+          "version": "v2.10.5",
+          "name": "POWER Daily API"
+        },
+        "sources": [
+          "MERRA2"
+        ],
+        "fill_value": -999,
+        "time_standard": "UTC",
+        "start": "20221018",
+        "end": "20221116"
+      },
+      "messages": [],
+      "parameters": {
+        "PRECTOTCORR": {
+          "units": "mm/day",
+          "longname": "Precipitation Corrected"
+        }
+      },
+      "times": {
+        "data": 0.062,
+        "process": 0.01
+      }
+    }
+  }
+}

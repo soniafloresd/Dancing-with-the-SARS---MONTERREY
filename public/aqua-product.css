@@ -34,6 +34,8 @@ main { max-width: 1480px; }
 .hero h1 br { display: block; }
 .hero h1 span::before { content: none; }
 .hero-copy { font-size: 16px; max-width: 580px; }
+#return-investigation { display: inline-block; padding: 12px 0; color: var(--cyan); font-size: 14px; line-height: 1.5; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+#return-investigation span { white-space: nowrap; }
 .hero-storage { background: var(--panel); border: 1px solid var(--line); border-radius: var(--product-radius); }
 .hero-storage-number { color: var(--cyan); }
 .eyebrow, .tiny-label { font-size: 12px; }
@@ -259,4 +261,9 @@ main { max-width: 1480px; }
   .story-choice { padding:16px; gap:10px; }
   .story-choice-icon { display:none; }
   .timeline-actions { grid-template-columns:1fr; }
+}
+
+.aq-forecast-record-source a, .aq-forecast-answer a {
+  text-decoration: underline;
+  text-underline-offset: .16em;
 }

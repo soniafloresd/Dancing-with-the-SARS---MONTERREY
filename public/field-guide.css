@@ -17,18 +17,38 @@
   font-weight: 600;
   color: var(--muted);
 }
-.field-guide .fg-progress span { flex: 1; gap: 5px; }
-.field-guide .fg-progress i { flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
-.field-guide i.fg-filled { background: var(--blue); }
-.field-guide p { margin: 0; color: var(--muted); }
-.field-guide .fg-caption { text-align: center; font-size: 13px; }
-.field-guide p.fg-place { color: var(--blue); font-weight: 650; font-size: 14px; }
+.field-guide .fg-progress span {
+  flex: 1;
+  gap: 5px;
+}
+.field-guide .fg-progress i {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.field-guide i.fg-filled {
+  background: var(--blue);
+}
+.field-guide p {
+  margin: 0;
+  color: var(--muted);
+}
+.field-guide .fg-caption {
+  text-align: center;
+  font-size: 13px;
+}
+.field-guide p.fg-place {
+  color: var(--blue);
+  font-weight: 650;
+  font-size: 14px;
+}
 .field-guide h3 {
   margin: 6px 0 10px;
   font-size: clamp(21px, 5cqi, 26px);
   font-weight: 650;
   line-height: 1.16;
-  letter-spacing: -.025em;
+  letter-spacing: -0.025em;
   text-wrap: balance;
   outline: none;
   scroll-margin-top: 90px;
@@ -39,7 +59,10 @@
   gap: 10px;
   margin: 18px 0 10px;
 }
-.field-guide .fg-step-1 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.field-guide .fg-step-1,
+.field-guide .fg-step-2 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 .field-guide .fg-choices button {
   display: grid;
   justify-items: center;
@@ -55,15 +78,26 @@
   font-weight: 600;
   text-align: center;
 }
-.field-guide .fg-choices button:hover { border-color: var(--blue); }
-.field-guide .fg-choices button[aria-pressed="true"] {
+.field-guide .fg-choices button:hover {
+  border-color: var(--blue);
+}
+.field-guide .fg-choices button[aria-pressed='true'] {
   border-color: var(--blue);
   background: var(--soft);
   box-shadow: inset 0 0 0 1px var(--blue);
 }
-.field-guide button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-.field-guide .fg-choices span { font-size: 13px; color: var(--muted); }
-.field-guide .fg-choices strong { font-size: clamp(15px, 4.2cqi, 21px); font-variant-numeric: tabular-nums; }
+.field-guide button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.field-guide .fg-choices span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.field-guide .fg-choices strong {
+  font-size: clamp(15px, 4.2cqi, 21px);
+  font-variant-numeric: tabular-nums;
+}
 .field-guide .fg-choices .fg-plot {
   display: flex;
   align-items: end;
@@ -72,9 +106,18 @@
   height: clamp(88px, 26cqi, 140px);
   color: var(--blue);
 }
-.field-guide .fg-plot svg { width: 100%; height: 100%; }
-.field-guide .fg-plot i { width: 42%; background: currentColor; border-radius: 4px 4px 0 0; }
-.field-guide dl { margin: 14px 0; }
+.field-guide .fg-plot svg {
+  width: 100%;
+  height: 100%;
+}
+.field-guide .fg-plot i {
+  width: 42%;
+  background: currentColor;
+  border-radius: 4px 4px 0 0;
+}
+.field-guide dl {
+  margin: 14px 0;
+}
 .field-guide dl div {
   display: flex;
   justify-content: space-between;
@@ -82,8 +125,15 @@
   padding: 10px 0;
   border-bottom: 1px solid var(--line);
 }
-.field-guide dt { flex: none; color: var(--muted); }
-.field-guide dd { margin: 0; font-weight: 600; text-align: right; }
+.field-guide dt {
+  flex: none;
+  color: var(--muted);
+}
+.field-guide dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
 .field-guide .fg-feedback:not(:empty) {
   margin-top: 14px;
   padding: 12px 14px;
@@ -92,16 +142,24 @@
   background: #fff6e8;
   color: #804505;
 }
-.field-guide .fg-feedback.fg-success { background: #eaf8f4; color: #0b6154; }
+.field-guide .fg-feedback.fg-success {
+  background: #eaf8f4;
+  color: #0b6154;
+}
 .field-guide .fg-nav {
   flex-wrap: wrap;
   margin-top: 20px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
 }
-.field-guide .fg-nav button { min-height: 44px; }
-.field-guide .fg-nav .primary { margin-left: auto; }
-.field-guide [data-map], .field-guide [data-restart] {
+.field-guide .fg-nav button {
+  min-height: 44px;
+}
+.field-guide .fg-nav .primary {
+  margin-left: auto;
+}
+.field-guide [data-map],
+.field-guide [data-restart] {
   color: var(--blue);
   background: none;
   border: 0;
@@ -109,12 +167,180 @@
   font-weight: 600;
   cursor: pointer;
 }
-.field-guide [data-map]:hover, .field-guide [data-restart]:hover { text-decoration: underline; }
+.field-guide [data-map]:hover,
+.field-guide [data-restart]:hover {
+  text-decoration: underline;
+}
 @container (max-width: 385px) {
-  .field-guide .fg-step-3 { grid-template-columns: 1fr; }
-  .field-guide .fg-choices, .field-guide .fg-nav { gap: 6px; }
-  .field-guide .fg-choices button { padding: 10px 3px; }
-  .field-guide .fg-step-2 button { padding: 12px 6px; }
-  .field-guide .fg-nav:has([data-back]) .primary { flex: 1 0 100%; }
-  .field-guide .fg-nav .secondary { margin-right: auto; }
+  .field-guide .fg-step-4,
+  .field-guide .fg-step-5 {
+    grid-template-columns: 1fr;
+  }
+  .field-guide .fg-choices,
+  .field-guide .fg-nav {
+    gap: 6px;
+  }
+  .field-guide .fg-choices button {
+    padding: 10px 3px;
+  }
+  .field-guide .fg-step-3 button {
+    padding: 12px 6px;
+  }
+  .field-guide .fg-nav:has([data-back]) .primary {
+    flex: 1 0 100%;
+  }
+  .field-guide .fg-nav .secondary {
+    margin-right: auto;
+  }
+}
+.field-guide .fg-start {
+  position: relative;
+  margin: 16px 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--soft);
+}
+.field-guide .fg-start img {
+  display: block;
+  width: 100%;
+  height: clamp(146px, 35cqi, 192px);
+  object-fit: cover;
+}
+.field-guide .fg-start figcaption,
+.field-guide .fg-plot .fg-stamp {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  color: white;
+  background: #102239e8;
+  font-size: 12px;
+  font-weight: 550;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.field-guide .fg-start:not(:has(img)) {
+  padding: 12px;
+}
+.field-guide .fg-start:not(:has(img)) figcaption {
+  position: static;
+  margin-top: 8px;
+}
+.field-guide .fg-choices button {
+  min-height: 50px;
+}
+.field-guide .fg-modes {
+  display: flex;
+  margin-top: 14px;
+  padding: 4px;
+  background: #eef3f8;
+  border-radius: 10px;
+}
+.field-guide .fg-modes button {
+  flex: 1;
+  color: var(--muted);
+  min-height: 38px;
+  padding: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 7px;
+}
+.field-guide .fg-modes button[aria-pressed='true'] {
+  background: white;
+  color: var(--blue);
+  box-shadow: 0 1px 4px #10223920;
+}
+.field-guide .fg-choices.fg-step-2 {
+  margin-top: 10px;
+}
+.field-guide .fg-step-2 button {
+  padding-block: 9px;
+}
+.field-guide .fg-plot {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.field-guide .fg-plot img {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.field-guide .fg-plot:has(.fg-stamp) img {
+  object-fit: cover;
+}
+.field-guide .fg-plot .fg-stamp {
+  bottom: 4px;
+  left: 4px;
+  font-size: 11px;
+  padding: 2px 5px;
+}
+.field-guide .fg-review {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 8px 0;
+  border-radius: 10px;
+  background: var(--soft);
+}
+.field-guide .fg-review div {
+  flex-direction: column;
+  padding: 4px;
+  align-items: center;
+  gap: 2px;
+  border-bottom: none;
+}
+.field-guide .fg-review dt {
+  font-size: 13px;
+}
+.field-guide .fg-review dd {
+  font-size: clamp(14px, 3.5cqi, 20px);
+  color: var(--ink);
+}
+.field-guide .fg-draft,
+.field-guide p.fg-question {
+  font-weight: 600;
+  color: var(--ink);
+}
+.field-guide .fg-draft textarea {
+  display: block;
+  font: inherit;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 5px 0;
+  padding: 8px 10px;
+  border: 1px solid #8193a8;
+  border-radius: 8px;
+  width: 100%;
+  color: var(--ink);
+  resize: vertical;
+}
+.field-guide .fg-privacy {
+  font-size: 13px;
+}
+.field-guide .fg-question {
+  margin-top: 16px;
+}
+.field-guide .fg-step-5 {
+  margin-top: 8px;
+}
+.field-guide :is(button, textarea) {
+  scroll-margin-top: 95px;
+}
+@container (max-width: 385px) {
+  .field-guide .fg-modes button {
+    font-size: 13px;
+    padding: 4px;
+  }
+  .field-guide .fg-step-1 button {
+    font-size: 14px;
+  }
+  .field-guide .fg-nav [data-back] {
+    font-size: 14px;
+  }
+}
+@media (forced-colors: active) {
+  .field-guide [aria-pressed='true'] {
+    outline: 2px solid Highlight;
+  }
 }

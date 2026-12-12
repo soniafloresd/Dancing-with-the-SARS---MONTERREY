@@ -77,9 +77,11 @@ export function createServer(options = {}) {
         relative = relative.slice('/docs'.length);
       }
       const target = path.resolve(base, `.${relative}`);
-      if (!target.startsWith(`${base}${path.sep}`) || !MIME[path.extname(target)]) return json(response, 404, { error: 'Archivo no encontrado.' });
+      const derivedMask = /^data\/diagnostics\/[a-zA-Z0-9_-]+\.tif$/.test(path.relative(base,target).split(path.sep).join('/'));
+      const contentType = derivedMask ? 'image/tiff' : MIME[path.extname(target)];
+      if (!target.startsWith(`${base}${path.sep}`) || !contentType) return json(response, 404, { error: 'Archivo no encontrado.' });
       const content = await readFile(target);
-      response.writeHead(200, { 'Content-Type': MIME[path.extname(target)], 'Cache-Control': 'no-cache' });
+      response.writeHead(200, { 'Content-Type': contentType, 'Cache-Control': 'no-cache' });
       response.end(request.method === 'HEAD' ? undefined : content);
     } catch (error) {
       json(response, error.code === 'ENOENT' || error.code === 'EISDIR' ? 404 : 500, { error: 'No se pudo completar la solicitud.' });

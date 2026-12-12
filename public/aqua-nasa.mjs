@@ -1,3 +1,4 @@
+import {cmrGeometry, coversPoint} from './cmr-footprint.mjs';
 // CMR search identifies candidate Landsat tiles, not clear pixels over the lake.
 const COLLECTION = 'C2021957657-LPCLOUD'; // HLSL30 v2.0
 const CMR = 'https://cmr.earthdata.nasa.gov/search';
@@ -30,9 +31,11 @@ function parseRecord(search, record) {
         !Number.isFinite(Date.parse(date)) || date.slice(0, 10) < search.start || date.slice(0, 10) > search.end) {
       throw new Error('Unexpected HLS granule');
     }
+    const footprint=cmrGeometry(entry);
+    if (!coversPoint(footprint,POINT.split(',').map(Number))) throw Error('Invalid HLS footprint');
     const value = Number.parseFloat(cover);
     const cloudCover = Number(cover) === value && value >= 0 && value <= 100 ? value : null;
-    return { id, name, date, cloudCover, url: `${CMR}/concepts/${id}.umm_json` };
+    return { id, name, date, footprint, cloudCover, url: `${CMR}/concepts/${id}.umm_json` };
   });
   if (new Set(scenes.map(s => s.id)).size !== scenes.length) throw new Error('Duplicate HLS granule');
   return { ...search, fetchedAt: record.fetchedAt, scenes, warning: null };

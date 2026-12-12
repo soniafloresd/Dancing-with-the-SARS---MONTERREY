@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-11T23:59:31.194308Z",
+  "aoiSha256": "05ff6b48d9930f10a4e4acef63da5337364bcacafd8a16197537e9f364247bbc",
+  "replaySha256": "97d3daf7f42005bba9fbfd75418035317a27f2319bd266b8f253553aef734a91",
+  "classifierSha256": "c3b603b63ee4d566a5a34c2d4e0183c4aa5d93e9209e2e2d7bdd73432ad0bf47",
+  "quality": "processed_unvalidated",
+  "observations": [
+    {
+      "id": "la-boca-s1-2022-01-09",
+      "date": "2022-01-09T00:42:22.434662Z",
+      "areaKm2": 2.3294,
+      "thresholdDb": -13.972745895385742,
+      "retainedPixels": 23294,
+      "validPixels": 54829,
+      "sourceUrl": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-1-rtc/items/S1A_IW_GRDH_1SDV_20220109T004209_20220109T004234_041377_04EB61_rtc",
+      "vvWindowSha256": "ce4e1636dfcda70711989674a7bf9760d683fa13f7c666259c29ace37f395a76",
+      "mask": {
+        "url": "/data/diagnostics/la-boca-s1-2022-01-09.tif",
+        "sha256": "00a02bca92196dd50e302e3c661e668ff6f07b89ce3f9755369fe3381cda1def",
+        "crs": "EPSG:32614",
+        "nodata": 255,
+        "pixelSpacingMeters": 10
+      },
+      "sensitivity": {
+        "minus1DbKm2": 2.2558,
+        "plus1DbKm2": 2.4014,
+        "noMedianKm2": 2.3255,
+        "allPoolsKm2": 2.4985,
+        "blockMean20mKm2": 2.2984
+      },
+      "agreement": {
+        "tp": 5634,
+        "fp": 173,
+        "fn": 1057,
+        "tn": 6349,
+        "iou": 0.8208041958041958,
+        "precision": 0.9702083692095747,
+        "recall": 0.8420266028994171,
+        "f1": 0.9015842534805569,
+        "sourceUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_14RLP_20220109_0_L2A",
+        "date": "2022-01-09T17:26:42.741000Z",
+        "offsetHours": 16.73897398277778,
+        "clearFraction": 0.9637490882567469,
+        "heldOut": false,
+        "referenceIsGroundTruth": false,
+        "spacingMeters": 20,
+        "rerasterized": {
+          "tp": 5610,
+          "fp": 175,
+          "fn": 1081,
+          "tn": 6347,
+          "iou": 0.8170696184095543,
+          "precision": 0.9697493517718236,
+          "recall": 0.8384396951128381,
+          "f1": 0.8993267072779737,
+          "roundoffProbeIou": {
+            "min": 0.8070404172099087,
+            "max": 0.8321852557526015
+          },
+          "shift20mIou": {
+            "min": 0.785284855425136,
+            "max": 0.8423071249446821
+          }
+        }
+      },
+      "opticalCheck": {
+        "status": "comparable",
+        "date": "2022-01-04T17:26:48.380000Z",
+        "offsetHours": -103.25945962833333,
+        "clearFraction": 0.9660216308887632,
+        "sourceUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_14RLP_20220104_0_L2A",
+        "iou": 0.8909870569259215,
+        "precision": 0.977850697292863,
+        "recall": 0.9093391150726733,
+        "f1": 0.9423513013085901,
+        "attempts": [
+          {
+            "id": "S2A_14RLP_20220104_0_L2A",
+            "sourceUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_14RLP_20220104_0_L2A",
+            "date": "2022-01-04T17:26:48.380000Z",
+            "offsetHours": -103.25945962833333,
+            "clearFraction": 0.9660216308887632,
+            "usableFraction": 0.9660216308887632
+          }
+        ],
+        "referenceIsGroundTruth": false,
+        "rule": "green_gt_nir_positive_B03_B08",
+        "spacingMeters": 10,
+        "id": "S2A_14RLP_20220104_0_L2A",
+        "usableFraction": 0.9660216308887632,
+        "tp": 22648,
+        "fp": 513,
+        "fn": 2258,
+        "tn": 27547,
+        "radarOnlyKm2": 0.0513,
+        "opticalOnlyKm2": 0.2258,
+        "assets": {
+          "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/14/R/LP/2022/1/S2A_14RLP_20220104_0_L2A/B03.tif",
+          "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/14/R/LP/2022/1/S2A_14RLP_20220104_0_L2A/B08.tif",
+          "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/14/R/LP/2022/1/S2A_14RLP_20220104_0_L2A/SCL.tif"
+        }
+      }
+    },
+    {
+      "id": "la-boca-s1-2022-07-20",
+      "date": "2022-07-20T00:42:27.809937Z",
+      "areaKm2": 0.7454,
+      "thresholdDb": -12.23240852355957,
+      "retainedPixels": 7454,
+      "validPixels": 54829,
+      "sourceUrl": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-1-rtc/items/S1A_IW_GRDH_1SDV_20220720T004215_20220720T004240_044177_0545E1_rtc",
+      "vvWindowSha256": "15641dd6fd04c3367d7f49cc999a0cde6b4f6be6761050285485c770ae72266e",
+      "mask": {
+        "url": "/data/diagnostics/la-boca-s1-2022-07-20.tif",
+        "sha256": "d2de55deb6318c259e55ae31c4aa8a83476d7f1f0302a654a99b07ed0f032ba8",
+        "crs": "EPSG:32614",
+        "nodata": 255,
+        "pixelSpacingMeters": 10
+      },
+      "sensitivity": {
+        "minus1DbKm2": 0.6375,
+        "plus1DbKm2": 1.7135,
+        "noMedianKm2": 0.7406,
+        "allPoolsKm2": 1.6441,
+        "blockMean20mKm2": 0.7116
+      },
+      "agreement": {
+        "tp": 1530,
+        "fp": 365,
+        "fn": 471,
+        "tn": 11329,
+        "iou": 0.6466610312764159,
+        "precision": 0.8073878627968337,
+        "recall": 0.7646176911544228,
+        "f1": 0.7854209445585215,
+        "sourceUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_14RLP_20220718_0_L2A",
+        "date": "2022-07-18T17:26:51.561000Z",
+        "offsetHours": -31.260069149166664,
+        "clearFraction": 0.9989059080962801,
+        "heldOut": false,
+        "referenceIsGroundTruth": false,
+        "spacingMeters": 20,
+        "rerasterized": {
+          "tp": 1512,
+          "fp": 364,
+          "fn": 489,
+          "tn": 11330,
+          "iou": 0.639323467230444,
+          "precision": 0.8059701492537313,
+          "recall": 0.7556221889055472,
+          "f1": 0.779984524116585,
+          "roundoffProbeIou": {
+            "min": 0.6247370635254522,
+            "max": 0.6675279931093885
+          },
+          "shift20mIou": {
+            "min": 0.5792260692464358,
+            "max": 0.671841310909875
+          }
+        }
+      },
+      "opticalCheck": {
+        "status": "comparable",
+        "date": "2022-07-23T17:26:57.486000Z",
+        "offsetHours": 88.74157668416666,
+        "clearFraction": 0.9570300388480548,
+        "sourceUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_14RLP_20220723_0_L2A",
+        "iou": 0.6437865584338068,
+        "precision": 0.726525663478378,
+        "recall": 0.8496927682369624,
+        "f1": 0.7832970225127088,
+        "attempts": [
+          {
+            "id": "S2A_14RLP_20220723_0_L2A",
+            "sourceUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_14RLP_20220723_0_L2A",
+            "date": "2022-07-23T17:26:57.486000Z",
+            "offsetHours": 88.74157668416666,
+            "clearFraction": 0.9570300388480548,
+            "usableFraction": 0.9570300388480548
+          }
+        ],
+        "referenceIsGroundTruth": false,
+        "rule": "green_gt_nir_positive_B03_B08",
+        "spacingMeters": 10,
+        "id": "S2A_14RLP_20220723_0_L2A",
+        "usableFraction": 0.9570300388480548,
+        "tp": 5393,
+        "fp": 2030,
+        "fn": 954,
+        "tn": 44096,
+        "radarOnlyKm2": 0.203,
+        "opticalOnlyKm2": 0.0954,
+        "assets": {
+          "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/14/R/LP/2022/7/S2A_14RLP_20220723_0_L2A/B03.tif",
+          "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/14/R/LP/2022/7/S2A_14RLP_20220723_0_L2A/B08.tif",
+          "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/14/R/LP/2022/7/S2A_14RLP_20220723_0_L2A/SCL.tif"
+        }
+      }
+    },
+    {
+      "id": "la-boca-s1-2022-11-17",
+      "date": "2022-11-17T00:42:30.457629Z",
+      "areaKm2": 3.6811,
+      "thresholdDb": -12.479995727539062,
+      "retainedPixels": 36811,
+      "validPixels": 54829,
+      "sourceUrl": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-1-rtc/items/S1A_IW_GRDH_1SDV_20221117T004217_20221117T004242_045927_057ED0_rtc",
+      "vvWindowSha256": "0aca5c1779981c54ebb60f412e5a0dbfc60f8ceed175ae17d47e4c70f72ca7f6",
+      "mask": {
+        "url": "/data/diagnostics/la-boca-s1-2022-11-17.tif",
+        "sha256": "cfc2edf339da9097f3a09ec872eda7a87dc2e7dcc64564b73adf2efbcbb6ecb7",
+        "crs": "EPSG:32614",
+        "nodata": 255,
+        "pixelSpacingMeters": 10
+      },
+      "sensitivity": {
+        "minus1DbKm2": 3.4322,
+        "plus1DbKm2": 3.8378,
+        "noMedianKm2": 3.6204,
+        "allPoolsKm2": 3.7011,
+        "blockMean20mKm2": 3.643
+      },
+      "agreement": {
+        "tp": 8647,
+        "fp": 426,
+        "fn": 822,
+        "tn": 2986,
+        "iou": 0.8738756947953512,
+        "precision": 0.9530475035820567,
+        "recall": 0.9131904108142359,
+        "f1": 0.9326933448387444,
+        "sourceUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_14RLP_20221115_0_L2A",
+        "date": "2022-11-15T17:26:46.447000Z",
+        "offsetHours": -31.26222517472222,
+        "clearFraction": 0.9395331874544128,
+        "heldOut": false,
+        "referenceIsGroundTruth": false,
+        "spacingMeters": 20,
+        "rerasterized": {
+          "tp": 8631,
+          "fp": 418,
+          "fn": 838,
+          "tn": 2994,
+          "iou": 0.8729644988368565,
+          "precision": 0.953807050502818,
+          "recall": 0.9115006864505227,
+          "f1": 0.9321741008748244,
+          "roundoffProbeIou": {
+            "min": 0.8650609694648795,
+            "max": 0.8760882769791456
+          },
+          "shift20mIou": {
+            "min": 0.8532450596850236,
+            "max": 0.8865738388047566
+          }
+        }
+      },
+      "opticalCheck": {
+        "status": "comparable",
+        "date": "2022-11-10T17:26:50.331000Z",
+        "offsetHours": -151.26114628583332,
+        "clearFraction": 1.0,
+        "sourceUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_14RLP_20221110_0_L2A",
+        "iou": 0.9160162347798938,
+        "precision": 0.9564532340876368,
+        "recall": 0.9558819536828388,
+        "f1": 0.9561675085546684,
+        "attempts": [
+          {
+            "id": "S2A_14RLP_20221120_0_L2A",
+            "sourceUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_14RLP_20221120_0_L2A",
+            "date": "2022-11-20T17:26:47.459000Z",
+            "offsetHours": 88.73805593638889,
+            "clearFraction": 0.0013131736854584252
+          },
+          {
+            "id": "S2A_14RLP_20221110_0_L2A",
+            "sourceUrl": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_14RLP_20221110_0_L2A",
+            "date": "2022-11-10T17:26:50.331000Z",
+            "offsetHours": -151.26114628583332,
+            "clearFraction": 1.0,
+            "usableFraction": 1.0
+          }
+        ],
+        "referenceIsGroundTruth": false,
+        "rule": "green_gt_nir_positive_B03_B08",
+        "spacingMeters": 10,
+        "id": "S2A_14RLP_20221110_0_L2A",
+        "usableFraction": 1.0,
+        "tp": 35208,
+        "fp": 1603,
+        "fn": 1625,
+        "tn": 16393,
+        "radarOnlyKm2": 0.1603,
+        "opticalOnlyKm2": 0.1625,
+        "assets": {
+          "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/14/R/LP/2022/11/S2A_14RLP_20221110_0_L2A/B03.tif",
+          "nir": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/14/R/LP/2022/11/S2A_14RLP_20221110_0_L2A/B08.tif",
+          "scl": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/14/R/LP/2022/11/S2A_14RLP_20221110_0_L2A/SCL.tif"
+        }
+      }
+    }
+  ]
+}

@@ -4,13 +4,15 @@
 
 Proyecto NASA Space Apps 2026. Repositorio original: **Dancing-with-the-SARS---MONTERREY**. Esta integración conserva tanto el commit inicial del repositorio como el historial de la demo local WaterPulse NL. La evolución hacia AQUA PULSE se realiza por hitos comprobables; no se presentan funciones pendientes como terminadas.
 
-## Bilingual reservoir explorer · Explorador bilingüe · 11 diciembre 2026
+## La Boca in 2022 · La Boca en 2022
 
-**EN** · With Node 24, run `npm ci` and `npm start`. Open [Explore](http://127.0.0.1:4173/?lang=en) to compare dated radar observations, take the three-step lesson or inspect source records and NASA Landsat metadata in Research.
+**EN** · With Node 24, run `npm ci` and `npm start`. [Explore La Boca](http://127.0.0.1:4173/?lang=en) and drag across January and July. The estimated surface shrank by 68% using the published settings. Select **Test the threshold** to see why that percentage depends on the method. Compare November, then use **Learn** for a five-step investigation or **Research** to audit and download both observations.
 
-**ES** · Con Node 24, ejecuta `npm ci` y `npm start`. Abre [Explorar](http://127.0.0.1:4173/?lang=es) para comparar las presas, seguir la lección sobre La Boca y descargar los datos. El [observatorio completo](http://127.0.0.1:4173/aqua.html) conserva los módulos en español descritos abajo.
+**ES** · Con Node 24, ejecuta `npm ci` y `npm start`. [Explora La Boca](http://127.0.0.1:4173/?lang=es) y desliza el separador entre enero y julio. La superficie estimada disminuyó 68% con la configuración publicada. Elige **Probar el umbral** para ver cuánto cambia el resultado. Compara noviembre y abre **Aprender** para la guía de cinco pasos o **Investigar** para verificar y descargar la evidencia. El [observatorio completo](http://127.0.0.1:4173/aqua.html) conserva las funciones avanzadas en español.
 
-[Guide and checks](docs/explorer.md) · [Reproduce the July measurement](docs/evidence.md) · [NASA CMR](docs/nasa.md)
+[Audit and results](docs/inquiry.md) · [Explorer and testing](docs/explorer.md) · [Classroom protocol](docs/classroom.md) · [Replay the three measurements](docs/replay.md) · [NASA products and rainfall](docs/nasa-products.md) · [CMR queries](docs/nasa.md)
+
+The remaining entries are historical project notes. Use the linked reports above for current capabilities and limitations.
 
 ## El agua bajo nuestros pies · 15 noviembre 2026
 

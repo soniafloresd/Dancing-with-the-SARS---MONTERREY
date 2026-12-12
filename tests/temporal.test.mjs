@@ -28,6 +28,12 @@ test('unprocessed radar and missing urban rasters never enter the map calendar',
   assert.equal(availableSelection([], '2022'),'');
   assert.equal(availableSelection(['2022-01-09','2022-11-17','2026-11-03'],'2022'),'2022-11-17');
 });
+test('calendar selection prefers the exact instant, then a real acquisition on the same UTC day',()=>{
+  const dates=['2026-07-18T00:41:21Z','2026-07-18T01:00:00Z','2026-11-03T00:41:23Z'];
+  assert.equal(availableSelection(dates, dates[1]), dates[1]);
+  assert.equal(availableSelection(dates, '2026-07-18T00:41:46Z'), dates[0]);
+  assert.equal(availableSelection(dates, '2026-07-18'), dates[0]);
+});
 test('maps never retain radar on another date, month or year; published quality stays explicit',()=>{
   const rows=[{areaId:'la-boca',variable:'surface_water_area',date:'2022-01-09T12:00:00Z',value:2,quality:'processed_unvalidated'}, {areaId:'la-boca',variable:'surface_water_area',date:'2022-07-20T12:00:00Z',value:null,quality:'failed_quality'}];
   for(const date of ['1995','2022','2022-01','2022-01-10','2022-07-20T11:00:00Z']) assert.equal(radarAt(rows,'la-boca',date),null);

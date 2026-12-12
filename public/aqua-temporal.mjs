@@ -28,6 +28,10 @@ export function observationCatalog({mode, areaId, sar, nisar, urban, storage}) {
 }
 export function availableSelection(dates, preferred) {
   if (dates.includes(preferred)) return preferred;
+  // Two reservoirs can be scanned seconds apart on the same UTC pass.
+  const day = preferred?.slice(0,10);
+  const sameDay = dates.find(date => matchesAcquisition(date, day));
+  if (sameDay) return sameDay;
   // Layer changes may retain an available epoch/year, never invent a new date.
   const inYear = dates.filter(date=>date.slice(0,4) === preferred?.slice(0,4));
   return inYear.at(-1) ?? dates.at(-1) ?? '';

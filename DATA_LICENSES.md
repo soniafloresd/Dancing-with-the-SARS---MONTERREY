@@ -14,5 +14,7 @@ Original project code is MIT licensed. Source datasets are not relicensed by thi
 
 Per-observation source metadata takes precedence for version, acquisition date, coverage, units, quality and processing limitations. Temporary signed download URLs and credentials are excluded.
 
-- NASA LP DAAC, [HLS Landsat L30 v2.0](https://doi.org/10.5067/HLS/HLSL30.002). Subset of CMR granule metadata for La Boca, including timestamps, identifiers, footprint and tile cloud cover. See [NASA queries](docs/nasa.md).
+- NASA LP DAAC, [HLS Landsat L30 v2.0](https://doi.org/10.5067/HLS/HLSL30.002). Subset of CMR granule metadata for La Boca, including timestamps, identifiers, footprint and tile cloud cover. The July Landsat 9 diagnostic also contains aggregate agreement metrics and pixel hashes from the Planetary Computer mirror. See [NASA queries](docs/nasa.md) and [processing notes](docs/nasa-products.md).
+- [NASA POWER Project](https://power.larc.nasa.gov/docs/services/api/temporal/daily/), NASA Langley Research Center. Three daily MERRA-2 PRECTOTCORR response subsets, retained with the service headers, units, coordinates, UTC dates and queries. Acknowledge POWER when reusing the data.
+- The [binary masks](public/data/diagnostics) contain modified Copernicus Sentinel data (2022). See [the radar replay](docs/replay.md) for dates, sources, processing and pixel codes.
 - Host Grotesk variable Latin from Fontsource. [SIL Open Font License](public/fonts/OFL.txt).

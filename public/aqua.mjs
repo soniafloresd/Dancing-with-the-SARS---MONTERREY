@@ -15,6 +15,31 @@ const queryDate = () => state.date;
 const catalog = (mode=state.mode) => observationCatalog({...state, mode, areaId:state.selected});
 const activeObservation = () => catalog().rows.find(row=>row.date===state.date) ?? null;
 
+// Keep the radar investigation separate from the city and storage calendars.
+let lastRadar;
+function restoreComparison({beforeDate, compare, divider}) {
+  const day = beforeDate?.slice(0,10);
+  state.beforeDate = state.dates.find(date => date.slice(0,10) === day && day < state.date.slice(0,10)) ?? '';
+  state.compare = Boolean(compare && state.beforeDate);
+  $('compare-divider').value = divider ?? '50';
+  state.map?.setDivider(Number($('compare-divider').value));
+}
+function syncExplorer() {
+  if (state.mode !== 'radar' || !state.date) return;
+  const divider = $('compare-divider').value;
+  lastRadar = {date:state.date, beforeDate:state.beforeDate, compare:state.compare, divider};
+  const query = new URLSearchParams(window.location.search);
+  const queryBefore=query.get('compare'), dayBefore=query.get('date');
+  query.set('area', state.selected);
+  query.set('date', state.date.slice(0,10));
+  query.set('compare', state.compare ? state.beforeDate.slice(0,10) : 'none');
+  if (query.get('compare')!==queryBefore || query.get('date')!==dayBefore) query.delete('baseline');
+  query.set('view', $('radar-details').open && $('layer-radar').checked ? 'radar' : 'satellite');
+  query.set('divider', divider);
+  if (!query.has('lang')) query.set('lang', 'es');
+  $('back-to-explorer').href = $('return-investigation').href = '/explorer.html?' + query;
+}
+
 async function dataset(url, optional = true) {
   try {
     const response = await fetch(url); if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -62,18 +87,23 @@ function chooseDate(date, requestedMode) {
   const enteringNisar=mode==='nisar' && state.mode!=='nisar';
   stop(); state.mode=mode; state.mapView=mode==='urban'?'urban':'water'; state.compare=false;
   if(enteringNisar)$('layer-nisar').checked=true;
-  configureTimeline(date); render(); return true;
+  configureTimeline(date);
+  if (mode === 'radar' && lastRadar) restoreComparison(lastRadar);
+  render(); return true;
 }
 function selectDataDate(date) {
   // Basic exploration keeps its map source: a published volume is not a radar acquisition.
   return chooseDate(date, document.body.dataset.experience === 'advanced' ? undefined : state.mode);
 }
-function chooseLayer(mode, preferred=state.date, focus=true) {
+function chooseLayer(mode, preferred, focus=true) {
   if (!['radar','nisar','urban','storage'].includes(mode)) return;
   const enteringNisar=mode==='nisar' && state.mode!=='nisar';
   stop(); state.mode=mode; state.mapView=mode==='urban'?'urban':'water'; state.compare=false;
   if(enteringNisar)$('layer-nisar').checked=true;
-  configureTimeline(preferred); render();
+  const saved = mode === 'radar' && preferred === undefined ? lastRadar : null;
+  configureTimeline(preferred ?? saved?.date ?? state.date);
+  if (saved) restoreComparison(saved);
+  render();
   if (focus) state.map?.focus(mode==='urban'?'monterrey':state.selected);
 }
 function chooseReservoir(id, focus = true) {
@@ -81,7 +111,7 @@ function chooseReservoir(id, focus = true) {
   const mode=state.mode==='urban'?'radar':state.mode;
   state.selected=id; state.map?.select(id);
   state.multi?.setReservoir(id); state.forecast?.setReservoir(id);
-  chooseLayer(mode,state.date,focus);
+  chooseLayer(mode,undefined,focus);
 }
 function renderCards() {
   const focusedArea = $('reservoir-cards').contains(document.activeElement) ? document.activeElement.dataset.area : null;
@@ -89,7 +119,9 @@ function renderCards() {
     const observation = latestAt(state.storage.observations, reservoir.id, 'storage', queryDate());
     const dateLabel = observation ? `${labelDate(observation.date)}${observation.granularity === 'month' ? ' · día no especificado' : ''}${observation.quality === 'estimated' ? ' · estimación' : ''}` : null;
     const compactDate = observation ? `${labelDate(observation.date)}${observation.quality === 'estimated' ? ' · estim.' : ''}` : 'Sin registro';
-    return `<button class="reservoir-card" data-area="${e(reservoir.id)}" aria-pressed="${reservoir.id === state.selected}" aria-label="Explorar ${e(reservoir.name)}"><h3>${e(reservoir.name)}</h3><span class="card-volume">${Number.isFinite(observation?.value) ? `${number(observation.value)} <small>hm³</small>` : '<small>Sin registro</small>'}</span><span class="place">${e(reservoir.region)}</span><span class="card-date"><span class="card-date-full">${observation ? `Registro: ${e(dateLabel)}` : 'Sin registro anterior a esta fecha'}</span><span class="card-date-compact">${e(compactDate)}</span></span></button>`;
+    const volume = Number.isFinite(observation?.value) ? number(observation.value, 2) : null;
+    const description = volume ? `${qualityLabel(observation.quality)}${observation.granularity === 'month' ? ' · día no especificado' : ''}` : 'Sin registro anterior a esta fecha';
+    return `<button class="reservoir-card" data-area="${e(reservoir.id)}" aria-pressed="${reservoir.id === state.selected}" aria-description="${e(description)}"><h3>${e(reservoir.name)}</h3><span class="card-volume">${volume ? `${volume} <small>hm³</small>` : '<small>Sin registro</small>'}</span><span class="place">${e(reservoir.region)}</span><span class="card-date"><span class="card-date-full">${observation ? `Registro: ${e(dateLabel)}` : 'Sin registro anterior a esta fecha'}</span><span class="card-date-compact">${e(compactDate)}</span></span></button>`;
   }).join('');
   if ($('reservoir-cards-note')) $('reservoir-cards-note').textContent = 'Volúmenes reportados en hm³. Cada tarjeta conserva su fecha; los registros mensuales no especifican un día.';
   for (const button of $('reservoir-cards').querySelectorAll('button')) {
@@ -198,7 +230,7 @@ function render() {
   const priorDates = [...new Set(comparable.filter(o => timestamp(o.date) < timestamp(after?.date ?? '')).map(o => o.date))].sort((a, b) => timestamp(a) - timestamp(b));
   const canCompare=['radar','urban'].includes(state.mode) && priorDates.length>0;
   $('compare-button').disabled = !canCompare;
-  if (!canCompare) state.compare = false;
+  if (!canCompare || (state.mode === 'radar' && !priorDates.includes(state.beforeDate))) state.compare = false;
   const usableBefore = row => Number.isFinite(row?.value) && !['failed_quality', 'unavailable'].includes(row.quality);
   if (!priorDates.includes(state.beforeDate)) state.beforeDate = priorDates.find(date => usableBefore(comparable.find(row => row.date === date))) ?? priorDates[0] ?? '';
   const before = comparable.find(row => row.date === state.beforeDate);
@@ -223,13 +255,7 @@ function render() {
   renderCoverage(isNisar);
   renderTemporalAvailability(isNisar);
   state.experience?.render();
-  if (state.mode === 'radar' && $('back-to-explorer')) {
-    const query = new URLSearchParams(window.location.search);
-    query.set('area', state.selected);
-    query.set('date', state.date.slice(0, 10));
-    if (!query.has('lang')) query.set('lang', 'es');
-    $('back-to-explorer').href = '/explorer.html?' + query;
-  }
+  syncExplorer();
 }
 function renderTemporalAvailability(isNisar) {
   const {rows,dates}=catalog();
@@ -322,7 +348,11 @@ function bind() {
   $('play-speed').addEventListener('change', () => { if (state.timer) { stop(); play(); } });
   $('compare-button').addEventListener('click', () => { stop(); state.compare = !state.compare; render(); });
   $('before-date').addEventListener('change', event => { state.beforeDate = event.target.value; render(); });
-  $('compare-divider').addEventListener('input', event => state.map?.setDivider(Number(event.target.value)));
+  $('compare-divider').addEventListener('input', event => {
+    state.map?.setDivider(Number(event.target.value));
+    syncExplorer();
+  });
+  $('radar-details').addEventListener('toggle', syncExplorer);
   for (const id of ['layer-water', 'layer-radar', 'layer-nisar', 'layer-urban', 'layer-satellite']) $(id).addEventListener('change', render);
   $('basemap').addEventListener('change', event => { $('map-error').hidden = true; state.map?.setBase(event.target.value); renderSelected(); });
   $('story-crisis').addEventListener('click', () => {
@@ -342,12 +372,16 @@ async function start() {
   state.reservoirs = await reservoirsResponse.json();
   [state.storage, state.sar, state.urban, state.nisar, state.weather] = await Promise.all([dataset('/data/hydrology/storage.json'), dataset('/data/sar/index.json'), dataset('/data/urban/index.json'), dataset('/data/sar/nisar-browse.json'), dataset('/data/hydrology/weather.json')]);
   const query = new URLSearchParams(window.location.search);
-  const requested = state.sar.observations.find(row => row.areaId === query.get('area') && row.date.slice(0, 10) === query.get('date'));
+  if (state.reservoirs.some(row => row.id === query.get('area'))) state.selected = query.get('area');
+  const requested = radarAt(catalog().rows, state.selected, query.get('date'));
+  configureTimeline(requested?.date);
   if (requested) {
-    state.selected = requested.areaId;
-    state.date = requested.date;
+    const before = radarAt(catalog().rows, state.selected, query.get('compare'));
+    restoreComparison({beforeDate:before?.date, compare:Boolean(before), divider:query.get('divider')});
+    // In the observatory the original scan has its own preview below the mask map.
+    $('radar-details').open = $('layer-radar').checked = query.get('view') === 'radar';
   }
-  configureTimeline(); bind();
+  bind();
   try { state.map = createAquaMap($('aqua-map'), { reservoirs: state.reservoirs, onSelect: id => chooseReservoir(id, false), onLayerStatus: value => state.experience?.setUrbanStatus(value), onError: message => { $('map-error').textContent = message; $('map-error').hidden = false; } }); }
   catch (error) { $('map-error').textContent = error.message; $('map-error').hidden = false; }
   state.chart = createStorageChart($('storage-chart'), { observations: [...state.storage.observations, ...combinedStorage(state.storage.observations)], sources: state.storage.sources, reservoirs: state.reservoirs, onSelectDate: selectDataDate });
@@ -359,7 +393,8 @@ async function start() {
     state.forecast = createForecast($('forecast-module'), { storage:state.storage, weather:state.weather, forecastData, officialContext, selectedDate:queryDate(), onChange:value=>state.advisory?.update(value) });
   } catch(error) { $('forecast-module').innerHTML = `<p class="empty-message">${e(error.message)} No se generan resultados de reemplazo.</p>`; }
   state.advisory = createAdvisory($('advisory-module'), { forecastState:state.forecast?.getState() ?? {}, storage:state.storage, reservoirs:state.reservoirs });
-  if (requested) {
+  state.map?.setDivider(Number($('compare-divider').value));
+  if (requested || state.selected !== 'la-boca') {
     state.multi?.setReservoir(state.selected);
     state.forecast?.setReservoir(state.selected);
     state.map?.select(state.selected);

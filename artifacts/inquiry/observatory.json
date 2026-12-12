@@ -1,0 +1,208 @@
+{
+  "checkedAt": "2026-12-12T00:11:32.270Z",
+  "url": "http://127.0.0.1:4173/aqua.html",
+  "passed": true,
+  "browserLaunched": true,
+  "stage": "complete",
+  "checks": [
+    {
+      "name": "Four navigation destinations, both story CTAs and advanced analysis initially closed",
+      "passed": true
+    },
+    {
+      "name": "Exact radar years/dates and quality-aware measurements: cerro-prieto",
+      "passed": true,
+      "details": {
+        "dates": [
+          "2015-11-18T00:41:49.471209Z",
+          "2018-07-17T00:42:02.921341Z",
+          "2020-07-18T00:42:15.584867Z",
+          "2022-01-09T00:42:22.434662Z",
+          "2022-07-20T00:42:27.809937Z",
+          "2022-11-17T00:42:30.457629Z",
+          "2024-07-09T00:42:31.397617Z",
+          "2025-07-16T00:42:22.368958Z",
+          "2026-07-18T00:41:21.121681Z",
+          "2026-11-03T00:41:23.523658Z"
+        ]
+      }
+    },
+    {
+      "name": "Exact radar years/dates and quality-aware measurements: la-boca",
+      "passed": true,
+      "details": {
+        "dates": [
+          "2015-11-18T00:41:49.471209Z",
+          "2018-07-17T00:42:02.921341Z",
+          "2020-07-18T00:42:15.584867Z",
+          "2022-01-09T00:42:22.434662Z",
+          "2022-07-20T00:42:27.809937Z",
+          "2022-11-17T00:42:30.457629Z",
+          "2024-07-09T00:42:31.397617Z",
+          "2025-07-16T00:42:22.368958Z",
+          "2026-07-18T00:41:46.122222Z",
+          "2026-11-03T00:41:48.523707Z"
+        ]
+      }
+    },
+    {
+      "name": "Exact radar years/dates and quality-aware measurements: el-cuchillo",
+      "passed": true,
+      "details": {
+        "dates": [
+          "2015-11-18T00:41:49.471209Z",
+          "2018-07-17T00:42:02.921341Z",
+          "2020-07-18T00:42:15.584867Z",
+          "2022-01-09T00:42:22.434662Z",
+          "2022-07-20T00:42:27.809937Z",
+          "2022-11-17T00:42:30.457629Z",
+          "2024-07-09T00:42:31.397617Z",
+          "2025-07-16T00:42:22.368958Z",
+          "2026-07-18T00:41:46.122222Z",
+          "2026-11-03T00:41:48.523707Z"
+        ]
+      }
+    },
+    {
+      "name": "Play restarts the final radar date at the first actual acquisition, advances twice, and pauses without changing the clock",
+      "passed": true
+    },
+    {
+      "name": "Single-date NISAR preview, disabled playback and no water measurement: cerro-prieto",
+      "passed": true,
+      "details": {
+        "dates": [
+          "2026-10-30T11:58:59.000Z"
+        ]
+      }
+    },
+    {
+      "name": "Single-date NISAR preview, disabled playback and no water measurement: la-boca",
+      "passed": true,
+      "details": {
+        "dates": [
+          "2026-11-06T12:07:19.000Z"
+        ]
+      }
+    },
+    {
+      "name": "Single-date NISAR preview, disabled playback and no water measurement: el-cuchillo",
+      "passed": true,
+      "details": {
+        "dates": [
+          "2026-10-30T11:59:33.000Z"
+        ]
+      }
+    },
+    {
+      "name": "Official storage dates retain monthly precision and display no radar/water masks: cerro-prieto",
+      "passed": true,
+      "details": {
+        "monthly": "2021-10",
+        "latest": "2026-11-03"
+      }
+    },
+    {
+      "name": "Official storage dates retain monthly precision and display no radar/water masks: la-boca",
+      "passed": true,
+      "details": {
+        "monthly": "2021-10",
+        "latest": "2026-11-03"
+      }
+    },
+    {
+      "name": "Official storage dates retain monthly precision and display no radar/water masks: el-cuchillo",
+      "passed": true,
+      "details": {
+        "monthly": "2021-10",
+        "latest": "2026-11-03"
+      }
+    },
+    {
+      "name": "Storage years come from official records and hiding all series preserves the selected period",
+      "passed": true
+    },
+    {
+      "name": "GHSL 1975/1995/2020 use distinct authentic images; overlays and before/after divider operate independently",
+      "passed": true
+    },
+    {
+      "name": "Four municipal censuses, editable assumption, exact litre/hm³ conversion and no zero-filled absence",
+      "passed": true
+    },
+    {
+      "name": "Latest official 3 Nov 2026 baseline, historical isolation, explicit uncertainty and distinct household/farm actions",
+      "passed": true
+    },
+    {
+      "name": "Three single-chart presets fit observed ranges; coverage gaps are disclosed and empty manual dates remain empty",
+      "passed": true
+    },
+    {
+      "name": "Seven desktop/tablet/mobile widths plus landscape: initial, urban and advanced views without horizontal overflow",
+      "passed": true
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "httpErrors": [],
+  "requestFailures": [],
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 844,
+      "initial": true,
+      "urban": true,
+      "advancedOpen": true
+    },
+    {
+      "width": 1280,
+      "height": 844,
+      "initial": true,
+      "urban": true,
+      "advancedOpen": true
+    },
+    {
+      "width": 1024,
+      "height": 844,
+      "initial": true,
+      "urban": true,
+      "advancedOpen": true
+    },
+    {
+      "width": 768,
+      "height": 844,
+      "initial": true,
+      "urban": true,
+      "advancedOpen": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "initial": true,
+      "urban": true,
+      "advancedOpen": true
+    },
+    {
+      "width": 375,
+      "height": 844,
+      "initial": true,
+      "urban": true,
+      "advancedOpen": true
+    },
+    {
+      "width": 320,
+      "height": 844,
+      "initial": true,
+      "urban": true,
+      "advancedOpen": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "reducedMotion": true
+    }
+  ],
+  "baseline": "not supplied; no before capture claimed",
+  "artifactScope": "Functional results only. See docs/inquiry.md for the separate before and after screen captures."
+}

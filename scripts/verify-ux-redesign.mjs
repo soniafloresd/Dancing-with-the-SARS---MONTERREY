@@ -318,7 +318,7 @@ try {
   check('Three single-chart presets fit observed ranges; coverage gaps are disclosed and empty manual dates remain empty');
 
   report.stage = 'responsive desktop, tablet, mobile and landscape';
-  for (const width of [1440, 1024, 768, 390, 375, 320]) {
+  for (const width of [1440, 1280, 1024, 768, 390, 375, 320]) {
     await page.setViewportSize({ width, height: 844 }); await page.goto(url); await ready(); await noOverflow(`${width}px initial`);
     await page.locator('#explore-city-story').click(); await page.locator('#timeline-year').selectOption('1995');
     await page.locator('#urban-layer-status[data-state="ready"]').waitFor(); await noOverflow(`${width}px urban`);
@@ -337,7 +337,7 @@ try {
   await page.setViewportSize({ width: 844, height: 390 }); await page.emulateMedia({ reducedMotion: 'reduce' });
   await noOverflow('844×390 landscape, reduced motion'); await capture('after-landscape.png');
   report.viewports.push({ width: 844, height: 390, reducedMotion: true });
-  check('Six desktop/tablet/mobile widths plus landscape: initial, urban and advanced views without horizontal overflow');
+  check('Seven desktop/tablet/mobile widths plus landscape: initial, urban and advanced views without horizontal overflow');
   assert.deepEqual(report.pageErrors, []); assert.deepEqual(report.consoleErrors, []); assert.deepEqual(report.httpErrors, []); assert.deepEqual(report.requestFailures, []);
   report.stage = 'complete'; report.passed = true;
 } catch (error) {

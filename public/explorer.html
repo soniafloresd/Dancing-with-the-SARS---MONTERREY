@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/explorer.css">
   <link rel="stylesheet" href="/field-guide.css">
   <link rel="stylesheet" href="/research.css">
+  <link rel="stylesheet" href="/inquiry.css">
   <script defer src="/vendor/leaflet/leaflet.js"></script>
   <script type="module" src="/explorer.mjs"></script>
 </head>
@@ -29,6 +30,7 @@
     </div>
   </div></header>
   <main class="wrap" id="workspace" tabindex="-1">
+    <p id="network" role="status" hidden data-copy="Offline. Loaded readings remain available. Reconnect to load other layers and refresh data.|Sin conexión. Puedes consultar las mediciones cargadas. Vuelve a conectarte para cargar otras capas o actualizar los datos."></p>
     <div class="intro">
       <div><div class="region"><i data-icon="pin"></i><span data-copy="Nuevo León, Mexico|Nuevo León, México"></span></div>
         <h1 data-copy="Monterrey’s reservoirs|Presas de Monterrey"></h1></div>
@@ -40,8 +42,12 @@
         <div class="stage">
           <div id="map" role="region"></div>
           <div class="switch">
-            <button id="satellite"><i data-icon="layers"></i><span data-copy="Satellite|Satélite"></span></button>
+            <button id="satellite"><i data-icon="layers"></i><span data-copy="Optical|Óptica"></span></button>
             <button id="radar"><i data-icon="radar"></i>Radar</button>
+          </div>
+          <div id="swipe" hidden>
+            <div id="seam"><span aria-hidden="true">‹ ›</span></div>
+            <input id="divider" type="range" min="0" max="100" value="50" data-label="Reveal earlier image on the left|Mostrar imagen anterior a la izquierda">
           </div>
           <div class="map-tools">
             <button id="expand" data-label="Expand map|Ampliar mapa"><i data-icon="expand"></i></button>
@@ -49,13 +55,14 @@
             <button id="zoom-out" data-label="Zoom out|Alejar"><i data-icon="minus"></i></button></div>
             <button id="center" data-label="Fit reservoir|Centrar presa"><i data-icon="target"></i></button>
           </div>
-          <div id="key"></div><div id="credit"></div>
+          <div id="key" role="group" data-label="Radar outlines, UTC|Contornos de radar, UTC"></div><div id="credit"></div>
           <div id="map-error" role="alert" hidden></div>
         </div>
         <div class="time">
           <div class="toolbar">
-            <div class="stamp"><i data-icon="calendar"></i><strong id="stamp"></strong></div>
+            <div class="stamp"><i data-icon="calendar"></i><strong id="stamp"></strong><span class="stamp-label">Radar · UTC</span></div>
             <div class="comparisons">
+              <button id="split" aria-pressed="false"><i data-icon="split"></i><span data-copy="Swipe|Deslizar"></span></button>
               <label for="baseline" data-copy="Compare with|Comparar con"></label>
               <div class="pick"><select id="baseline"></select><i data-icon="chevron"></i></div>
             </div>
@@ -64,9 +71,12 @@
             <button id="play" class="primary"></button>
             <div id="dates" role="group" data-label="Radar acquisitions in UTC|Adquisiciones de radar en UTC"></div>
           </div>
+          <p class="scale-note" data-copy="Each step is a satellite pass. Time between passes varies.|Cada paso es una imagen satelital. El intervalo entre fechas varía."></p>
         </div>
       </section>
       <aside class="panel summary" data-label="Reservoir observations|Observaciones de la presa">
+        <button id="share" data-label="Copy investigation link|Copiar enlace de investigación"><i data-icon="link"></i></button>
+        <div id="share-status" role="status"></div>
         <div id="readings" aria-live="polite" aria-atomic="true"></div>
         <button class="details" data-open="research"><i data-icon="database"></i><span data-copy="View data & sources|Ver datos y fuentes"></span><i data-icon="arrow"></i></button>
         <button class="lesson" data-open="learn">
@@ -76,6 +86,18 @@
         </button>
       </aside>
     </div>
+    <section class="connections panel" aria-labelledby="question">
+      <div class="context-head">
+        <h2 id="question" data-copy="What shapes water supply?|¿Qué influye en el abasto de agua?"></h2>
+        <div id="topics" role="group" data-label="Explore the evidence|Explora la evidencia">
+          <button data-topic="rain" data-copy="Rainfall|Lluvia"></button>
+          <button data-topic="city" data-copy="Demand|Demanda"></button>
+          <button data-topic="aquifer" data-copy="Groundwater|Acuíferos"></button>
+          <button data-topic="future" data-copy="Scenarios|Escenarios"></button>
+        </div>
+      </div>
+      <div id="context"></div>
+    </section>
     <footer>
       <span><i data-icon="sat"></i><span data-copy="Copernicus Sentinel-1 & 2 · NASA Earthdata · Official water records|Copernicus Sentinel-1 y 2 · NASA Earthdata · Registros oficiales"></span></span>
       <a id="full" href="/aqua.html"><span data-copy="Full observatory (Spanish)|Observatorio completo"></span><i data-icon="external"></i></a>

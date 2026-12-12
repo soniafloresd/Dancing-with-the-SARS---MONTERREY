@@ -1,0 +1,66 @@
+{
+  "executedAt": "2026-12-12T00:10:46.683Z",
+  "browser": "158.0.8127.108",
+  "checks": [
+    {
+      "width": 1440,
+      "view": "reservoirs",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "view": "city and advanced analysis",
+      "violations": []
+    },
+    {
+      "width": 1280,
+      "view": "reservoirs",
+      "violations": []
+    },
+    {
+      "width": 1280,
+      "view": "city and advanced analysis",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "view": "reservoirs",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "view": "city and advanced analysis",
+      "violations": []
+    },
+    {
+      "width": 768,
+      "view": "reservoirs",
+      "violations": []
+    },
+    {
+      "width": 768,
+      "view": "city and advanced analysis",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "view": "reservoirs",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "view": "city and advanced analysis",
+      "violations": []
+    },
+    {
+      "width": 320,
+      "view": "reservoirs",
+      "violations": []
+    },
+    {
+      "width": 320,
+      "view": "city and advanced analysis",
+      "violations": []
+    }
+  ]
+}

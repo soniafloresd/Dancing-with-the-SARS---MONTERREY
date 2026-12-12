@@ -161,8 +161,9 @@ test('rendered storage lines break at unavailable records and long gaps, retaini
 });
 
 let controllerInstance = 0;
-async function controllerFixture(t, { realMap = false, officialContextUnavailable = false } = {}) {
+async function controllerFixture(t, { realMap = false, officialContextUnavailable = false, search = '' } = {}) {
   const f = fixture(t, html, {realMap});
+  f.window.history.replaceState(null, '', '/aqua.html' + search);
   const requests = [], timers = new Map();
   let nextTimer = 0;
   const responses = new Map([
@@ -213,6 +214,68 @@ test('controller opens an actual selected-reservoir acquisition with only real y
   assert.ok(f.query('[data-forecast-control="horizon"]'));
   assert.equal(f.requests.length,8);
   for(const source of [...storage.sources,...sar.sources,...urban.sources,...nisar.sources]) if(source.url) assert.ok(f.all('#source-list a').some(link=>link.href===source.url));
+});
+
+test('explorer comparison and scan survive an urban detour, both return links follow edits', async t=>{
+  const search='?area=la-boca&date=2022-07-20&compare=2022-01-09&view=radar&divider=28&swipe=off&hidden=earlier&lang=en&topic=rain';
+  const f=await controllerFixture(t,{search,realMap:true});
+  const back=()=>new URL(f.query('#return-investigation').href).searchParams;
+  const original=Object.fromEntries(new URLSearchParams(search));
+  const verify=()=>{
+    assert.match(f.query('#observation-date').value,/^2022-07-20T/);
+    assert.match(f.query('#before-date').value,/^2022-01-09T/);
+    assert.equal(f.query('#compare-button').getAttribute('aria-pressed'),'true');
+    assert.equal(f.query('#compare-divider').value,'28');
+    assert.equal(f.query('#radar-details').open,true);
+    const july=sar.observations.find(row=>row.areaId==='la-boca' && row.date.startsWith('2022-07-20'));
+    assert.equal(f.query('#radar-preview-image').getAttribute('src'),july.assets.radarImage);
+    assert.deepEqual(Object.fromEntries(back()),original);
+  };
+  verify();
+  f.click(f.query('#explore-city-story'));
+  f.click(f.query('#compare-button'));
+  f.query('#compare-divider').value='82'; f.event(f.query('#compare-divider'),'input');
+  assert.deepEqual(Object.fromEntries(back()),original);
+  f.click(f.query('#explore-water-story'));
+  verify();
+  const earlier=f.query('#before-date');
+  earlier.value=earlier.options[1].value; f.event(earlier,'change');
+  assert.equal(back().get('compare'),earlier.value.slice(0,10));
+  f.query('#compare-divider').value='0'; f.event(f.query('#compare-divider'),'input');
+  f.query('#radar-details').open=false; f.event(f.query('#radar-details'),'toggle');
+  f.click(f.query('#compare-button'));
+  assert.deepEqual(Object.fromEntries(back()),{...original,compare:'none',divider:'0',view:'satellite'});
+  assert.equal(f.query('#back-to-explorer').href,f.query('#return-investigation').href);
+});
+
+test('future comparison is discarded and storage precision and quality are accessible', async t=>{
+  const f=await controllerFixture(t,{search:'?area=la-boca&date=2022-01-09&compare=2022-07-20'});
+  assert.equal(f.query('#compare-button').getAttribute('aria-pressed'),'false');
+  assert.equal(new URL(f.query('#back-to-explorer').href).searchParams.get('compare'),'none');
+  assert.equal(f.query('#hero-storage-value').textContent,'13.81');
+  const card=()=>f.query('.reservoir-card[data-area="la-boca"]');
+  assert.equal(card().querySelector('.card-volume').textContent,'13.81 hm³');
+  assert.match(card().textContent,/13\.81 hm³.*9 ene 2022/);
+  assert.match(card().getAttribute('aria-description'),/Registro publicado/);
+  const date=f.query('#observation-date');
+  date.value=[...date.options].find(o=>o.value.startsWith('2022-07-20')).value; f.event(date,'change');
+  assert.match(card().textContent,/3\.2 hm³.*jun 2022/);
+  assert.match(card().getAttribute('aria-description'),/día no especificado/);
+});
+
+test('changing reservoir preserves both radar days when acquisition seconds differ', async t=>{
+  const f=await controllerFixture(t,{search:'?area=la-boca&date=2026-11-03&compare=2026-07-18'});
+  f.click(f.query('.reservoir-card[data-area="cerro-prieto"]'));
+  const actual=day=>sar.observations.find(row=>row.areaId==='cerro-prieto' && row.date.startsWith(day)).date;
+  assert.equal(f.query('#observation-date').value,actual('2026-11-03'));
+  assert.equal(f.query('#before-date').value,actual('2026-07-18'));
+  assert.equal(f.query('#compare-button').getAttribute('aria-pressed'),'true');
+  const date=f.query('#observation-date');
+  date.value=actual('2026-07-18'); f.event(date,'change');
+  assert.equal(f.query('#compare-button').getAttribute('aria-pressed'),'false');
+  f.click(f.query('.reservoir-card[data-area="la-boca"]'));
+  assert.match(f.query('#observation-date').value,/^2026-07-18T/);
+  assert.notEqual(f.query('#observation-date').value,actual('2026-07-18'));
 });
 
 test('forecast remains usable when the optional official context is unavailable',async t=>{

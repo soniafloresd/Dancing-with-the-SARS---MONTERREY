@@ -66,6 +66,8 @@ test('unavailable, incomplete, duplicate or mismatched CMR results keep the date
     () => Response.json({ feed: { entry: [] } }),
     () => cmr([], 1),
     () => cmr([sample, sample]),
+    () => cmr([{ ...sample, polygons: null }]),
+    () => cmr([{ ...sample, polygons: [['1 0 1 1 0 1 0 0 1 0']] }]),
     () => cmr([{ ...sample, time_start: '2022-12-01T00:00:00Z' }]),
     () => cmr([{ ...sample, collection_concept_id: 'C0-OTHER' }]),
   ]) {
